@@ -145,7 +145,7 @@ function cmSpotlight(item){
   const name=`<div class="cmWho">${btn('cmFirst',esc(full(r.k)),'','',r.k,isFirst?'Reference establishment':'Make '+full(r.k)+' the reference')}<small>${esc(site.cohort||site.kind)}</small><small>${esc(cmChanges(r.k,id,t))}</small></div>`;
   const value=num(r.value)?cmReading(id,r.value):`<small>${r.row?code(id,r.row[1]):'No return'}</small>`;
   const diff=(title,stats)=>`<div class="cmDelta"><small>${title}</small>${cmResult(id,r.value,stats)}</div>`;
-  return `<div class="cmLine${isFirst?' cmReference':''}">${name}<strong>${value}${cmPosition(id,r.value,national)?'<small class="cmPosition">'+cmContextCount(id,r.value,national)+'</small>':''}</strong><div class="cmPlot">${scale?cmPoint(item,r,scale):cmGradeMeter(r.peer)}</div>
+  return `<div class="cmLine${isFirst?' cmReference':r.k===ctInspected?' ctPicked':''}">${name}<strong>${value}${cmPosition(id,r.value,national)?'<small class="cmPosition">'+cmContextCount(id,r.value,national)+'</small>':''}</strong><div class="cmPlot">${scale?cmPoint(item,r,scale):cmGradeMeter(r.peer)}</div>
   <div class="cmPeer"><small>Similar prisons</small>${cmBadge(id,r.peer,r.k)}</div>${!showGaps?'':diff('vs similar',r.peer)+diff('vs national',national)}</div>`;
  }).join('');
  const hint=m.unit==='rank'?'':grade?'Bars count peers in each grade. The percentage is the share rated 3 or 4.':
@@ -166,10 +166,10 @@ function cmSpotlight(item){
  <p>The median is the middle result. Each bar counts reporting sites in an equal interval on that chart’s own scale. Percentiles count the share of less favourable results plus half of ties, so higher is always more favourable. Row counts refer to the national distribution. A pooled population rate requires compatible denominators.</p>
  <p>Historical, combined and secure training centre returns are excluded from both averages. Figures for individual sites can still be shown. At least two numeric returns are needed. Missing and withheld values are excluded, and genuine zeros count. Rankings, grades and incomplete event logs are never averaged. Split operator years are omitted.</p></details>`;
  return `<section class="panel cmFocus${!showGaps?' cmCategorical':''}" id="cmFocus">${controls}
- <div class="cmTitle"><div class="row"><h2>${esc(m.label)}</h2>${cmNote(id)}</div><div class="row"><span>${cmLabel(id,t)}</span>${cmSource(id,t,'Publication')}</div></div>
+ <div class="cmTitle"><div class="row"><h2>${esc(m.label)}</h2>${cmNote(id)}</div><div class="row"><span>${cmLabel(id,t)}</span>${cmSource(id,t,'Publication')}${btn('ctBack','Trajectory','ArrowUp','textlink')}</div></div>
  ${interpretation?`<p class="cmRuleHint">${esc(interpretation)}</p>`:''}
  ${notice?`<p class="cmNotice">${notice}</p>`:''}
- ${header}<p class="cmHelp">${cmMethod(id,t)}</p>${cmDistribution(item)}${editionNote(id,t)}${costCaution(id,t,records.map(r=>r.k),national)}
+ ${ctInspection(item)}${header}<p class="cmHelp">${cmMethod(id,t)}</p>${cmDistribution(item)}${editionNote(id,t)}${costCaution(id,t,records.map(r=>r.k),national)}
  <div class="cmTools">${legend}<select id="cmSort" aria-label="Order sites">${options(orders,cmSort)}</select></div>
  <div class="cmLines"${records.length>7?' tabindex="0" role="region" aria-label="Selected prison results"':''}>${heading}${lines}</div><p class="cmHelp">${hint} Each prison has its own peer group. Select a site name to change the reference.</p>
  <div class="cmFoot"><div class="row">${btn('cmCopy','Copy comparison link','ClipboardList','btn')}${btn('cmExport','Selected measure CSV','Download','btn')}<small id="cmCopied" role="status"></small></div>${info}</div>${method}
@@ -189,8 +189,11 @@ function cmLink(){
  }
  return routeComparisonLink('https://potsnpans.github.io/prison-dashboard/?page=compare#'+params)
 }
-async function cmCopyLink(){
- const url=cmLink(),el=$('cmCopied');
+async function cmCopyLink(feedback='cmCopied'){
+ const target=new URL(cmLink()),p=new URLSearchParams(target.hash.slice(1));
+ if(feedback==='ctCopied')p.set('section','cmTrajectory');
+ target.hash=p;
+ const url=target.href,el=$(feedback);
  try{
   await navigator.clipboard.writeText(url);
   el.textContent='Link copied · sites, measure, period and peers';
@@ -248,7 +251,7 @@ function siteComparison(){
  ${tableFilters(groups,filter,'Search measures and definitions',`<select id="cmCoverage" aria-label="Site coverage">${options([['all','All measures'],['performance','Performance comparisons'],['worseBoth','Reference worse than both'],['betterBoth','Reference better than both'],['mixed','Reference has mixed results'],['full','Every site reporting'],['national','With national average'],['peers','With peer averages for all']],cmCoverage)}</select>`)}
  <div id="results"></div>
  <p class="cmHelp">Each row uses one source period. When no period covers every site, the most recent return among your sites is shown with gaps. A period chosen above overrides the rule for that measure. Reoffending by releasing prison is excluded because differences in release groups can distort comparisons.</p></section>`;
- return title+chips+cmSpotlight(focus)+table
+ return title+chips+ctPanel(keys)+cmSpotlight(focus)+table
 }
 let cmCoverage='all';
 function cmCSV(items){
@@ -319,7 +322,7 @@ function siteCompareRows(){
  });
 }
 function cmSelect(id,jump=true){
- cmActive=id;cmPeriodIndex=jump?(cmTable.find(item=>item.id===id)?.t??null):null;
+ ctInspected='';cmActive=id;cmPeriodIndex=jump?(cmTable.find(item=>item.id===id)?.t??null):null;
  render();if(jump)$('cmFocus')?.scrollIntoView({block:'start'});$('cmMetric')?.focus({preventScroll:true})
 }
 function cmAction(act,v){
@@ -346,6 +349,7 @@ document.addEventListener('change',e=>{
  const {id,value}=e.target;
  if(id==='cmCoverage'){cmCoverage=value;page=0;siteCompareRows();syncButton();return}
  if(id==='cmMetric'){cmSelect(value,false);return}
+ if(['cmPeriod','cmRule'].includes(id))ctInspected='';
  if(id==='cmRule'){cmRule=value;cmPeriodIndex=null;page=0}
  else if(id==='cmPeriod')cmPeriodIndex=+value;
  else if(id==='cmPeerMode'){cmFixedYear='';cmPeerMode=cmUserMode=value;set('cmPeers',value);page=0}

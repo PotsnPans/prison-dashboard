@@ -1,0 +1,103 @@
+.ctPanel{container-type:inline-size;scroll-margin-top:16px;--ct-col:228px;--ct-axis:187px;--ct-row:color-mix(in srgb,var(--surface) 95%,var(--accent))}
+.ctHead,.ctSettings,.ctFoot,.ctCommon,.ctArrows{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap}
+.ctHead h2{margin-right:auto;letter-spacing:-.45px;font-size:21px}
+.ctHead .segment button{font-size:14px;padding:7px 13px}
+.ctPanel .ctFold,.ctFoot .btn{height:34px;font-size:13px}
+.ctSettings{margin-top:14px;gap:10px 18px}
+.ctSettings label{display:flex;align-items:center;gap:9px;min-width:0;color:var(--muted);font-size:13px;font-weight:550}
+.ctSettings select{min-width:0;max-width:100%;font-size:14px;background-color:var(--raised);color:var(--ink);height:36px}
+.ctArrows{margin-left:auto;gap:4px}
+.ctArrows button{width:33px;height:33px;background:var(--soft)}
+.ctIntro,.ctNotes p,.ctWarn{font-size:13px;line-height:1.55;color:var(--muted);margin:11px 0}
+.ctWarn{color:var(--heat)}
+#ctScroll{overflow:auto;max-height:max(460px,65vh);scrollbar-width:thin;border:1px solid var(--line);border-radius:11px;scroll-padding-left:var(--ct-axis);scroll-padding-top:80px;overscroll-behavior-x:contain}
+.ctGrid{table-layout:fixed;width:100%;min-width:calc(var(--ct-axis) + var(--sites) * var(--ct-col));font-size:14px;letter-spacing:normal}
+.ctGrid td,.ctGrid th{padding:5px 6px!important;border:0;border-bottom:1px solid var(--line);border-right:1px solid var(--line);white-space:normal;text-align:left;vertical-align:top;overflow-wrap:anywhere;line-height:1.35}
+.ctGrid th{font-size:14px;letter-spacing:0;text-transform:none;background:var(--ct-row);color:var(--ink);padding:11px 13px!important;font-weight:620}
+.ctGrid thead th{position:sticky;top:0;z-index:2;background:var(--soft);vertical-align:middle}
+.ctGrid th:first-child{width:var(--ct-axis);position:sticky;left:0;z-index:1;vertical-align:middle}
+.ctGrid thead th:first-child{z-index:3;color:var(--muted);font-size:13px}
+.ctGrid thead b{font-size:15px}
+.ctGrid tr>:last-child{border-right:0}
+.ctGrid tbody tr:last-child>*{border-bottom:0}
+.ctGrid th small{display:block;font-weight:450;margin-top:4px;line-height:1.4;color:var(--muted);font-size:12px}
+.ctGrid thead small{display:flex;gap:3px 10px;flex-wrap:wrap;font-weight:570}
+.ctPositive,.ctGrid :is([data-group=sustained],[data-group=strength],[data-band=sustained],[data-band=strength]){--ct-tone:var(--cmGood)}
+.ctNegative,.ctGrid :is([data-group=priority],[data-group=improve],[data-band=priority],[data-band=improve]){--ct-tone:var(--cmBad)}
+.ctGrid :is([data-group=risk],[data-band=risk]){--ct-tone:var(--heat)}
+.ctGrid :is([data-group=recovery],[data-band=recovery]){--ct-tone:var(--hi)}
+.ctGrid [data-band=mixed],.ctGrid [data-band=partial]{--ct-tone:var(--muted)}
+.ctPositive,.ctNegative,.ctGrid tbody th b{color:var(--ct-tone,var(--ink))}
+.ctGrid td{position:relative}
+.ctGrid button[data-measure]{background:color-mix(in srgb,var(--ct-tone) 7%,var(--surface));padding:8px 11px;display:grid;gap:3px;width:100%;text-align:left;justify-content:stretch;border-radius:7px;border-left:3px solid color-mix(in srgb,var(--ct-tone) 77%,var(--surface));white-space:normal;line-height:1.4}
+.ctGrid button[data-measure]+button[data-measure]{margin-top:6px}
+.ctGrid button[data-measure]:hover,.ctGrid button[data-measure]:focus-visible{background:color-mix(in srgb,var(--ct-tone) 14%,var(--surface));outline:1px solid var(--ct-tone);outline-offset:-1px}
+.ctName{font-size:14px;font-weight:630;color:var(--ink);padding-right:20px}
+.ctGrid button[data-band]:not(:has(small)) .ctName{color:var(--ct-tone)}
+.ctNumbers{color:var(--ink2);font-size:13px;font-variant-numeric:tabular-nums;display:flex;gap:3px 10px;flex-wrap:wrap;align-items:baseline}
+.ctNumbers b{font-size:15px}
+.ctNumbers span{color:var(--signal,var(--muted));font-size:13px;font-weight:550}
+.ctGrid button small,.ctNone{color:var(--muted);font-weight:450;font-size:12px;line-height:1.4}
+.ctNone{display:block;padding:9px;font-size:13px}
+.ctGrid .ctMore{position:absolute;right:12px;top:11px;border-radius:5px;padding:3px 5px;font-size:12px;background:var(--raised);color:var(--hi);font-weight:650}
+.ctGrid .ctMore:hover{outline:1px solid var(--hi)}
+.ctFoot{justify-content:space-between;margin-top:13px}
+.ctFoot .row{gap:7px}
+.ctNotes{margin-top:12px}
+.ctNotes summary,.ctFoot .textlink{font-size:13px;color:var(--hi);font-weight:600;cursor:pointer;width:fit-content}
+.ctNotes p{max-width:105ch}
+.ctCommon{font-size:13px;color:var(--ink2);margin-top:12px}
+.ctCommon button{display:inline-flex;flex-wrap:wrap;gap:6px;font-size:13px;color:var(--hi);text-align:left;justify-content:flex-start}
+.ctCommon svg{width:14px;height:14px}
+.ctCommon button b{font-size:12px;background:color-mix(in srgb,var(--cmBad) 11%,transparent);color:var(--cmBad);padding:3px 6px;border-radius:5px}
+.ctCommon button:hover{text-decoration:underline}
+.ctArrows[hidden]{display:none}
+.ctArrows button:first-child svg{transform:rotate(180deg)}
+.ctInspection{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px;padding:12px 15px;border-left:3px solid var(--hi);background:var(--cr-blue-soft);margin:10px 0 14px;border-radius:8px;font-size:14px;line-height:1.55}
+.ctInspection .textlink{margin-left:auto;font-size:13px}
+.cmLine.ctPicked{box-shadow:inset 3px 0 0 var(--hi);background:var(--cr-blue-soft)}
+@container(max-width:995px){
+ .ctSettings{gap:10px 12px}
+ .ctSettings label{display:grid;gap:4px}
+ .ctArrows{align-self:end}
+ .ctGrid{--ct-col:200px;--ct-axis:163px}
+ .ctGrid th{padding:10px!important}
+ .ctHead .segment button{padding-inline:9px;font-size:13px}
+}
+@container(max-width:710px){
+ .ctHead h2{font-size:18px}
+ .ctHead .segment{order:3;width:100%;display:grid;grid-template-columns:1fr 1.1fr 1fr}
+ .ctHead .segment button{padding:6px 3px}
+ .ctSettings{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr) auto;gap:8px}
+ .ctSettings label:nth-child(1){grid-column:1/2}
+ .ctSettings label:nth-child(2){grid-column:2/4}
+ .ctSettings label:nth-child(3){grid-column:1/3}
+ .ctSettings select{font-size:13px;width:100%;padding-left:7px}
+ .ctFoot .row{flex-wrap:wrap}
+ .ctIntro,.ctCommon,.ctNotes p{font-size:13px}
+}
+@container(max-width:535px){
+ #ctScroll{scroll-padding-left:0;scroll-padding-top:100px}
+ .ctGrid,.ctGrid thead,.ctGrid tbody{display:block}
+ .ctGrid{--ct-col:max(135px,calc(49.7cqi - 2px));--ct-axis:0px;width:max(100%,calc(var(--ct-col)*var(--sites)))}
+ .ctGrid thead{position:sticky;top:0;z-index:3}
+ .ctGrid tr{display:grid;grid-template-columns:repeat(var(--sites),minmax(0,1fr));width:100%}
+ .ctGrid tr th:first-child{grid-column:1/-1;width:calc(100cqi - 4px);border-right:0}
+ .ctGrid thead th:first-child{display:none}
+ .ctGrid tbody th{display:flex;flex-wrap:wrap;gap:3px 7px;align-items:baseline;padding:7px!important}
+ .ctGrid thead th{padding:9px!important}
+ .ctGrid th small{margin:0;font-size:11.5px}
+ .ctGrid thead small{margin-top:3px;display:grid;gap:1px}
+ .ctGrid thead small span:nth-child(3){display:none}
+ .ctGrid tbody tr{background:var(--ct-row)}
+ .ctGrid td{background:var(--surface);padding:4px!important}
+ .ctGrid button[data-measure]{padding:7px 6px;border-left-width:2px}
+ .ctGrid th,.ctGrid thead b,.ctNumbers b{font-size:13px}
+ .ctName{font-size:12.5px;padding-right:0}
+ .ctGrid .ctMore{position:static;display:flex;margin:4px 0 0 auto;padding:4px 9px}
+ .ctNumbers span,.ctGrid button small{font-size:12px}
+ .ctFoot .btn{font-size:12px;padding:6px 9px}
+ .ctPanel .ctHead{gap:10px 5px}
+ .ctHead .segment button{font-size:12px}
+ .ctFold.btn{padding-inline:8px}
+}

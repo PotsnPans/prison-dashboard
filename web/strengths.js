@@ -29,14 +29,14 @@ function stJump(){
 }
 function stLabel(id){return stNames[id]||M[id].label.replace(/^Youth · /,'')}
 function stMonth(day){return +day.slice(0,4)*12+Number(day.slice(5,7))}
-function stEarlier(id,row,years){
+function stEarlier(id,row,years,k=selected){
  const stamp=slot(id,row)[0],month=stMonth(stamp)-12*years;
- const old=rows(id).findLast(q=>stMonth(slot(id,q)[0])===month);
+ const old=rows(id,k).findLast(q=>stMonth(slot(id,q)[0])===month);
  if(!old)return {reason:'No matching year'};
- if(!comparable(id,row,old))return {reason:id==='perf_attendance'?'Reporting window changed':'Method changed'};
+ if(!comparable(id,row,old,k))return {reason:id==='perf_attendance'?'Reporting window changed':'Method changed'};
  // Do not join returns across different establishment boundaries.
- if(id==='saf_crowding'&&['felthama','felthamb','parcadult','parcypu'].includes(selected)&&stamp>='2026-03-31'&&slot(id,old)[0]<'2026-03-31')return {reason:'Reporting unit changed'};
- if(!num(old[1])||handover(id,old,selected))return {reason:'No comparable value'};
+ if(id==='saf_crowding'&&['felthama','felthamb','parcadult','parcypu'].includes(k)&&stamp>='2026-03-31'&&slot(id,old)[0]<'2026-03-31')return {reason:'Reporting unit changed'};
+ if(!num(old[1])||handover(id,old,k))return {reason:'No comparable value'};
  return {old}
 }
 function stClassify(against){
@@ -45,29 +45,32 @@ function stClassify(against){
  if(against.every(s=>s==='worse'))return 'improve';
  return 'mixed'
 }
-function stResults(){
- if(A[selected].kind!=='Current')return [];
- cmSetup();
- const ids=A[selected].cohort==='Children'?stYouth:stAdult;
+function stResults(k=selected,scope=stScope,years=stYears,periods=null){
+ if(A[k].kind!=='Current')return [];
+ if(!periods)cmSetup();
+ const ids=A[k].cohort==='Children'?stYouth:stAdult;
  const latest=Math.max(...ids.map(id=>stMonth(M[id].slots.at(-1)[0])));
  const results=[];
  for(const id of ids){
-  const row=last(id),m=M[id],t=m.slots.length-1;
+  const row=last(id,k),m=M[id],t=m.slots.length-1;
   if(!cmDirection(id)||!row||row[0]!==t||!num(row[1])||latest-stMonth(m.slots[t][0])>18)continue;
   if(id==='perf_sickness'&&results.some(x=>x.id==='wf_sickness'))continue;
-  const {records,national}=cmPeriod(id,t,[selected]),{value,peer}=records[0];
+  const item=periods?.get(id)||cmPeriod(id,t,[k]),national=item.national;
+  const record=item.bySite?item.bySite.get(k):item.records[0];
+  if(record?.k!==k)continue;
+  const {value,peer}=record;
   if(!num(value)||!num(national.value))continue;
   const p=cmStatus(id,value,peer),n=cmStatus(id,value,national);
-  const statuses=stScope==='both'?[p,n]:[stScope==='peer'?p:n];
+  const statuses=scope==='both'?[p,n]:[scope==='peer'?p:n];
   const side=stClassify(statuses);
-  const {old,reason}=stEarlier(id,row,stYears);
+  const {old,reason}=stEarlier(id,row,years,k);
   const trend=cmStatus(id,value,cmAgainst(id,old?.[1]));
   // Express each gap in units of the spread across all reporting prisons for that measure.
   // When both averages count, the smaller gap determines the rank.
   const map=cmDataFor(id)[t];
   const variance=national.contributors.reduce((sum,k)=>sum+(map.get(k)[1]-national.value)**2,0)/national.n;
   const spread=Math.sqrt(variance);
-  const gaps=(stScope==='both'?[peer,national]:[stScope==='peer'?peer:national]).filter(s=>num(s.value)).map(s=>Math.abs(value-s.value));
+  const gaps=(scope==='both'?[peer,national]:[scope==='peer'?peer:national]).filter(s=>num(s.value)).map(s=>Math.abs(value-s.value));
   const score=spread>1e-9&&gaps.length?(side==='mixed'?Math.max(...gaps):Math.min(...gaps))/spread:0;
   results.push({id,t,row,value,peer,national,p,n,side,score,spread,trend,old,reason})
  }
@@ -173,20 +176,25 @@ function strengthPanel(){
  <div class="stFoot"><span role="status">${shown.length} of ${matched.length} measures · Select a row to compare sites</span><div class="row">${toggle}${btn('stExport','Export results','Download','btn')}</div></div>
  ${stMethods(young)}</section>`
 }
-function stExport(){
+// A shared evidence export keeps the dashboard and cross-site rankings identical.
+function stCSV(groups,scope,years){
  const data=[['Establishment','Measure ID','Measure','Period','Unit','Site value','Direction','Ranked against','Group','Peer method','Peer mean','Peers reporting','Site minus peers','vs peers','National site mean','National sites reporting','Site minus national','vs national','Years back','Earlier period','Earlier value','Site change','Gap unit','Movement','Publication','Earlier publication','Peer source','Rank in group','National standard deviation','Scaled gap','Peer group year','Peer group size','Peer contributors','Peer median','National median','Peers more favourable','National more favourable','Peer percentile','National percentile','Reason for missing trend','Workbook','Worksheet','Earlier workbook','Earlier worksheet','Trajectory','Peer or role change','Benchmark workbooks']];
  const diff=(x,b)=>num(b)?+(x.value-b).toFixed(5):'';
- for(const {rows} of stVisibility(stResults()))for(const x of rows){
+ for(const {k,items} of groups)for(const x of items){
   const {id,t,old,peer,national}=x;
   const source=readingSource(id,x.row),prior=old?readingSource(id,old):null;
   const pp=cmPosition(id,x.value,peer),np=cmPosition(id,x.value,national);
-  data.push([full(selected),id,stLabel(id),readable(cmLabel(id,t)),M[id].unit,x.value,cmRuleText(id),stScopes[stScope],stLabels[x.side],cmBenchmarkLabel(id,t),
-   peer.value,peer.n,diff(x,peer.value),cmWords[x.p],national.value,national.n,diff(x,national.value),cmWords[x.n],stYears,
+  data.push([full(k),id,stLabel(id),readable(cmLabel(id,t)),M[id].unit,x.value,cmRuleText(id),stScopes[scope],stLabels[x.side],cmBenchmarkLabel(id,t),
+   peer.value,peer.n,diff(x,peer.value),cmWords[x.p],national.value,national.n,diff(x,national.value),cmWords[x.n],years,
    old?readable(labelPeriod(id,old)):'',old?.[1],diff(x,old?.[1]),M[id].unit==='%'?'pp':M[id].unit,stTrendText[x.trend],source.publication,prior?.publication,cmPeerSource(id,t),
    x.rank,x.spread,x.score,cmGroupYear(id,t),peer.possible,peer.contributors.map(full).join(' | '),peer.median,national.median,pp?.better,np?.better,pp?.percentile,np?.percentile,x.reason,
-   source.url,source.sheet,prior?.url,prior?.sheet,stQuadrants[stQuadrant(x)]?.[0],cmChanges(selected,id,t),readingEditions(id,t).map(s=>s.url+' · '+s.sheet).join(' | ')])
+   source.url,source.sheet,prior?.url,prior?.sheet,stQuadrants[stQuadrant(x)]?.[0],cmChanges(k,id,t),readingEditions(id,t).map(s=>s.url+' · '+s.sheet).join(' | ')])
  }
- exportCSV(data,selected+'-strengths-and-improvements')
+ return data
+}
+function stExport(){
+ const items=stVisibility(stResults()).flatMap(group=>group.rows);
+ exportCSV(stCSV([{k:selected,items}],stScope,stYears),selected+'-strengths-and-improvements')
 }
 function stRefresh(selector){
  const section=$('strengths');

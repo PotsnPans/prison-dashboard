@@ -39,6 +39,12 @@ function navFilters(p){
 function routeComparisonLink(base){
  const url=new URL(base),p=new URLSearchParams(url.hash.slice(1));
  p.set('display',cmDisplay);p.set('coverage',cmCoverage);p.set('rule',cmRule);
+ if(cmSelection.includes(ctInspected))p.set('inspect',ctInspected);
+ if(ctView!=='trajectory')p.set('trajectory',ctView);
+ if(ctRank!=='both')p.set('rank',ctRank);
+ if(ctYears!==1)p.set('years',ctYears);
+ if(ctAll)p.set('expandTrajectory','1');
+ if(ctHidden)p.set('hideTrajectory','1');
  navFilters(p);url.hash=p;
  return url.href
 }
@@ -114,6 +120,12 @@ function navOptions(p){
   stYears=p.get('years')==='3'?3:1;stExpanded=p.get('expanded')==='1'
  }
  if(view==='compare'){
+  ctInspected=cmSelection.includes(p.get('inspect'))?p.get('inspect'):'';
+  ctView=Object.hasOwn(ctViews,p.get('trajectory'))?p.get('trajectory'):'trajectory';
+  ctRank=Object.hasOwn(stScopes,p.get('rank'))?p.get('rank'):'both';
+  ctYears=p.get('years')==='3'?3:1;
+  ctAll=p.get('expandTrajectory')==='1';
+  ctHidden=p.get('hideTrajectory')==='1';
   cmRule=p.get('rule')==='latest'?'latest':'shared';
   if(['values','peer','national','reference'].includes(p.get('display')))cmDisplay=p.get('display')
  }
@@ -175,7 +187,7 @@ function navRestore(event){
   if(Object.hasOwn(A,site))selected=site;
   go(Object.hasOwn(pages,name)?name:'overview',name==='compare'?cmOpenLink():null,p);
   const section=p.has('strengths')?'strengths':p.get('section');
-  if(['strengths','measureBrowser','cmMatrix','cmFocus'].includes(section)&&$(section)){
+  if(['strengths','measureBrowser','cmMatrix','cmFocus','cmTrajectory'].includes(section)&&$(section)){
    navSection=section;
    if(section==='strengths')stJump();else $(section).scrollIntoView({block:'start'})
   }
@@ -201,7 +213,8 @@ function navStart(){
   if(['stJump','stFilter','stMore'].includes(act))navSection='strengths';
   if(act==='jumpMeasures')navSection='measureBrowser';
   if(act==='cmJump'||act==='cmDisplay')navSection='cmMatrix';
-  if(act==='cmTop'||act==='cmMeasure')navSection='cmFocus';
+  if(['cmTop','cmMeasure','ctInspect','ctFocus'].includes(act))navSection='cmFocus';
+  if(['ctView','ctBack','ctExpand','ctFold'].includes(act))navSection='cmTrajectory';
   if(['showSet','range','costBasis'].includes(act))navSection='';
   if(act!=='close')navRecord()
  });
@@ -211,7 +224,7 @@ function navStart(){
   if(!id||id==='query'||$('dialog').open)return;
   navTyping=false;
   if(['stScope','stYears','stPeers'].includes(id))navSection='strengths';
-  if(view==='compare')navSection=['cmCoverage','cmRule','filter'].includes(id)?'cmMatrix':'cmFocus';
+  if(view==='compare')navSection=['ctRank','ctYears','ctPeerMode'].includes(id)?'cmTrajectory':['cmCoverage','cmRule','filter'].includes(id)?'cmMatrix':'cmFocus';
   if($('measureBrowser')&&['sort','filter'].includes(id))navSection='measureBrowser';
   navRecord()
  });

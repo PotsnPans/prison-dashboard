@@ -258,10 +258,15 @@ function render(route){
  document.title=(estatePages.includes(view)?pages[view][1]:full(selected)+' · '+pages[view][1])+' | Debriefed';
  $('main').innerHTML=({overview,national,highlights,directory:siteDirectory,compare:siteComparison,survey:evidenceSurvey,sources,library:sources,freshness:freshnessPage,health:evidenceHealth,reports:evidenceReports}[view]||topic)();
  if(route)navInputs(route);
+ ctWatch();
  filtered();syncButton();updateStars();redraw();
 }
 function go(v='overview',comparisonPeriod=null,route=null){
  if(!Object.hasOwn(pages,v))return;
+ if(v==='compare'&&view!=='compare'&&!route){
+  ctInspected='';
+  if(view==='overview'&&stSite===selected){ctRank=stScope;ctYears=stYears}
+ }
  if(v==='compare'&&(view!=='compare'||route)){cmCoverage='all';cmDisplay='values';cmPeriodIndex=comparisonPeriod}
  if(v==='national'&&!db.national)v='overview';
  if($('dialog').open)$('dialog').close();
@@ -276,6 +281,7 @@ function go(v='overview',comparisonPeriod=null,route=null){
  if(!route){$('main').focus({preventScroll:true});navRecord()}
 }
 function click(act,v){
+ if(act.startsWith('ct')){ctAction(act,v);return}
  if(act.startsWith('cm')){cmAction(act,v);return}
  if(['stFilter','stMore','stExport','stCopy'].includes(act)){stAction(act,v);return}
  if(act==='stJump'){stJump();return}

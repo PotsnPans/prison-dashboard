@@ -55,7 +55,8 @@ function cmOpenResult(id,other){
  if(cmAutomatic)cmSelection=cmStarters(selected);
  if(other)cmAutomatic=false;
  cmSelection=cmUnique([selected,other,...cmSelection]);
- go('compare',last(id)?.[0])
+ go('compare',last(id)?.[0]);
+ if($('cmFocus')){navSection='cmFocus';$('cmFocus').scrollIntoView({block:'start'});$('cmMetric')?.focus({preventScroll:true});navRecord(true)}
 }
 function cmSync(){
  cmSetup();

@@ -107,6 +107,8 @@ const base=new URL(process.argv[2]||pathToFileURL(path.resolve(__dirname,'../ind
     await page.locator('[data-act=jointDetail][data-v*="perf_cost_prisoner"]').click();
     assert.equal(await run(()=>selected),'uskprescoed');
     await page.keyboard.press('Escape');
+    // Closing the detail dialog returns to the joint unit via history.back().
+    await page.waitForFunction(()=>!$('dialog').open&&!new URLSearchParams(location.hash.slice(1)).has('detail'));
    }
   }
   await load('wandsworth');
@@ -117,6 +119,53 @@ const base=new URL(process.argv[2]||pathToFileURL(path.resolve(__dirname,'../ind
   assert.match(report,/National standard deviation/);assert.match(report,/Worksheet/);
   assert.match(await run(()=>stEvidence(stResults()[0])),/Source · .+https:\/\//);
   console.log('Historical groups, medians, trend windows, historical costs and evidence passed.');
+  const group=['wandsworth','brixton','ryehill','dartmoor','uskprescoed','felthama'];
+  await comparison(group,'saf_assault_rate','2026-05-31','May 2026');
+  assert.deepEqual(await run(()=>ctData.map(site=>site.k)),group);
+  assert.equal(await page.locator('.ctGrid tbody tr').count(),4);
+  assert(await run(()=>ctData.filter(s=>A[s.k].kind!=='Current').every(s=>!s.items.length)));
+  const parity=()=>run(()=>{
+   const before=cmSites(),ref=selected;
+   for(const site of ctData){
+    const overview=stResults(site.k,ctRank,ctYears);
+    if(overview.length!==site.items.length)return false;
+    for(const [i,x] of overview.entries()){
+     const shown=site.items[i],key=stQuadrant(x);
+     if(x.id!==shown.id||x.side!==shown.side||x.trend!==shown.trend||x.score!==shown.score||
+       x.value!==shown.value||x.peer.contributors.includes(site.k))return false;
+     if(key&&(!site.groups[key].includes(shown)||!x.old))return false;
+    }
+   }
+   return ref===selected&&before.join()===cmSites().join()
+  });
+  assert(await parity());
+  await page.click('[data-act=ctView][data-v=gaps]');
+  const highlight=page.locator('.ctGrid [data-act=ctInspect][data-site=brixton]').first();
+  const selectedFinding=await highlight.evaluate(b=>[b.dataset.measure,ctData.find(s=>s.k==='brixton').items.find(x=>x.id===b.dataset.measure).t]);
+  await highlight.click();
+  assert.deepEqual(await run(()=>[cmActive,cmPeriodIndex]),selectedFinding);
+  assert.deepEqual(await run(()=>cmSites()),group);
+  assert.match(await page.locator('.ctInspection').innerText(),/Brixton/);
+  await page.click('[data-act=ctBack]');
+  await page.selectOption('#ctPeerMode','function');
+  await page.selectOption('#ctRank','national');
+  await page.selectOption('#ctYears','3');
+  await page.click('[data-act=ctView][data-v=measures]');
+  await page.reload();await page.waitForSelector('#ctScroll');
+  assert.deepEqual(await run(()=>[ctRank,ctYears,ctView,cmPeerMode]),['national',3,'measures','function']);
+  assert(await parity());
+  assert(await run(()=>ctData.every(s=>s.items.every(x=>!x.old||stMonth(slot(x.id,x.row)[0])-stMonth(slot(x.id,x.old)[0])===36))));
+  const trajectories=await download('[data-act=ctExport]');
+  assert.match(trajectories,/Trajectory/);assert.match(trajectories,/Wandsworth/);assert.match(trajectories,/Brixton/);
+  assert.equal(trajectories.trim().split(/\r?\n/).length,await run(()=>1+ctData.reduce((n,s)=>n+s.items.length,0)));
+  await page.setViewportSize({width:390,height:850});
+  await page.click('[data-act=ctScroll][data-v="1"]');
+  await page.waitForFunction(()=>$('ctScroll').scrollLeft>5);
+  assert(await run(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  await page.setViewportSize({width:1380,height:960});
+  await page.click('.ctFold');assert.equal(await page.locator('#ctScroll').count(),0);
+  await page.click('.ctFold');await page.waitForSelector('#ctScroll');
+  console.log('Cross-site trajectory, per-prison rankings, drill-through, mobile scrolling and export passed.');
   await load('cookhamwood','population');
   await page.locator('[data-custody=op_nat_total]').selectOption('2026-09-30');
   if(!await revised('op_nat_british','2026-09-30'))assert.match(await page.locator('.custodyBody').innerText(),/Withheld/);

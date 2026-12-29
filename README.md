@@ -20,6 +20,17 @@ Select **Strengths** on [Overview](https://potsnpans.github.io/prison-dashboard/
 
 Open [Compare sites](https://potsnpans.github.io/prison-dashboard/?page=compare) and use **Choose sites** to add prisons. Your browser remembers the selection. The first site is the reference. Select a site name to make it the reference. Select an average to see the contributing establishments and add them to the comparison.
 
+### Comparing performance trajectories
+
+The **Performance trajectory** panel places the selected establishments in columns. Use the arrows or scroll horizontally to see more sites. Choose a one-year or three-year change and rank against both benchmarks, peers alone or the national average. The peer method is shared with the individual comparison below.
+
+- **Trajectory** shows the largest ranked gap in each of four groups. Sustained strengths are ahead and improving. Emerging risks are ahead but worsening. Priority concerns are behind and worsening. Positive recovery means the result is still behind but has improved. Select **Show all results** to expand the groups.
+- **Biggest gaps** includes strengths and improvement areas with unchanged results or no comparable history. The headline counts include these measures. Each column uses that prison’s own peers and eligible adult or youth measures. Counts are descriptive and coverage can differ.
+- **By measure** aligns the same outcome across prisons and includes mixed results and gaps in peer coverage. Shared priorities count prisons that are behind and worsening among those with a comparable benchmark and change. The panel highlights up to three shared priorities, ordered by the number of affected sites and then the sum of their scaled gaps.
+- The panel uses the latest published period for each measure. Select any result to compare that period across the chosen sites. The reference and column order stay unchanged. **Copy link** saves the selection and settings. **Trajectory CSV** exports every eligible result, including rankings, previous figures, contributing peers and sources.
+
+### Comparing one measure
+
 - **Fixed peer group** keeps the displayed MoJ list across periods. **Peers at the time** uses the financial year containing the end of each reporting window. Lists are currently available for 2024–25 and 2025–26. Missing lists leave a gap. **Same function** uses the October 2026 register. Groups exclude the selected prison itself.
 - **Distribution** shows the mean, median and spread of reporting sites. A performance percentile counts the percentage with a less favourable result plus half the tied percentage. Higher percentiles are more favourable in either direction. A favourable mean comparison can still hide a position behind most prisons.
 - For sickness, staff numbers used in sickness rates and working days lost, matching Table 21 periods are combined across editions. Each site contributes its latest available return for that period. Combined units never enter the average. The CSV identifies the workbook used for each reading. Separate inspection visits and the new operational counts do not receive group averages.
