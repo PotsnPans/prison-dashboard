@@ -1,4 +1,5 @@
 """Update HMIP inspection scores, staff survey summaries and PES attendance."""
+from copy import deepcopy
 import calendar
 from collections import defaultdict
 from datetime import date, datetime
@@ -220,7 +221,15 @@ def refresh(data, log):
     errors = []
     for function in (scores, staff, attendance):
         try:
-            function(data, log)
+            # Work on isolated release tables so a later mapping failure cannot leak a partial import.
+            affected = {k for k in data["metrics"] if k.startswith(("wf_hmip_","wf_survey_")) or k=="perf_attendance"}
+            staged = data | {"files":list(data["files"]), "metrics":data["metrics"].copy(),
+                             "series":{k:{key:list(rows) if key in affected else rows for key,rows in fields.items()}
+                                       for k,fields in data["series"].items()}}
+            for key in affected:
+                staged["metrics"][key]=deepcopy(data["metrics"][key])
+            function(staged, log)
+            data.update(staged)
         except Exception as exc:
             message = f'{function.__name__}: {type(exc).__name__} {exc}'
             log(message)

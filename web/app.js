@@ -37,7 +37,7 @@ function handover(id,r,k){
  return id.startsWith('perf_cost')&&['birmingham','northumberland'].includes(k)&&rows(id,k).some(q=>q!==r&&slot(id,q)[0]===slot(id,r)[0])
 }
 function points(id,k=selected){return rows(id,k).map(r=>[slot(id,r)[0],num(r[1])&&!handover(id,r,k)?r[1]:null,slot(id,r)[1]])}
-function previous(id,r,k=selected){if(!r||['date','text','rating','rank'].includes(M[id].unit))return;const d=slot(id,r)[0],prev=(+d.slice(0,4)-1)+d.slice(4,7);if(handover(id,r,k))return;return rows(id,k).findLast(q=>slot(id,q)[0].slice(0,7)===prev&&!handover(id,q,k))}
+function previous(id,r,k=selected){if(!r||['date','text','rating','rank'].includes(M[id].unit))return;const d=slot(id,r)[0],prev=(+d.slice(0,4)-1)+d.slice(4,7);if(handover(id,r,k))return;return rows(id,k).findLast(q=>slot(id,q)[0].slice(0,7)===prev&&comparable(id,q,r)&&!handover(id,q,k))}
 function delta(id,n,old,tone=false){if(!num(n)||!num(old))return '<span class="muted">—</span>';let v=+(n-old).toFixed(2),u=M[id].unit,sign=v>0?'+':v<0?'−':'',suffix=u==='%'?' pp':'';
 return `<span title="Change in published values" class="delta ${tone&&v?(v>0?'up':'down'):''}">${v?ico(v>0?'ArrowUpRight':'ArrowDownRight'):ico('Minus')}${v?sign+(u==='£'?'£':'')+number(Math.abs(v),2)+suffix:'No change'}</span>`}
 const pageSize=30;

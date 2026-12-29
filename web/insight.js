@@ -11,7 +11,7 @@ function checkLabel(){
 }
 function checkDetails(){
  if(!db.checks)return '';
- const lines=Object.entries(db.checks).map(([name,s])=>`<div><span>${esc(name)}</span><b>${s.ok?dateText(s.date):'Review needed'}</b></div>`).join('');
+ const lines=Object.entries(db.checks).map(([name,s])=>`<div><span>${esc(name)}</span><b>${s.ok?dateText(s.date):'Review needed'+(s.date?' · '+dateText(s.date):'')}</b></div>`).join('');
  return `<div class="checklist"><h3>Last successful checks</h3>${lines}</div><p class="note">Checks look for supported publications. Each figure has its own reporting period. If a check fails, the last validated figures stay available. The October 2026 register and historical catalogue are fixed references.</p><a target="_blank" rel="noopener" href="https://github.com/PotsnPans/prison-dashboard/actions/workflows/refresh.yml">View scheduled runs ${ico('ExternalLink')}</a>`;
 }
 function proportionBar(value){
@@ -24,6 +24,13 @@ function peerScale(id,value,peers,med){
  return `<div class="peerSpread"><div class="between"><strong>${esc(full(selected))} · ${fmt(id,value)}</strong><span>Peer median · ${fmt(id,med)}</span></div>
  <div class="peerAxis" aria-hidden="true">${peers.map(([k,v])=>`<i style="left:${pos(v)}%" title="${esc(full(k))}"></i>`).join('')}<b style="left:${pos(med)}%"></b><em style="left:${pos(value)}%"></em></div>
  <div class="between"><small>${fmt(id,low)}</small><small>${peers.length} peers · same function</small><small>${fmt(id,high)}</small></div></div>`;
+}
+// Method breaks apply to year comparisons and display periods. Keep the original rows in the source table.
+function comparable(id,a,b){
+ const cutoff=/^saf_(double_)?crowd(ed|ing)$/.test(id)?'2025-03-31':
+   /^(perf_keywork(_rating|_target)?|perf_force)$/.test(id)?'2026-03-31':'';
+ if(!cutoff)return true;
+ return (slot(id,a)[0]>=cutoff)===(slot(id,b)[0]>=cutoff);
 }
 function displayMode(id,k=selected){
  const m=M[id],rs=rows(id,k);
@@ -39,7 +46,7 @@ function displayMode(id,k=selected){
 }
 function periodDisplay(id,mode){
  if(!['share','periods','grades'].includes(mode))return '';
- const data=rows(id).slice(-5);
+ const data=rows(id).filter(r=>comparable(id,r,last(id))).slice(-5);
  if(data.length<2)return '';
  const max=Math.max(1,...data.map(r=>num(r[1])?r[1]:0));
  const safe=data.every(r=>!num(r[1])||r[1]>=0);
@@ -78,7 +85,7 @@ function nationalRows(){
    const share=!series&&total>0&&num(r[2])?100*r[2]/total:null;
    return `<div class="natLine"><span>${esc(label)}${r[4]||r[5]?'<small>'+esc(r[5]||'Break in series')+'</small>':''}</span>${series?'':`<div>${proportionBar(100*r[2]/peak)}</div>`}<b>${esc(r[3]||'—')}</b>${series?'':`<span>${num(share)?number(share,1)+'%':'—'}</span>`}</div>`
   }).join('');
-  return `<details class="natItem"><summary>${ico('ChevronRight')}<span>${esc(m.name)}</span><small>${esc(dt)}</small><b>${esc(value)}</b></summary><div class="natDetail">${m.note?`<p class="note">${esc(m.note)}</p>`:''}
+  return `<details class="natItem"><summary>${ico('ChevronRight')}<span>${esc(m.name)}${key==='population'?' · offender management series':''}</span><small>${esc(dt)}</small><b>${esc(value)}</b></summary><div class="natDetail">${m.note?`<p class="note">${esc(m.note)}</p>`:''}
   ${series?'':'<p class="note">Percentages use the sum of the categories shown. Bars compare each count with the largest category.</p>'}
   <div class="natRows ${series?'natSeries':''}">${lines}</div><div class="row seam">${evSourceLink(link,'Justice Data')}${evSourceLink(m.api,'Raw data')}</div></div></details>`;
  };

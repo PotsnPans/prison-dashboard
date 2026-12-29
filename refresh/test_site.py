@@ -1,5 +1,4 @@
 """Offline release gates used by Pages. No portal credentials needed."""
-from copy import deepcopy
 from datetime import date
 from update import SITE, decode, validate, ingest, resolve, encode
 
