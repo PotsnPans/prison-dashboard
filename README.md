@@ -1,15 +1,34 @@
 # Debriefed · Prisons in England and Wales
 
-[Open the dashboard](https://potsnpans.github.io/prison-dashboard/)
+[Open a prison](https://potsnpans.github.io/prison-dashboard/) · [National figures](https://potsnpans.github.io/prison-dashboard/?page=national) · [Update history](https://github.com/PotsnPans/prison-dashboard/actions/workflows/refresh.yml) · [Measure audit](measure-audit.csv)
 
-Explore individual establishments, compare matching periods, and export selected figures with publication links. This independent dashboard uses a snapshot collected on 26 December 2026. Each measure shows its own reporting period. Check the linked publications for revisions and definitions.
+Press **/** to find an establishment. Select any figure for its reporting period, definition, publication and history. Stars save a selection in your browser under **Highlights**. CSV exports include the relevant source links. The separate England and Wales view covers national figures that cannot be assigned to one establishment.
 
-Choose an establishment or press **/** to search. Select a measure to see the original reporting label, definition, history and source. Stars save highlights in the current browser. Use **Copy with sources** to take selected figures into your own notes.
+## Data checks
 
-The dashboard runs entirely in the browser. Download `index.html` to use the snapshot offline. External publication links require an internet connection. The full archive of original documents is held separately.
+GitHub Actions checks supported sources daily at 07:23 and 16:23 UTC and on a manual run. GitHub can delay scheduled jobs. Standard public Linux runners and GitHub Pages are used. The workflow is restricted to this public repository. No paid API, database, ChatGPT account or local service is required. Only the current standalone HTML is deployed. An offline copy stays at the version you downloaded.
 
-## Sources and interpretation
+**About the data** shows the last successful checks. Check dates differ from reporting dates. Releases with unsupported layouts or failed validation can require manual review. Previously accepted data stays available. Check the workflow log if the site flags a problem. GitHub may disable schedules after 60 days of repository inactivity. Successful checks normally record the new check date in this repository daily.
 
-Sources include the [Ministry of Justice](https://data.justice.gov.uk/prisons), HM Prison and Probation Service, HM Inspectorate of Prisons and the Care Quality Commission. Contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/) where applicable. See individual publications for other rights and attribution. This project is independent of the publishers.
+| Publication | What updates |
+| --- | --- |
+| GOV.UK monthly population | Population, capacity, occupancy and differences. Published estate totals are checked against site rows, allowing for the operating margin. |
+| Justice Data | National time series and breakdowns from six topic feeds and the overview. National figures use their own periods and populations. |
+| MoJ and HMPPS | Supported safety, youth custody, workforce, performance, annual digest, cost, accredited programme, course attendance and proven reoffending tables. |
+| HM Inspectorate of Prisons | Recognised report pages, questionnaire summaries, staff survey summaries and annual inspection judgements. Reports and judgements are released separately. |
+| Care Quality Commission | English care directory registrations linked by establishment and address. Registration does not indicate quality. |
 
-Joint reporting units overlap with individual sites. Do not add the two together. Missing and withheld values do not imply zero. Differences in population and function matter when comparing establishments.
+The October 2026 register, historical archive, workbook name matches, one-off education plans and discontinued series are fixed references. New establishments, substantial format changes, new datasets, changes of definition and historical revisions outside the periods covered by the importers require review. This process updates the website independently of the original local raw archive.
+
+## Reading the figures
+
+- Occupancy uses operational capacity. A site can have operational places left while exceeding uncrowded capacity. The excess does not count everyone sharing a crowded cell.
+- Monthly incident shading compares cells within a row. Categories overlap. Youth figures cover overlapping years. Missing or withheld values do not mean zero.
+- Target markers use the matching period. Changes between percentages are percentage points. Peer medians use other reporting sites with the same register function and source period. Counts are sensitive to establishment size.
+- The measure audit lists the display rules for all 377 establishment measures and 38 national measures at launch. The actual display adapts to the number and spacing of observations for each prison. Short histories use labelled values, ordinal assessments retain their scale and national breakdowns use their own denominators.
+
+## Maintenance
+
+Run Python 3.12 with the dependencies in `refresh/requirements.txt`. Run `python refresh/build.py` to compile the editable `web/` interface while retaining the current embedded dataset. Run `python refresh/update.py` to check the sources and `python refresh/test_site.py` to validate the result. Exit code 2 indicates a source needs review. The workflow deploys validated changes before flagging that warning. Use **Run workflow** to retry after a publisher outage.
+
+Independent project using public information from the [Ministry of Justice](https://data.justice.gov.uk/prisons), HM Prison and Probation Service, HM Inspectorate of Prisons and CQC. Contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/) where applicable. See individual publications for other rights and attribution.

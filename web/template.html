@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en-GB" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Prison overview · Debriefed</title>
+<style>@TOKENS@
+@CSS@</style>
+</head>
+<body>
+<div id="layout">
+<aside id="sidebar">
+<div class="brand"><span class="logo">@LOGO@</span><strong>Debriefed</strong></div>
+<div class="toggleRow"><button class="icon" id="collapse" data-act="collapse" aria-label="Collapse sidebar"></button></div>
+<nav id="nav" aria-label="Main"></nav>
+<div class="bottom" id="bottom"></div>
+</aside>
+<div id="shade" data-act="close-menu"></div>
+<div class="main">
+<header id="header"></header>
+<main id="main"><div class="loading">Opening the local prison data…</div></main>
+</div>
+</div>
+<dialog id="dialog" aria-labelledby="modalTitle"><div id="modal"></div></dialog>
+<div id="toast" role="status"></div><div id="tip" hidden></div>
+<script id="payload" type="application/octet-stream">@DATA@</script>
+<!-- @LICENSE@ -->
+<script>const icons=@ICONS@;
+@APP@
+</script>
+</body></html>

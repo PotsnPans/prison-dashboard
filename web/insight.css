@@ -1,0 +1,26 @@
+.checklist{display:grid;gap:6px}.checklist>div,.periodCell{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}.checklist b{white-space:nowrap}
+.surveyScale,.peerAxis{position:relative;display:block;background:var(--soft);height:6px;border-radius:5px;margin:6px 0;min-width:0}
+.surveyScale i{display:block;height:100%;background:var(--accent);border-radius:5px}
+.evHeadline strong{flex:1;min-width:56px}.evAnswer strong{display:block}
+.periods,.peerSpread{padding:16px;margin:16px 0;border:1px solid var(--line);border-radius:12px}
+.periodCell{display:grid;grid-template-columns:minmax(80px,1fr) minmax(40px,2fr) minmax(110px,1fr)}
+.periodCell:last-child{border:0}.periodCell>b{text-align:right;overflow-wrap:anywhere}
+.steps{display:flex;gap:4px}.steps i{flex:1;background:var(--soft);height:10px;border-radius:3px}.steps i.filled{background:var(--accent)}
+.peerSpread{font-size:14px}.peerSpread strong{color:var(--hi)}.peerSpread span{color:var(--amber)}.peerSpread .between{gap:7px;flex-wrap:wrap}.peerSpread small{font-size:13px}
+.peerAxis{margin:20px 6px;height:4px}.peerAxis>*{position:absolute;top:50%;transform:translate(-50%,-50%);width:7px;height:7px;background:var(--muted);border-radius:50%}.peerAxis b{height:23px;width:3px;background:var(--amber);border-radius:2px}.peerAxis em{height:14px;width:14px;background:var(--hi);box-shadow:0 0 0 2px var(--surface)}
+.estateHero>div:last-child,.nationalFeatures{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.estateHero>div:last-child>div,.natFeature{display:grid;align-content:start;justify-content:stretch;text-align:left;gap:5px;min-width:0;overflow-wrap:anywhere;color:var(--ink2);font-size:14px;line-height:1.4}
+.estateHero strong{font-size:28px;color:var(--ink);letter-spacing:-.6px}.estateHero small,.natFeature small,.natItem small{font-size:14px;color:var(--muted)}
+.natFeature{padding:14px;border:1px solid var(--border);border-radius:12px;background:var(--raised);grid-template-rows:auto 1fr auto auto auto;height:100%}.natFeature:hover{border-color:var(--accent)}
+.natFeature strong{font-size:20px;color:var(--ink);letter-spacing:-.4px}
+.natFeature small:first-child{display:flex;align-items:center;justify-content:space-between;gap:6px}.natFeature svg,.natItem summary svg{width:16px;height:16px;color:var(--hi)}
+.nationalFeatures{margin-top:14px}
+.natHeading{margin-top:24px;padding:10px 12px;background:var(--soft);border-radius:7px;font-size:16px}
+.natItem{border-bottom:1px solid var(--line);scroll-margin-top:80px}
+.natItem summary{display:grid;grid-template-columns:18px 1fr minmax(165px,auto) minmax(130px,auto);align-items:center;gap:12px;cursor:pointer;font-size:15px;list-style:none;padding:15px 12px}.natItem summary b,.natLine b{text-align:right}.natItem summary:hover{background:var(--soft)}.natItem[open] summary svg{transform:rotate(90deg)}.natItem[open] summary span{color:var(--hi);font-weight:600}
+.natDetail{padding:0 16px 18px 42px}.natDetail .note{margin:0 0 12px;max-width:90ch}.natRows{max-height:360px;overflow:auto}
+.natLine{display:grid;grid-template-columns:minmax(0,2fr) 2fr 126px 72px;gap:12px;font-size:14px;padding:9px 10px 9px 0;align-items:center;border-bottom:1px solid var(--line)}
+.natLine>span:last-child{text-align:right;color:var(--ink2)}.natSeries .natLine{grid-template-columns:1fr auto}.natLine small{display:block}.natLine b{overflow-wrap:anywhere}
+@media(max-width:1280px){.nationalFeatures{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:800px){.estateHero>div:last-child{grid-template-columns:repeat(2,minmax(0,1fr))}.natItem summary{grid-template-columns:14px 1fr auto;gap:4px 8px;padding:14px 0}.natItem summary small{grid-row:2;grid-column:2/4}.natItem summary b{max-width:96px}.natDetail{padding:0 2px 10px}.natLine{grid-template-columns:1fr auto auto;gap:4px 9px}.natLine div{grid-column:1/-1;grid-row:2}.natFeature strong{font-size:18px}.natFeature{padding:10px}.periodCell{gap:5px;grid-template-columns:minmax(70px,1fr) 1fr minmax(80px,1.3fr)}.peerSpread,.periods{padding:10px}}
+@media(max-width:450px){.natFeature small,.natFeature span{font-size:13px}.natFeature svg{display:none}.nationalFeatures{gap:7px}.estateBody{padding:13px}.estateHero strong{font-size:23px}}

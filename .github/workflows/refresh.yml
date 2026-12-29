@@ -1,0 +1,93 @@
+name: Refresh prison dashboard
+on:
+  schedule:
+    - cron: '23 7,16 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions: {}
+concurrency:
+  group: prison-dashboard
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.event.repository.private == false && github.repository == 'PotsnPans/prison-dashboard'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    outputs:
+      publish: ${{ steps.publish.outputs.publish }}
+      review: ${{ steps.refresh.outputs.review }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Prepare public data readers
+        run: python -m pip install --only-binary=:all: -r refresh/requirements.txt
+      - name: Check official publications
+        id: refresh
+        run: |
+          python -B refresh/build.py
+          rc=0
+          python -B refresh/update.py || rc=$?
+          if [ "$rc" -eq 2 ]; then
+            echo "review=true" >> "$GITHUB_OUTPUT"
+          elif [ "$rc" -ne 0 ]; then
+            exit "$rc"
+          fi
+          python -B refresh/test_site.py
+          node --check web/app.js
+          for module in web/*.js; do node --check "$module"; done
+      - name: Save validated snapshot
+        id: publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- index.html; then
+            if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then exit 0; fi
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -- index.html
+            git commit -m "Refresh validated prison data and source check dates" -- index.html
+            gh auth setup-git
+            git push origin HEAD:main
+          fi
+          mkdir public
+          cp index.html public/
+          echo "publish=true" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-pages-artifact@v4
+        if: steps.publish.outputs.publish == 'true'
+        with:
+          path: public
+          retention-days: 1
+  deploy:
+    needs: check
+    if: needs.check.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish dashboard
+        id: deployment
+        uses: actions/deploy-pages@v4
+  review:
+    needs: [check, deploy]
+    if: always() && needs.check.outputs.review == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "::error::One or more publications need review. See the check job. Previously verified figures were retained."
+          exit 1

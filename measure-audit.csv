@@ -1,0 +1,416 @@
+Scope,Topic,Measure ID,Measure,Unit or type,Presentation,Period slots at launch,Source
+Establishment,Population,population,Prison population,count,Period values or trend,191,https://www.gov.uk/government/publications/prison-population-monthly-prison-figures-2026
+Establishment,Population,operational_capacity,Operational capacity,places,Period values or trend,191,https://www.gov.uk/government/publications/prison-population-monthly-prison-figures-2026
+Establishment,Population,occupancy,Occupancy,%,Percentage bars or trend,191,https://www.gov.uk/government/publications/prison-population-monthly-prison-figures-2026
+Establishment,Population,in_use_cna,Uncrowded capacity,places,Period values or trend,191,https://www.gov.uk/government/publications/prison-population-monthly-prison-figures-2026
+Establishment,Population,baseline_cna,Baseline normal accommodation,places,Period values or trend,191,https://www.gov.uk/government/publications/prison-population-monthly-prison-figures-2026
+Establishment,Population,difference,Capacity minus population,places,Period values or trend,191,https://www.gov.uk/government/publications/prison-population-monthly-prison-figures-2026
+Establishment,Population,above,Population minus uncrowded capacity,people,Period values or trend,191,https://www.gov.uk/government/publications/prison-population-monthly-prison-figures-2026
+Establishment,Safety,saf_assaults,Assaults,count,Period values or trend,23,https://www.gov.uk/government/statistics/safety-in-custody-quarterly-update-to-june-2026
+Establishment,Safety,saf_assaults_month,Assaults by month,count,Period values or trend,282,https://www.gov.uk/government/statistics/safety-in-custody-quarterly-update-to-june-2026
+Establishment,Safety,saf_serious,Serious assaults,count,Period values or trend,23,https://www.gov.uk/government/statistics/safety-in-custody-quarterly-update-to-june-2026
+Establishment,Safety,saf_serious_month,Serious assaults by month,count,Period values or trend,282,https://www.gov.uk/government/statistics/safety-in-custody-quarterly-update-to-june-2026
+Establishment,Safety,saf_prisoner,Prisoner-on-prisoner assaults,count,Period values or trend,23,https://www.gov.uk/government/statistics/safety-in-custody-quarterly-update-to-june-2026
+Establishment,Safety,saf_prisoner_month,Prisoner-on-prisoner assaults by month,count,Period values or trend,282,https://www.gov.uk/government/statistics/safety-in-custody-quarterly-update-to-june-2026
+Establishment,Safety,saf_prisoner_serious,Serious prisoner-on-prisoner assaults,count,Period values or trend,23,https://www.gov.uk/government/statistics/safety-in-custody-quarterly-update-to-june-2026
+Establishment,Safety,saf_prisoner_serious_month,Serious prisoner-on-prisoner assaults by month,count,Period values or trend,282,https://www.gov.uk/government/statistics/safety-in-custody-quarterly-update-to-june-2026
+Establishment,Safety,saf_staff,Assaults on staff,count,Period values or trend,23,https://www.gov.uk/government/statistics/safety-in-custody-quarterly-update-to-june-2026
+Establishment,Safety,saf_staff_month,Assaults on staff by month,count,Period values or trend,282,https://www.gov.uk/government/statistics/safety-in-custody-quarterly-update-to-june-2026
+Establishment,Safety,saf_staff_serious,Serious assaults on staff,count,Period values or trend,23,https://www.gov.uk/government/statistics/safety-in-custody-quarterly-update-to-june-2026
+Establishment,Safety,saf_staff_serious_month,Serious assaults on staff by month,count,Period values or trend,282,https://www.gov.uk/government/statistics/safety-in-custody-quarterly-update-to-june-2026
+Establishment,Safety,saf_harm,Self-harm incidents,count,Period values or trend,22,https://www.gov.uk/government/statistics/safety-in-custody-quarterly-update-to-june-2026
+Establishment,Safety,saf_harm_month,Self-harm incidents by month,count,Period values or trend,270,https://www.gov.uk/government/statistics/safety-in-custody-quarterly-update-to-june-2026
+Establishment,Safety,saf_hospital,Self-harm requiring hospital treatment,count,Period values or trend,22,https://www.gov.uk/government/statistics/safety-in-custody-quarterly-update-to-june-2026
+Establishment,Safety,saf_hospital_month,Self-harm requiring hospital treatment by month,count,Period values or trend,270,https://www.gov.uk/government/statistics/safety-in-custody-quarterly-update-to-june-2026
+Establishment,Safety,saf_assault_rate,Assault rate,"per 1,000",Period values or trend,126,https://www.gov.uk/government/statistics/safety-in-custody-quarterly-update-to-june-2026
+Establishment,Safety,saf_deaths,Deaths in custody,count,Period values or trend,48,https://www.gov.uk/government/statistics/safety-in-custody-quarterly-update-to-june-2026
+Establishment,Safety,saf_self_inflicted,Self-inflicted deaths,count,Period values or trend,48,https://www.gov.uk/government/statistics/safety-in-custody-quarterly-update-to-june-2026
+Establishment,Safety,saf_natural,Deaths from natural causes,count,Period values or trend,48,https://www.gov.uk/government/statistics/safety-in-custody-quarterly-update-to-june-2026
+Establishment,Safety,saf_deaths_sep,Deaths in the year to September,count,Period values or trend,26,https://www.gov.uk/government/statistics/safety-in-custody-quarterly-update-to-june-2026
+Establishment,Population,saf_average_population,Average prison population,count,Period values or trend,31,https://www.gov.uk/government/statistics/hmpps-annual-digest-april-2025-to-march-2026
+Establishment,Population,saf_crowding,Prisoners in crowded cells,%,Percentage bars or trend,28,https://www.gov.uk/government/statistics/hmpps-annual-digest-april-2025-to-march-2026
+Establishment,Population,saf_crowded,Average prisoners in crowded cells,count,Period values or trend,15,https://www.gov.uk/government/statistics/hmpps-annual-digest-april-2025-to-march-2026
+Establishment,Population,saf_double_crowding,Two prisoners in a single cell,%,Percentage bars or trend,31,https://www.gov.uk/government/statistics/hmpps-annual-digest-april-2025-to-march-2026
+Establishment,Population,saf_double_crowded,Average prisoners sharing single cells,count,Period values or trend,10,https://www.gov.uk/government/statistics/hmpps-annual-digest-april-2025-to-march-2026
+Establishment,Outcomes,saf_cas2,CAS-2 referrals,count,Period values or trend,11,https://www.gov.uk/government/statistics/hmpps-annual-digest-april-2025-to-march-2026
+Establishment,Security,saf_phones,Mobile phones found by month,count,Period values or trend,126,https://www.gov.uk/government/statistics/hmpps-annual-digest-april-2025-to-march-2026
+Establishment,Security,saf_sims,SIM cards found by month,count,Period values or trend,126,https://www.gov.uk/government/statistics/hmpps-annual-digest-april-2025-to-march-2026
+Establishment,Security,saf_absconds,Absconds,count,Period values or trend,31,https://www.gov.uk/government/statistics/hmpps-annual-digest-april-2025-to-march-2026
+Establishment,Security,saf_escape_cat_a,Category A escapes,count,Period values or trend,31,https://www.gov.uk/government/statistics/hmpps-annual-digest-april-2025-to-march-2026
+Establishment,Security,saf_escape_site,Escapes from establishments,count,Period values or trend,31,https://www.gov.uk/government/statistics/hmpps-annual-digest-april-2025-to-march-2026
+Establishment,Security,saf_escape_hmpps,Escapes from HMPPS escorts,count,Period values or trend,31,https://www.gov.uk/government/statistics/hmpps-annual-digest-april-2025-to-march-2026
+Establishment,Security,saf_rotl,Temporary release failures,count,Period values or trend,22,https://www.gov.uk/government/statistics/hmpps-annual-digest-april-2025-to-march-2026
+Establishment,Security,saf_release_error,Releases in error,count,Period values or trend,20,https://www.gov.uk/government/statistics/hmpps-annual-digest-april-2025-to-march-2026
+Establishment,Security,saf_rotl_late,Late return from temporary release,count,Period values or trend,15,https://www.gov.uk/government/statistics/hmpps-annual-digest-april-2025-to-march-2026
+Establishment,Security,saf_rotl_return,Failures to return after temporary release,count,Period values or trend,15,https://www.gov.uk/government/statistics/hmpps-annual-digest-april-2025-to-march-2026
+Establishment,Security,saf_rotl_other,Other temporary release failures,count,Period values or trend,15,https://www.gov.uk/government/statistics/hmpps-annual-digest-april-2025-to-march-2026
+Establishment,Security,saf_rotl_offence,Temporary release failures involving an offence,count,Period values or trend,15,https://www.gov.uk/government/statistics/hmpps-annual-digest-april-2025-to-march-2026
+Establishment,Security,saf_rotl_unknown,Unclassified temporary release failures,count,Period values or trend,10,https://www.gov.uk/government/statistics/hmpps-annual-digest-april-2025-to-march-2026
+Establishment,Security,saf_barricades,Barricade incidents,count,Period values or trend,19,https://www.gov.uk/government/statistics/hmpps-annual-digest-april-2025-to-march-2026
+Establishment,Security,saf_active,Active concerted indiscipline,count,Period values or trend,19,https://www.gov.uk/government/statistics/hmpps-annual-digest-april-2025-to-march-2026
+Establishment,Security,saf_indiscipline,Concerted indiscipline,count,Period values or trend,19,https://www.gov.uk/government/statistics/hmpps-annual-digest-april-2025-to-march-2026
+Establishment,Security,saf_passive,Passive concerted indiscipline,count,Period values or trend,19,https://www.gov.uk/government/statistics/hmpps-annual-digest-april-2025-to-march-2026
+Establishment,Security,saf_hostage,Hostage incidents,count,Period values or trend,19,https://www.gov.uk/government/statistics/hmpps-annual-digest-april-2025-to-march-2026
+Establishment,Security,saf_at_height,Incidents at height,count,Period values or trend,14,https://www.gov.uk/government/statistics/hmpps-annual-digest-april-2025-to-march-2026
+Establishment,Security,saf_find_drug_equipment,Finds involving drug equipment,count,Period values or trend,17,https://www.gov.uk/government/statistics/hmpps-annual-digest-april-2025-to-march-2026
+Establishment,Security,saf_find_drugs,Finds involving drugs,count,Period values or trend,20,https://www.gov.uk/government/statistics/hmpps-annual-digest-april-2025-to-march-2026
+Establishment,Security,saf_find_alcohol,Finds involving alcohol,count,Period values or trend,11,https://www.gov.uk/government/statistics/hmpps-annual-digest-april-2025-to-march-2026
+Establishment,Security,saf_find_chargers,Finds involving chargers,count,Period values or trend,10,https://www.gov.uk/government/statistics/hmpps-annual-digest-april-2025-to-march-2026
+Establishment,Security,saf_find_distilling,Finds involving distilling equipment,count,Period values or trend,11,https://www.gov.uk/government/statistics/hmpps-annual-digest-april-2025-to-march-2026
+Establishment,Security,saf_find_memory_cards,Finds involving memory cards,count,Period values or trend,10,https://www.gov.uk/government/statistics/hmpps-annual-digest-april-2025-to-march-2026
+Establishment,Security,saf_find_phones,Finds involving mobile phones,count,Period values or trend,13,https://www.gov.uk/government/statistics/hmpps-annual-digest-april-2025-to-march-2026
+Establishment,Security,saf_find_digital,Finds involving other digital,count,Period values or trend,4,https://www.gov.uk/government/statistics/hmpps-annual-digest-april-2025-to-march-2026
+Establishment,Security,saf_find_other,Finds involving other finds,count,Period values or trend,11,https://www.gov.uk/government/statistics/hmpps-annual-digest-april-2025-to-march-2026
+Establishment,Security,saf_find_phone_accessories,Finds involving other mobile phone related,count,Period values or trend,10,https://www.gov.uk/government/statistics/hmpps-annual-digest-april-2025-to-march-2026
+Establishment,Security,saf_find_sims,Finds involving SIM cards,count,Period values or trend,13,https://www.gov.uk/government/statistics/hmpps-annual-digest-april-2025-to-march-2026
+Establishment,Security,saf_find_tobacco,Finds involving tobacco,count,Period values or trend,9,https://www.gov.uk/government/statistics/hmpps-annual-digest-april-2025-to-march-2026
+Establishment,Security,saf_find_weapons,Finds involving weapons,count,Period values or trend,11,https://www.gov.uk/government/statistics/hmpps-annual-digest-april-2025-to-march-2026
+Establishment,Security,saf_drug_other,Drug finds · Other,count,Period values or trend,26,https://www.gov.uk/government/statistics/hmpps-annual-digest-april-2025-to-march-2026
+Establishment,Security,saf_drug_cocaine,Drug finds · Cocaine,count,Period values or trend,26,https://www.gov.uk/government/statistics/hmpps-annual-digest-april-2025-to-march-2026
+Establishment,Security,saf_drug_cannabis,Drug finds · Cannabis,count,Period values or trend,26,https://www.gov.uk/government/statistics/hmpps-annual-digest-april-2025-to-march-2026
+Establishment,Security,saf_drug_heroin,Drug finds · Diamorphine (Heroin),count,Period values or trend,26,https://www.gov.uk/government/statistics/hmpps-annual-digest-april-2025-to-march-2026
+Establishment,Security,saf_drug_amphetamine,Drug finds · Amphetamine,count,Period values or trend,26,https://www.gov.uk/government/statistics/hmpps-annual-digest-april-2025-to-march-2026
+Establishment,Security,saf_drug_tranquillisers,Drug finds · Tranquillisers,count,Period values or trend,26,https://www.gov.uk/government/statistics/hmpps-annual-digest-april-2025-to-march-2026
+Establishment,Security,saf_drug_barbiturates,Drug finds · Barbiturates,count,Period values or trend,26,https://www.gov.uk/government/statistics/hmpps-annual-digest-april-2025-to-march-2026
+Establishment,Security,saf_drug_psychoactive,Drug finds · Psychoactive substances,count,Period values or trend,11,https://www.gov.uk/government/statistics/hmpps-annual-digest-april-2025-to-march-2026
+Establishment,Security,saf_drug_unknown,Drug finds · Unknown,count,Period values or trend,11,https://www.gov.uk/government/statistics/hmpps-annual-digest-april-2025-to-march-2026
+Establishment,Security,saf_drug_steroids,Drug finds · Steroids,count,Period values or trend,11,https://www.gov.uk/government/statistics/hmpps-annual-digest-april-2025-to-march-2026
+Establishment,Security,saf_drug_buprenorphine,Drug finds · Buprenorphine,count,Period values or trend,11,https://www.gov.uk/government/statistics/hmpps-annual-digest-april-2025-to-march-2026
+Establishment,Security,saf_drug_lsd,Drug finds · LSD,count,Period values or trend,26,https://www.gov.uk/government/statistics/hmpps-annual-digest-april-2025-to-march-2026
+Establishment,Security,saf_drug_methadone,Drug finds · Methadone,count,Period values or trend,11,https://www.gov.uk/government/statistics/hmpps-annual-digest-april-2025-to-march-2026
+Establishment,Security,saf_drug_gabapentin,Drug finds · Gabapentin,count,Period values or trend,11,https://www.gov.uk/government/statistics/hmpps-annual-digest-april-2025-to-march-2026
+Establishment,Security,saf_drug_tramadol,Drug finds · Tramadol,count,Period values or trend,11,https://www.gov.uk/government/statistics/hmpps-annual-digest-april-2025-to-march-2026
+Establishment,Security,saf_drug_pregabalin,Drug finds · Pregabalin,count,Period values or trend,11,https://www.gov.uk/government/statistics/hmpps-annual-digest-april-2025-to-march-2026
+Establishment,Security,saf_drug_benzodiazepines,Drug finds · Benzodiazepines,count,Period values or trend,10,https://www.gov.uk/government/statistics/hmpps-annual-digest-april-2025-to-march-2026
+Establishment,Security,saf_drug_ketamine,Drug finds · Ketamine,count,Period values or trend,5,https://www.gov.uk/government/statistics/hmpps-annual-digest-april-2025-to-march-2026
+Establishment,Safety,saf_youth_population,Youth · Average population,count,Period values or trend,23,https://www.gov.uk/government/statistics/safety-in-the-children-and-young-people-secure-estate-update-to-june-2026
+Establishment,Safety,saf_youth_assaults,Youth · Assaults,count,Period values or trend,23,https://www.gov.uk/government/statistics/safety-in-the-children-and-young-people-secure-estate-update-to-june-2026
+Establishment,Safety,saf_youth_assault_rate,Youth · Assault rate,per 100,Period values or trend,23,https://www.gov.uk/government/statistics/safety-in-the-children-and-young-people-secure-estate-update-to-june-2026
+Establishment,Safety,saf_youth_serious,Youth · Serious assaults,count,Period values or trend,23,https://www.gov.uk/government/statistics/safety-in-the-children-and-young-people-secure-estate-update-to-june-2026
+Establishment,Safety,saf_youth_serious_rate,Youth · Serious assault rate,per 100,Period values or trend,23,https://www.gov.uk/government/statistics/safety-in-the-children-and-young-people-secure-estate-update-to-june-2026
+Establishment,Safety,saf_youth_peers,Youth · Assaults between young people,count,Period values or trend,23,https://www.gov.uk/government/statistics/safety-in-the-children-and-young-people-secure-estate-update-to-june-2026
+Establishment,Safety,saf_youth_peer_rate,Youth · Assaults between young people,per 100,Period values or trend,23,https://www.gov.uk/government/statistics/safety-in-the-children-and-young-people-secure-estate-update-to-june-2026
+Establishment,Safety,saf_youth_peers_serious,Youth · Serious assaults between young people,count,Period values or trend,23,https://www.gov.uk/government/statistics/safety-in-the-children-and-young-people-secure-estate-update-to-june-2026
+Establishment,Safety,saf_youth_peers_serious_rate,Youth · Serious assaults between young people,per 100,Period values or trend,23,https://www.gov.uk/government/statistics/safety-in-the-children-and-young-people-secure-estate-update-to-june-2026
+Establishment,Safety,saf_youth_staff,Youth · Assaults on staff,count,Period values or trend,23,https://www.gov.uk/government/statistics/safety-in-the-children-and-young-people-secure-estate-update-to-june-2026
+Establishment,Safety,saf_youth_staff_rate,Youth · Assaults on staff,per 100,Period values or trend,23,https://www.gov.uk/government/statistics/safety-in-the-children-and-young-people-secure-estate-update-to-june-2026
+Establishment,Safety,saf_youth_staff_serious,Youth · Serious assaults on staff,count,Period values or trend,23,https://www.gov.uk/government/statistics/safety-in-the-children-and-young-people-secure-estate-update-to-june-2026
+Establishment,Safety,saf_youth_staff_serious_rate,Youth · Serious assaults on staff,per 100,Period values or trend,23,https://www.gov.uk/government/statistics/safety-in-the-children-and-young-people-secure-estate-update-to-june-2026
+Establishment,Safety,saf_youth_harm,Youth · Self-harm incidents,count,Period values or trend,23,https://www.gov.uk/government/statistics/safety-in-the-children-and-young-people-secure-estate-update-to-june-2026
+Establishment,Safety,saf_youth_harm_rate,Youth · Self-harm rate,per 100,Period values or trend,23,https://www.gov.uk/government/statistics/safety-in-the-children-and-young-people-secure-estate-update-to-june-2026
+Establishment,Safety,saf_youth_people_harm,Youth · Young people who self-harmed,count,Period values or trend,23,https://www.gov.uk/government/statistics/safety-in-the-children-and-young-people-secure-estate-update-to-june-2026
+Establishment,Safety,saf_youth_people_harm_rate,Youth · Young people who self-harmed,per 100,Period values or trend,23,https://www.gov.uk/government/statistics/safety-in-the-children-and-young-people-secure-estate-update-to-june-2026
+Establishment,Safety,saf_youth_harm_frequency,Youth · Incidents per young person who self-harmed,per person,Period values or trend,23,https://www.gov.uk/government/statistics/safety-in-the-children-and-young-people-secure-estate-update-to-june-2026
+Establishment,Safety,saf_youth_harm_injury,Youth · Self-harm injuries requiring treatment,count,Period values or trend,23,https://www.gov.uk/government/statistics/safety-in-the-children-and-young-people-secure-estate-update-to-june-2026
+Establishment,Safety,saf_youth_harm_injury_pct,Youth · Self-harm with injury,%,Percentage bars or trend,23,https://www.gov.uk/government/statistics/safety-in-the-children-and-young-people-secure-estate-update-to-june-2026
+Establishment,Safety,saf_youth_harm_hospital,Youth · Self-harm requiring hospital attendance,count,Period values or trend,23,https://www.gov.uk/government/statistics/safety-in-the-children-and-young-people-secure-estate-update-to-june-2026
+Establishment,Safety,saf_youth_harm_hospital_pct,Youth · Self-harm requiring hospital attendance,%,Percentage bars or trend,23,https://www.gov.uk/government/statistics/safety-in-the-children-and-young-people-secure-estate-update-to-june-2026
+Establishment,Safety,saf_youth_force,Youth · Uses of force,count,Period values or trend,4,https://www.gov.uk/government/statistics/safety-in-the-children-and-young-people-secure-estate-update-to-june-2026
+Establishment,Safety,saf_youth_force_rate,Youth · Use of force rate,per 100,Period values or trend,4,https://www.gov.uk/government/statistics/safety-in-the-children-and-young-people-secure-estate-update-to-june-2026
+Establishment,Safety,saf_youth_people_force,Youth · Young people subjected to force,count,Period values or trend,4,https://www.gov.uk/government/statistics/safety-in-the-children-and-young-people-secure-estate-update-to-june-2026
+Establishment,Safety,saf_youth_people_force_rate,Youth · Young people subjected to force,per 100,Period values or trend,4,https://www.gov.uk/government/statistics/safety-in-the-children-and-young-people-secure-estate-update-to-june-2026
+Establishment,Safety,saf_youth_force_injury,Youth · Force resulting in minor injury requiring treatment,count,Period values or trend,4,https://www.gov.uk/government/statistics/safety-in-the-children-and-young-people-secure-estate-update-to-june-2026
+Establishment,Safety,saf_youth_force_injury_pct,Youth · Force resulting in minor injury,%,Percentage bars or trend,4,https://www.gov.uk/government/statistics/safety-in-the-children-and-young-people-secure-estate-update-to-june-2026
+Establishment,Safety,saf_youth_force_serious,Youth · Force resulting in serious injury,count,Period values or trend,4,https://www.gov.uk/government/statistics/safety-in-the-children-and-young-people-secure-estate-update-to-june-2026
+Establishment,Safety,saf_youth_force_serious_pct,Youth · Force resulting in serious injury,%,Percentage bars or trend,4,https://www.gov.uk/government/statistics/safety-in-the-children-and-young-people-secure-estate-update-to-june-2026
+Establishment,Safety,saf_youth_force_others,Youth · Force to prevent harm to others,count,Period values or trend,4,https://www.gov.uk/government/statistics/safety-in-the-children-and-young-people-secure-estate-update-to-june-2026
+Establishment,Safety,saf_youth_force_self,Youth · Force to prevent harm to self,count,Period values or trend,4,https://www.gov.uk/government/statistics/safety-in-the-children-and-young-people-secure-estate-update-to-june-2026
+Establishment,Safety,saf_youth_force_other,Youth · Force for another reason,count,Period values or trend,4,https://www.gov.uk/government/statistics/safety-in-the-children-and-young-people-secure-estate-update-to-june-2026
+Establishment,Safety,saf_youth_force_short,Youth · Force lasting up to two minutes,count,Period values or trend,4,https://www.gov.uk/government/statistics/safety-in-the-children-and-young-people-secure-estate-update-to-june-2026
+Establishment,Safety,saf_youth_force_medium,Youth · Force lasting two to five minutes,count,Period values or trend,4,https://www.gov.uk/government/statistics/safety-in-the-children-and-young-people-secure-estate-update-to-june-2026
+Establishment,Safety,saf_youth_force_long,Youth · Force lasting over five minutes,count,Period values or trend,4,https://www.gov.uk/government/statistics/safety-in-the-children-and-young-people-secure-estate-update-to-june-2026
+Establishment,Safety,saf_youth_mmpr,Youth · Physical restraint or exceptional safety measures,count,Period values or trend,4,https://www.gov.uk/government/statistics/safety-in-the-children-and-young-people-secure-estate-update-to-june-2026
+Establishment,Safety,saf_youth_mmpr_rate,Youth · Physical restraint or exceptional safety measures,per 100,Period values or trend,4,https://www.gov.uk/government/statistics/safety-in-the-children-and-young-people-secure-estate-update-to-june-2026
+Establishment,Safety,saf_youth_low,Youth · Low-level physical restraint,count,Period values or trend,4,https://www.gov.uk/government/statistics/safety-in-the-children-and-young-people-secure-estate-update-to-june-2026
+Establishment,Safety,saf_youth_medium,Youth · Medium-level physical restraint,count,Period values or trend,4,https://www.gov.uk/government/statistics/safety-in-the-children-and-young-people-secure-estate-update-to-june-2026
+Establishment,Safety,saf_youth_high,Youth · High-level physical restraint,count,Period values or trend,4,https://www.gov.uk/government/statistics/safety-in-the-children-and-young-people-secure-estate-update-to-june-2026
+Establishment,Safety,saf_youth_stc_separations,Youth · STC separations,count,Period values or trend,4,https://www.gov.uk/government/statistics/safety-in-the-children-and-young-people-secure-estate-update-to-june-2026
+Establishment,Safety,saf_youth_stc_separation_rate,Youth · STC separation rate,per 100,Period values or trend,4,https://www.gov.uk/government/statistics/safety-in-the-children-and-young-people-secure-estate-update-to-june-2026
+Establishment,Safety,saf_youth_stc_people,Youth · Young people separated in STCs,count,Period values or trend,4,https://www.gov.uk/government/statistics/safety-in-the-children-and-young-people-secure-estate-update-to-june-2026
+Establishment,Safety,saf_youth_stc_people_rate,Youth · Young people separated in STCs,per 100,Period values or trend,4,https://www.gov.uk/government/statistics/safety-in-the-children-and-young-people-secure-estate-update-to-june-2026
+Establishment,Safety,saf_youth_stc_others,Youth · STC separations to prevent harm to others,count,Period values or trend,4,https://www.gov.uk/government/statistics/safety-in-the-children-and-young-people-secure-estate-update-to-june-2026
+Establishment,Safety,saf_youth_stc_self,Youth · STC separations to prevent harm to self,count,Period values or trend,4,https://www.gov.uk/government/statistics/safety-in-the-children-and-young-people-secure-estate-update-to-june-2026
+Establishment,Safety,saf_youth_stc_other,Youth · STC separations for another reason,count,Period values or trend,4,https://www.gov.uk/government/statistics/safety-in-the-children-and-young-people-secure-estate-update-to-june-2026
+Establishment,Safety,saf_youth_separations,Youth · YOI separations,count,Period values or trend,4,https://www.gov.uk/government/statistics/safety-in-the-children-and-young-people-secure-estate-update-to-june-2026
+Establishment,Safety,saf_youth_separations_rate,Youth · YOI separation rate,per 100,Period values or trend,4,https://www.gov.uk/government/statistics/safety-in-the-children-and-young-people-secure-estate-update-to-june-2026
+Establishment,Safety,saf_youth_separated,Youth · Young people separated in YOIs,count,Period values or trend,4,https://www.gov.uk/government/statistics/safety-in-the-children-and-young-people-secure-estate-update-to-june-2026
+Establishment,Safety,saf_youth_separated_rate,Youth · Young people separated in YOIs,per 100,Period values or trend,4,https://www.gov.uk/government/statistics/safety-in-the-children-and-young-people-secure-estate-update-to-june-2026
+Establishment,Safety,saf_youth_separation_others,Youth · YOI separations to prevent harm to others,count,Period values or trend,4,https://www.gov.uk/government/statistics/safety-in-the-children-and-young-people-secure-estate-update-to-june-2026
+Establishment,Safety,saf_youth_separation_self,Youth · YOI separations to prevent harm to self,count,Period values or trend,4,https://www.gov.uk/government/statistics/safety-in-the-children-and-young-people-secure-estate-update-to-june-2026
+Establishment,Safety,saf_youth_isolation,Youth · YOI self-isolation,count,Period values or trend,4,https://www.gov.uk/government/statistics/safety-in-the-children-and-young-people-secure-estate-update-to-june-2026
+Establishment,Safety,saf_youth_separation_other,Youth · YOI separations for another reason,count,Period values or trend,4,https://www.gov.uk/government/statistics/safety-in-the-children-and-young-people-secure-estate-update-to-june-2026
+Establishment,Safety,saf_youth_days,Youth · Total days separated in YOIs,days,Period values or trend,4,https://www.gov.uk/government/statistics/safety-in-the-children-and-young-people-secure-estate-update-to-june-2026
+Establishment,Safety,saf_youth_days_rate,Youth · Days separated in YOIs,per 100,Period values or trend,4,https://www.gov.uk/government/statistics/safety-in-the-children-and-young-people-secure-estate-update-to-june-2026
+Establishment,Safety,saf_youth_average_days,Youth · Average separation duration in YOIs,days,Period values or trend,4,https://www.gov.uk/government/statistics/safety-in-the-children-and-young-people-secure-estate-update-to-june-2026
+Establishment,Performance,perf_score,Overall performance score,%,Percentage bars or trend,6,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Context,perf_moderation,Rating amended at moderation,text,Published wording,4,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Context,perf_function,Prison function,text,Published wording,4,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Context,perf_area,Executive director region,text,Published wording,2,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Performance,perf_rating,Overall performance rating,rating,Ordered assessment / 4,15,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Performance,perf_irs_assaults,Assault reporting checks,rating,Ordered assessment / 4,3,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Performance,perf_irs_quality,Incident data quality,rating,Ordered assessment / 4,6,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Performance,perf_irs_harm,Self-harm reporting checks,rating,Ordered assessment / 4,3,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Workforce,perf_resignation,Officer resignation rate,%,Percentage bars or trend,5,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Targets,perf_resignation_target,Officer resignation rate · target,%,Matched target and difference,4,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Measure ratings,perf_resignation_rating,Officer resignation rate · rating,rating,Ordered assessment / 4,3,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Workforce,perf_sickness,Staff sickness,days,Period values or trend,12,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Targets,perf_sickness_target,Staff sickness · target,days,Matched target and difference,9,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Measure ratings,perf_sickness_rating,Staff sickness · rating,rating,Ordered assessment / 4,3,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Outcomes,perf_housed,Housed on the first night,%,Percentage bars or trend,6,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Targets,perf_housed_target,Housed on the first night · target,%,Matched target and difference,4,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Measure ratings,perf_housed_rating,Housed on the first night · rating,rating,Ordered assessment / 4,3,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Performance,perf_programmes,Accredited programme completions,count,Period values or trend,5,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Outcomes,perf_employment_6m,Employed 6 months after release,%,Percentage bars or trend,3,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Targets,perf_employment_6m_target,Employed 6 months after release · target,%,Matched target and difference,3,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Measure ratings,perf_employment_6m_rating,Employed 6 months after release · rating,rating,Ordered assessment / 4,3,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Outcomes,perf_employment_6w,Employed 6 weeks after release,%,Percentage bars or trend,6,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Targets,perf_employment_6w_target,Employed 6 weeks after release · target,%,Matched target and difference,4,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Measure ratings,perf_employment_6w_rating,Employed 6 weeks after release · rating,rating,Ordered assessment / 4,3,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Outcomes,perf_family,Family support,score,Period values or trend,4,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Targets,perf_family_target,Family support · target,score,Matched target and difference,2,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Measure ratings,perf_family_rating,Family support · rating,rating,Ordered assessment / 4,3,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Inspections,perf_hmip_release,Preparation for release,rating,Ordered assessment / 4,13,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Performance,perf_keywork,Key work quality,score,Period values or trend,3,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Targets,perf_keywork_target,Key work quality · target,score,Single dated figure,1,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Measure ratings,perf_keywork_rating,Key work quality · rating,rating,Ordered assessment / 4,3,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Performance,perf_keywork_invalid,Invalid key work notes,%,Percentage bars or trend,3,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Targets,perf_keywork_invalid_target,Invalid key work notes · target,%,Single dated figure,1,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Performance,perf_omic,Offender management audit,rating,Ordered assessment / 4,1,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Inspections,perf_hmip_activity,Purposeful activity,rating,Ordered assessment / 4,13,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Prison life,perf_mqpl_activity,Prison life survey · activity,rating,Ordered assessment / 4,3,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Outcomes,perf_rotl_work,Paid work on temporary release,"per 1,000",Period values or trend,3,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Targets,perf_rotl_work_target,Paid work on temporary release · target,"per 1,000",Matched target and difference,3,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Measure ratings,perf_rotl_work_rating,Paid work on temporary release · rating,rating,Ordered assessment / 4,3,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Education,perf_activity,At least half-time activity,%,Single dated figure,1,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Targets,perf_activity_target,At least half-time activity · target,%,Single dated figure,1,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Measure ratings,perf_activity_rating,At least half-time activity · rating,rating,Ordered assessment / 4,1,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Inspections,perf_hmip_respect,Respect,rating,Ordered assessment / 4,13,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Prison life,perf_mqpl_respect,Prison life survey · respect,rating,Ordered assessment / 4,3,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Performance,perf_force,Racial disparity in use of force,rating,Ordered assessment / 4,2,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Performance,perf_staff_assaults,Assaults on staff · assessment rate,"per 1,000",Period values or trend,7,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Targets,perf_staff_assaults_target,Assaults on staff · assessment rate · target,"per 1,000",Matched target and difference,5,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Measure ratings,perf_staff_assaults_rating,Assaults on staff · assessment rate · rating,rating,Ordered assessment / 4,3,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Inspections,perf_hmip_safety,Safety,rating,Ordered assessment / 4,13,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Prison life,perf_mqpl_safety,Prison life survey · safety,rating,Ordered assessment / 4,13,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Performance,perf_mdt_shortfall,Months below drug testing level,months,Period values or trend,5,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Performance,perf_prisoner_assaults,Prisoner assaults · assessment rate,"per 1,000",Period values or trend,7,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Targets,perf_prisoner_assaults_target,Prisoner assaults · assessment rate · target,"per 1,000",Matched target and difference,5,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Measure ratings,perf_prisoner_assaults_rating,Prisoner assaults · assessment rate · rating,rating,Ordered assessment / 4,3,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Performance,perf_drug_tests,Positive mandatory drug tests,%,Percentage bars or trend,4,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Performance,perf_safety_audit,Safety or risk management audit,rating,Ordered assessment / 4,3,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Performance,perf_harm,Self-harm · assessment rate,"per 1,000",Period values or trend,7,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Targets,perf_harm_target,Self-harm · assessment rate · target,"per 1,000",Matched target and difference,5,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Measure ratings,perf_harm_rating,Self-harm · assessment rate · rating,rating,Ordered assessment / 4,3,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Performance,perf_absconds,Absconds · assessment rate,"per 100,000 days",Period values or trend,7,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Targets,perf_absconds_target,Absconds · assessment rate · target,"per 100,000 days",Matched target and difference,5,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Measure ratings,perf_absconds_rating,Absconds · assessment rate · rating,rating,Ordered assessment / 4,3,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Performance,perf_escapes,Escapes from closed prisons,count,Period values or trend,4,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Measure ratings,perf_escapes_rating,Escapes from closed prisons · rating,rating,Ordered assessment / 4,2,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Performance,perf_error,Releases in error · assessment,count,Period values or trend,4,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Performance,perf_security,Security audit,rating,Ordered assessment / 4,14,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Context,perf_peers,Comparator prisons,text,Published wording,2,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Context,perf_date_irs_assaults_checks,IRS - Assaults checks · date,date,Dated record,2,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Context,perf_date_irs_data_quality_audit,IRS - Data Quality Audit · date,date,Dated record,2,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Context,perf_date_irs_self_harm_checks,IRS - Self-harm checks · date,date,Dated record,2,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Context,perf_date_hmip_preparation_for_release,HMIP - Preparation for Release · date,date,Dated record,2,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Context,perf_date_omic_key_work_audit,OMiC Key Work audit · date,date,Dated record,1,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Context,perf_date_hmip_purposeful_activity,HMIP - Purposeful Activity · date,date,Dated record,2,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Context,perf_date_mqpl_purposeful_activity,MQPL - Purposeful Activity · date,date,Dated record,2,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Context,perf_date_hmip_respect,HMIP - Respect · date,date,Dated record,2,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Context,perf_date_mqpl_respect,MQPL - Respect · date,date,Dated record,2,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Context,perf_date_hmip_safety,HMIP - Safety · date,date,Dated record,2,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Context,perf_date_mqpl_safety_security,MQPL - Safety & Security · date,date,Dated record,2,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Context,perf_date_safety_audit_risk_management_audit,Safety Audit/Risk Management Audit · date,date,Dated record,2,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Context,perf_date_security_audit,Security audit · date,date,Dated record,2,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Education,perf_attendance_pef,Education attendance · PEF,%,Percentage bars or trend,5,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Targets,perf_attendance_pef_target,Education attendance · PEF · target,%,Matched target and difference,2,https://www.gov.uk/government/statistics/prison-performance-ratings-2024-to-2025
+Establishment,Measure ratings,perf_attendance_pef_rating,Education attendance · PEF · rating,rating,Ordered assessment / 4,2,https://www.gov.uk/government/statistics/prison-performance-ratings-2024-to-2025
+Establishment,Education,perf_progress,English and maths progress,%,Percentage bars or trend,3,https://www.gov.uk/government/statistics/prison-performance-ratings-2024-to-2025
+Establishment,Targets,perf_progress_target,English and maths progress · target,%,Matched target and difference,2,https://www.gov.uk/government/statistics/prison-performance-ratings-2024-to-2025
+Establishment,Measure ratings,perf_progress_rating,English and maths progress · rating,rating,Ordered assessment / 4,2,https://www.gov.uk/government/statistics/prison-performance-ratings-2024-to-2025
+Establishment,Education,perf_full,Full-time purposeful activity,%,Single dated figure,1,https://www.gov.uk/government/statistics/prison-performance-ratings-2024-to-2025
+Establishment,Targets,perf_full_target,Full-time purposeful activity · target,%,Single dated figure,1,https://www.gov.uk/government/statistics/prison-performance-ratings-2024-to-2025
+Establishment,Measure ratings,perf_full_rating,Full-time purposeful activity · rating,rating,Ordered assessment / 4,1,https://www.gov.uk/government/statistics/prison-performance-ratings-2024-to-2025
+Establishment,Education,perf_half,Half-time purposeful activity,%,Single dated figure,1,https://www.gov.uk/government/statistics/prison-performance-ratings-2024-to-2025
+Establishment,Targets,perf_half_target,Half-time purposeful activity · target,%,Single dated figure,1,https://www.gov.uk/government/statistics/prison-performance-ratings-2024-to-2025
+Establishment,Measure ratings,perf_half_rating,Half-time purposeful activity · rating,rating,Ordered assessment / 4,1,https://www.gov.uk/government/statistics/prison-performance-ratings-2024-to-2025
+Establishment,Performance,perf_living,Living conditions audit,rating,Ordered assessment / 4,5,https://www.gov.uk/government/statistics/prison-performance-ratings-2024-to-2025
+Establishment,Context,perf_date_audit_of_living_conditions,Audit of Living Conditions · date,date,Dated record,1,https://www.gov.uk/government/statistics/prison-performance-ratings-2024-to-2025
+Establishment,Measure ratings,perf_vocational_rating,Vocational qualifications achieved · rating,rating,Ordered assessment / 4,1,https://www.gov.uk/government/statistics/prison-performance-ratings-2023-to-2024
+Establishment,Measure ratings,perf_participation_rating,Purposeful activity participation · rating,rating,Ordered assessment / 4,1,https://www.gov.uk/government/statistics/prison-performance-ratings-2023-to-2024
+Establishment,Education,perf_vocational,Vocational qualifications achieved,%,Percentage bars or trend,2,https://www.gov.uk/government/statistics/prison-performance-ratings-2023-to-2024
+Establishment,Targets,perf_vocational_target,Vocational qualifications achieved · target,%,Single dated figure,1,https://www.gov.uk/government/statistics/prison-performance-ratings-2023-to-2024
+Establishment,Education,perf_participation,Purposeful activity participation,%,Percentage bars or trend,2,https://www.gov.uk/government/statistics/prison-performance-ratings-2023-to-2024
+Establishment,Targets,perf_participation_target,Purposeful activity participation · target,%,Single dated figure,1,https://www.gov.uk/government/statistics/prison-performance-ratings-2023-to-2024
+Establishment,Outcomes,perf_family_rank,Family support rank,rank,Published rank,1,https://www.gov.uk/government/statistics/prison-performance-ratings-2023-to-2024
+Establishment,Outcomes,perf_rotl_count,People on temporary release,count,Single dated figure,1,https://www.gov.uk/government/statistics/prison-performance-ratings-2022-to-2023
+Establishment,Outcomes,perf_dependence,Treatment completed without dependence,%,Single dated figure,1,https://www.gov.uk/government/statistics/prison-performance-ratings-2022-to-2023
+Establishment,Performance,perf_escorts,Escapes including escorts,count,Period values or trend,3,https://www.gov.uk/government/statistics/prison-performance-ratings-2021-to-2022
+Establishment,Outcomes,perf_rotl_success,Successful temporary releases,%,Percentage bars or trend,3,https://www.gov.uk/government/statistics/prison-performance-ratings-2021-to-2022
+Establishment,Performance,perf_irs_assault_pct,Assault reporting checks · historical,%,Percentage bars or trend,3,https://www.gov.uk/government/statistics/prison-performance-ratings-2021-to-2022
+Establishment,Performance,perf_irs_harm_pct,Self-harm checks · historical,%,Percentage bars or trend,3,https://www.gov.uk/government/statistics/prison-performance-ratings-2021-to-2022
+Establishment,Targets,perf_programmes_target,Accredited programme completions · target,count,Matched target and difference,2,https://www.gov.uk/government/statistics/prison-performance-ratings-2019-to-2020
+Establishment,Targets,perf_rotl_success_target,Successful temporary releases · target,%,Matched target and difference,2,https://www.gov.uk/government/statistics/prison-performance-ratings-2019-to-2020
+Establishment,Targets,perf_irs_assault_pct_target,Assault reporting checks · historical · target,%,Matched target and difference,2,https://www.gov.uk/government/statistics/prison-performance-ratings-2019-to-2020
+Establishment,Targets,perf_irs_harm_pct_target,Self-harm checks · historical · target,%,Matched target and difference,2,https://www.gov.uk/government/statistics/prison-performance-ratings-2019-to-2020
+Establishment,Performance,perf_budget,Operating cost against budget,%,Percentage bars or trend,6,https://www.gov.uk/government/statistics/prison-performance-ratings-2019-to-2020
+Establishment,Targets,perf_budget_target,Operating cost against budget · target,%,Matched target and difference,4,https://www.gov.uk/government/statistics/prison-performance-ratings-2019-to-2020
+Establishment,Costs,perf_cost_prisoner,Overall cost per prisoner,£,Period values or trend,16,https://www.gov.uk/government/publications/prison-performance-data-2024-to-2025
+Establishment,Costs,perf_cost_place,Overall cost per place,£,Period values or trend,16,https://www.gov.uk/government/publications/prison-performance-data-2024-to-2025
+Establishment,Costs,perf_cost_overall,Overall resource expenditure,£,Period values or trend,16,https://www.gov.uk/government/publications/prison-performance-data-2024-to-2025
+Establishment,Costs,perf_cost_prisoner_direct,Direct cost per prisoner,£,Period values or trend,16,https://www.gov.uk/government/publications/prison-performance-data-2024-to-2025
+Establishment,Costs,perf_cost_place_direct,Direct cost per place,£,Period values or trend,16,https://www.gov.uk/government/publications/prison-performance-data-2024-to-2025
+Establishment,Costs,perf_cost_direct,Direct resource expenditure,£,Period values or trend,16,https://www.gov.uk/government/publications/prison-performance-data-2024-to-2025
+Establishment,Costs,perf_cost_population,Average population for costing,count,Period values or trend,16,https://www.gov.uk/government/publications/prison-performance-data-2024-to-2025
+Establishment,Costs,perf_cost_cna,Normal accommodation for costing,count,Period values or trend,16,https://www.gov.uk/government/publications/prison-performance-data-2024-to-2025
+Establishment,Performance,perf_legacy_drug,Mandatory drug testing · earlier return,%,Percentage bars or trend,7,https://www.gov.uk/government/statistics/prison-performance-ratings-2017-to-2018
+Establishment,Targets,perf_legacy_drug_target,Mandatory drug testing · earlier return · target,%,Matched target and difference,7,https://www.gov.uk/government/statistics/prison-performance-ratings-2017-to-2018
+Establishment,Programmes,perf_legacy_obp,Behaviour programmes · earlier return,count,Period values or trend,7,https://www.gov.uk/government/statistics/prison-performance-ratings-2017-to-2018
+Establishment,Programmes,perf_legacy_sotp,Treatment programmes · earlier return,count,Period values or trend,7,https://www.gov.uk/government/statistics/prison-performance-ratings-2017-to-2018
+Establishment,Performance,perf_parole,Parole process,%,Percentage bars or trend,7,https://www.gov.uk/government/statistics/prison-performance-ratings-2017-to-2018
+Establishment,Targets,perf_parole_target,Parole process · target,%,Matched target and difference,7,https://www.gov.uk/government/statistics/prison-performance-ratings-2017-to-2018
+Establishment,Performance,perf_oasys,Offender assessment quality,%,Percentage bars or trend,7,https://www.gov.uk/government/statistics/prison-performance-ratings-2017-to-2018
+Establishment,Targets,perf_oasys_target,Offender assessment quality · target,%,Matched target and difference,7,https://www.gov.uk/government/statistics/prison-performance-ratings-2017-to-2018
+Establishment,Performance,perf_screening,Custody screening completed on time,%,Percentage bars or trend,3,https://www.gov.uk/government/statistics/prison-performance-ratings-2017-to-2018
+Establishment,Targets,perf_screening_target,Custody screening completed on time · target,%,Matched target and difference,3,https://www.gov.uk/government/statistics/prison-performance-ratings-2017-to-2018
+Establishment,Prison life,perf_mqpl_decency,Prison life survey · decency,rating,Ordered assessment / 4,7,https://www.gov.uk/government/statistics/prison-performance-ratings-2017-to-2018
+Establishment,Performance,perf_data_integrity,Data integrity audit,rating,Ordered assessment / 4,3,https://www.gov.uk/government/statistics/prison-performance-ratings-2017-to-2018
+Establishment,Performance,perf_foreign_referral,Foreign national referrals,%,Percentage bars or trend,4,https://www.gov.uk/government/statistics/prison-performance-ratings-2017-to-2018
+Establishment,Targets,perf_foreign_referral_target,Foreign national referrals · target,%,Matched target and difference,4,https://www.gov.uk/government/statistics/prison-performance-ratings-2017-to-2018
+Establishment,Targets,perf_legacy_obp_target,Behaviour programmes · earlier return · target,count,Matched target and difference,6,https://www.gov.uk/government/statistics/prison-annual-performance-ratings-2016-to-2017
+Establishment,Targets,perf_legacy_sotp_target,Treatment programmes · earlier return · target,count,Matched target and difference,6,https://www.gov.uk/government/statistics/prison-annual-performance-ratings-2016-to-2017
+Establishment,Performance,perf_safe_custody,Safer custody audit,rating,Ordered assessment / 4,5,https://www.gov.uk/government/statistics/prison-annual-performance-ratings-2016-to-2017
+Establishment,Outcomes,perf_earlier_housing,Settled accommodation on release,%,Percentage bars or trend,4,https://www.gov.uk/government/statistics/prison-and-probation-performance-statistics-2014-to-2015
+Establishment,Targets,perf_earlier_housing_target,Settled accommodation on release · target,%,Matched target and difference,4,https://www.gov.uk/government/statistics/prison-and-probation-performance-statistics-2014-to-2015
+Establishment,Outcomes,perf_earlier_jobs,Employment on release,%,Percentage bars or trend,4,https://www.gov.uk/government/statistics/prison-and-probation-performance-statistics-2014-to-2015
+Establishment,Targets,perf_earlier_jobs_target,Employment on release · target,%,Matched target and difference,4,https://www.gov.uk/government/statistics/prison-and-probation-performance-statistics-2014-to-2015
+Establishment,Outcomes,perf_earlier_training,Education or training on release,%,Percentage bars or trend,4,https://www.gov.uk/government/statistics/prison-and-probation-performance-statistics-2014-to-2015
+Establishment,Targets,perf_earlier_training_target,Education or training on release · target,%,Matched target and difference,4,https://www.gov.uk/government/statistics/prison-and-probation-performance-statistics-2014-to-2015
+Establishment,Education,perf_attendance,Classroom attendance · PES,%,Single dated figure,1,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Education,perf_hours,Planned education hours,hours,Period values or trend,3,https://www.gov.uk/government/publications/prison-education-core-education-planned-delivery-volumes-april-2025-to-march-2027
+Establishment,Programmes,perf_programme_behaviour,Offender behaviour completions,count,Period values or trend,11,https://www.gov.uk/government/statistics/hmpps-offender-equalities-annual-report-2025-to-2026
+Establishment,Programmes,perf_programme_behaviour_milestones,Offender behaviour milestones,count,Period values or trend,11,https://www.gov.uk/government/statistics/hmpps-offender-equalities-annual-report-2025-to-2026
+Establishment,Programmes,perf_programme_treatment,Sexual offending treatment completions,count,Period values or trend,11,https://www.gov.uk/government/statistics/hmpps-offender-equalities-annual-report-2025-to-2026
+Establishment,Programmes,perf_programme_treatment_milestones,Sexual offending treatment milestones,count,Period values or trend,11,https://www.gov.uk/government/statistics/hmpps-offender-equalities-annual-report-2025-to-2026
+Establishment,Programmes,perf_programme_substance,Substance misuse programme completions,count,Period values or trend,11,https://www.gov.uk/government/statistics/hmpps-offender-equalities-annual-report-2025-to-2026
+Establishment,Programmes,perf_programme_next,Next Generation programme completions,count,Period values or trend,3,https://www.gov.uk/government/statistics/hmpps-offender-equalities-annual-report-2025-to-2026
+Establishment,Youth custody,perf_youth_expectations,Indicators meeting expectations,%,Percentage bars or trend,3,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Context,perf_youth_amended,Youth measures amended by moderation,text,Published wording,3,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Youth custody,perf_youth_assaults,Assaults incidents - Rate per 100 CYP,text,Published wording,3,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Youth custody,perf_youth_staff_assaults,Assaults on Staff incidents - Rate per 100 CYP,text,Published wording,3,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Youth custody,perf_youth_harm,Self-harm incidents - Rate per 100 CYP,text,Published wording,3,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Youth custody,perf_youth_escapes,Escapes - Annualised Rate,text,Published wording,3,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Youth custody,perf_youth_force,Racial Disparity - Use of Force,text,Published wording,2,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Youth custody,perf_youth_separation,Racial Disparity - Separation,text,Published wording,2,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Youth custody,perf_youth_resignation,Staff Resignation - Rate,text,Published wording,3,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Youth custody,perf_youth_sickness,Staff Sickness Absence Days,text,Published wording,3,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Youth custody,perf_youth_inspection,OFSTED / ESTYN Outcome for Education,text,Published wording,3,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Youth custody,perf_youth_delivery,Enabling Education Delivery,text,Published wording,3,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Youth custody,perf_youth_suitable,Suitable Accommodation Organised on Release,text,Published wording,2,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Youth custody,perf_youth_housing,Accommodation Organised Within Designated Timeframe,text,Published wording,3,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Youth custody,perf_youth_training,"Education, Training or Employment (ETE) Organised Prior to Release",text,Published wording,3,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Youth custody,perf_youth_rotl,Successful Release on Temporary License (ROTL) Episodes - Rate,text,Published wording,3,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Youth custody,perf_youth_meetings,Monthly Youth Council Meetings Arranged,text,Published wording,2,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Youth custody,perf_youth_attended,Monthly Youth Council Meetings Attended,text,Published wording,2,https://www.gov.uk/government/statistics/prison-performance-ratings-2025-to-2026
+Establishment,Youth custody,perf_youth_supervision_offer,Guided Reflective Practice - Sessions Offered,text,Published wording,1,https://www.gov.uk/government/statistics/prison-performance-ratings-2023-to-2024
+Establishment,Youth custody,perf_youth_supervision_engaged,Guided Reflective Practice - Staff Engaged,text,Published wording,1,https://www.gov.uk/government/statistics/prison-performance-ratings-2023-to-2024
+Establishment,Youth custody,perf_youth_released,Released to Suitable Accommodation,text,Published wording,1,https://www.gov.uk/government/statistics/prison-performance-ratings-2023-to-2024
+Establishment,Youth custody,perf_youth_plan,Custody Support Plan (CuSP) Sessions Delivery,text,Published wording,1,https://www.gov.uk/government/statistics/prison-performance-ratings-2023-to-2024
+Establishment,Youth custody,perf_youth_review,Custody Support Plan (CuSP) Improvement and Assessment Framework (IAF) Outcome,text,Published wording,1,https://www.gov.uk/government/statistics/prison-performance-ratings-2023-to-2024
+Establishment,Youth custody,perf_youth_support,Enhanced Support Services (ESS) Support Team Meeting Held Within Designated Timeframe,text,Published wording,1,https://www.gov.uk/government/statistics/prison-performance-ratings-2023-to-2024
+Establishment,Youth custody,perf_youth_meeting,Enhanced Support Team (EST) Initial Meeting Held Within Designated Timeframe,text,Published wording,1,https://www.gov.uk/government/statistics/prison-performance-ratings-2023-to-2024
+Establishment,Youth custody,perf_youth_support_review,Enhanced Support Services (ESS) Improvement and Assessment Framework (IAF) Outcome,text,Published wording,1,https://www.gov.uk/government/statistics/prison-performance-ratings-2023-to-2024
+Establishment,Workforce,wf_staff,Total staff in post,FTE,Period values or trend,39,https://www.gov.uk/government/statistics/hm-prison-probation-service-workforce-quarterly-september-2026
+Establishment,Workforce,wf_officers,"Prison officers, bands 3–5",FTE,Period values or trend,39,https://www.gov.uk/government/statistics/hm-prison-probation-service-workforce-quarterly-september-2026
+Establishment,Workforce,wf_support,"Operational support, band 2",FTE,Period values or trend,39,https://www.gov.uk/government/statistics/hm-prison-probation-service-workforce-quarterly-september-2026
+Establishment,Workforce,wf_prison_officer,"Prison officers, bands 3–4",FTE,Period values or trend,39,https://www.gov.uk/government/statistics/hm-prison-probation-service-workforce-quarterly-september-2026
+Establishment,Workforce,wf_supervisors,"Supervising officers, band 4",FTE,Period values or trend,39,https://www.gov.uk/government/statistics/hm-prison-probation-service-workforce-quarterly-september-2026
+Establishment,Workforce,wf_custodial,"Custodial managers, band 5",FTE,Period values or trend,39,https://www.gov.uk/government/statistics/hm-prison-probation-service-workforce-quarterly-september-2026
+Establishment,Workforce,wf_managers,"Operational managers, bands 6–8",FTE,Period values or trend,39,https://www.gov.uk/government/statistics/hm-prison-probation-service-workforce-quarterly-september-2026
+Establishment,Workforce,wf_senior,"Senior operational managers, bands 9–12",FTE,Period values or trend,39,https://www.gov.uk/government/statistics/hm-prison-probation-service-workforce-quarterly-september-2026
+Establishment,Workforce,wf_instructors,Instructional officers,FTE,Period values or trend,39,https://www.gov.uk/government/statistics/hm-prison-probation-service-workforce-quarterly-september-2026
+Establishment,Workforce,wf_psychology,Psychology staff,FTE,Period values or trend,39,https://www.gov.uk/government/statistics/hm-prison-probation-service-workforce-quarterly-september-2026
+Establishment,Workforce,wf_chaplaincy,Chaplaincy staff,FTE,Period values or trend,39,https://www.gov.uk/government/statistics/hm-prison-probation-service-workforce-quarterly-september-2026
+Establishment,Workforce,wf_facilities,Industrial and facilities staff,FTE,Period values or trend,39,https://www.gov.uk/government/statistics/hm-prison-probation-service-workforce-quarterly-september-2026
+Establishment,Workforce,wf_admin,"Administrative officers, band 3",FTE,Period values or trend,39,https://www.gov.uk/government/statistics/hm-prison-probation-service-workforce-quarterly-september-2026
+Establishment,Workforce,wf_exec,"Executive officers, band 4",FTE,Period values or trend,39,https://www.gov.uk/government/statistics/hm-prison-probation-service-workforce-quarterly-september-2026
+Establishment,Workforce,wf_other_managers,"Non-operational managers, bands 5–8",FTE,Period values or trend,39,https://www.gov.uk/government/statistics/hm-prison-probation-service-workforce-quarterly-september-2026
+Establishment,Workforce,wf_adjusted,"Officers in post, hours adjusted",FTE,Period values or trend,15,https://www.gov.uk/government/statistics/hm-prison-probation-service-workforce-quarterly-september-2026
+Establishment,Workforce,wf_target,Officer staffing target,FTE,Matched target and difference,15,https://www.gov.uk/government/statistics/hm-prison-probation-service-workforce-quarterly-september-2026
+Establishment,Workforce,wf_gap,Officers above or below target,FTE,Period values or trend,15,https://www.gov.uk/government/statistics/hm-prison-probation-service-workforce-quarterly-september-2026
+Establishment,Workforce,wf_sickness,Sickness days lost per staff member,days,Period values or trend,22,https://www.gov.uk/government/statistics/hm-prison-probation-service-workforce-quarterly-september-2026
+Establishment,Workforce,wf_lost,Total working days lost to sickness,days,Period values or trend,22,https://www.gov.uk/government/statistics/hm-prison-probation-service-workforce-quarterly-september-2026
+Establishment,Workforce,wf_average_staff,Average staff in post,FTE,Period values or trend,22,https://www.gov.uk/government/statistics/hm-prison-probation-service-workforce-quarterly-september-2026
+Establishment,Inspections,wf_hmip_safety,Inspection · Safety,rating,Ordered assessment / 4,213,https://hmiprisons.justiceinspectorates.gov.uk/hmipris_reports/annual-report-2025-26/
+Establishment,Inspections,wf_hmip_respect,Inspection · Respect,rating,Ordered assessment / 4,200,https://hmiprisons.justiceinspectorates.gov.uk/hmipris_reports/annual-report-2025-26/
+Establishment,Inspections,wf_hmip_activity,Inspection · Purposeful activity,rating,Ordered assessment / 4,213,https://hmiprisons.justiceinspectorates.gov.uk/hmipris_reports/annual-report-2025-26/
+Establishment,Inspections,wf_hmip_release,Inspection · Preparation for release,rating,Ordered assessment / 4,200,https://hmiprisons.justiceinspectorates.gov.uk/hmipris_reports/annual-report-2025-26/
+Establishment,Inspections,wf_hmip_care,Inspection · Care in youth custody,rating,Ordered assessment / 4,13,https://hmiprisons.justiceinspectorates.gov.uk/hmipris_reports/annual-report-2025-26/
+Establishment,Inspections,wf_hmip_resettlement,Inspection · Youth resettlement,rating,Ordered assessment / 4,13,https://hmiprisons.justiceinspectorates.gov.uk/hmipris_reports/annual-report-2025-26/
+Establishment,Workforce,wf_survey_wellbeing,Staff wellbeing supported well,%,Percentage bars or trend,210,https://hmiprisons.justiceinspectorates.gov.uk/hmipris_reports/hmp-peterborough-men-3/
+Establishment,Workforce,wf_survey_morale,Staff with high morale,%,Percentage bars or trend,210,https://hmiprisons.justiceinspectorates.gov.uk/hmipris_reports/hmp-peterborough-men-3/
+Establishment,Workforce,wf_survey_priorities,Clear communication of priorities,%,Percentage bars or trend,210,https://hmiprisons.justiceinspectorates.gov.uk/hmipris_reports/hmp-peterborough-men-3/
+Establishment,Workforce,wf_survey_skills,Staff confident in their skills,%,Percentage bars or trend,210,https://hmiprisons.justiceinspectorates.gov.uk/hmipris_reports/hmp-peterborough-men-3/
+Establishment,Workforce,wf_survey_manager,Good line manager support,%,Percentage bars or trend,210,https://hmiprisons.justiceinspectorates.gov.uk/hmipris_reports/hmp-peterborough-men-3/
+Establishment,Workforce,wf_survey_know_procedure,Staff who know how to raise concerns,%,Percentage bars or trend,210,https://hmiprisons.justiceinspectorates.gov.uk/hmipris_reports/hmp-peterborough-men-3/
+Establishment,Workforce,wf_survey_raised_concerns,Staff who raised concerns,%,Percentage bars or trend,210,https://hmiprisons.justiceinspectorates.gov.uk/hmipris_reports/hmp-peterborough-men-3/
+Establishment,Workforce,wf_survey_witnessed,Staff who witnessed inappropriate conduct,%,Percentage bars or trend,200,https://hmiprisons.justiceinspectorates.gov.uk/hmipris_reports/hmp-peterborough-men-3/
+Establishment,Workforce,wf_survey_morale_n,Staff answering the morale question,count,Period values or trend,210,https://hmiprisons.justiceinspectorates.gov.uk/hmipris_reports/hmp-peterborough-men-3/
+Establishment,Outcomes,reoff_rate,Proven reoffending rate · adults,%,Single dated figure,1,https://www.gov.uk/government/statistics/proven-reoffending-statistics-january-to-march-2024
+Establishment,Outcomes,reoff_cohort,Release cohort · adults,count,Single dated figure,1,https://www.gov.uk/government/statistics/proven-reoffending-statistics-january-to-march-2024
+Establishment,Outcomes,reoff_people,People who reoffended · adults,count,Single dated figure,1,https://www.gov.uk/government/statistics/proven-reoffending-statistics-january-to-march-2024
+Establishment,Outcomes,reoff_offences,Proven reoffences · adults,count,Single dated figure,1,https://www.gov.uk/government/statistics/proven-reoffending-statistics-january-to-march-2024
+Establishment,Outcomes,reoff_frequency,Reoffences per reoffender · adults,per person,Single dated figure,1,https://www.gov.uk/government/statistics/proven-reoffending-statistics-january-to-march-2024
+Establishment,Outcomes,reoff_youth_rate,Proven reoffending rate · children,%,Period table,18,https://www.gov.uk/government/statistics/proven-reoffending-statistics-january-to-march-2024
+Establishment,Outcomes,reoff_youth_cohort,Release cohort · children,count,Period table,18,https://www.gov.uk/government/statistics/proven-reoffending-statistics-january-to-march-2024
+Establishment,Outcomes,reoff_youth_people,People who reoffended · children,count,Period table,18,https://www.gov.uk/government/statistics/proven-reoffending-statistics-january-to-march-2024
+Establishment,Outcomes,reoff_youth_offences,Proven reoffences · children,count,Period table,18,https://www.gov.uk/government/statistics/proven-reoffending-statistics-january-to-march-2024
+Establishment,Outcomes,reoff_youth_frequency,Reoffences per reoffender · children,per person,Period table,18,https://www.gov.uk/government/statistics/proven-reoffending-statistics-january-to-march-2024
+Establishment,Outcomes,reoff_legacy_short_rate,"Proven reoffending rate · adults, under 12 months",%,Period table,11,https://www.gov.uk/government/statistics/proven-reoffending-statistics-january-to-march-2020
+Establishment,Outcomes,reoff_legacy_short_cohort,"Release cohort · adults, under 12 months",count,Period table,11,https://www.gov.uk/government/statistics/proven-reoffending-statistics-january-to-march-2020
+Establishment,Outcomes,reoff_legacy_short_people,"People who reoffended · adults, under 12 months",count,Period table,11,https://www.gov.uk/government/statistics/proven-reoffending-statistics-january-to-march-2020
+Establishment,Outcomes,reoff_legacy_short_offences,"Proven reoffences · adults, under 12 months",count,Period table,11,https://www.gov.uk/government/statistics/proven-reoffending-statistics-january-to-march-2020
+Establishment,Outcomes,reoff_legacy_short_frequency,"Reoffences per reoffender · adults, under 12 months",per person,Period table,11,https://www.gov.uk/government/statistics/proven-reoffending-statistics-january-to-march-2020
+Establishment,Outcomes,reoff_legacy_long_rate,"Proven reoffending rate · adults, 12 months or more",%,Period table,11,https://www.gov.uk/government/statistics/proven-reoffending-statistics-january-to-march-2020
+Establishment,Outcomes,reoff_legacy_long_cohort,"Release cohort · adults, 12 months or more",count,Period table,11,https://www.gov.uk/government/statistics/proven-reoffending-statistics-january-to-march-2020
+Establishment,Outcomes,reoff_legacy_long_people,"People who reoffended · adults, 12 months or more",count,Period table,11,https://www.gov.uk/government/statistics/proven-reoffending-statistics-january-to-march-2020
+Establishment,Outcomes,reoff_legacy_long_offences,"Proven reoffences · adults, 12 months or more",count,Period table,11,https://www.gov.uk/government/statistics/proven-reoffending-statistics-january-to-march-2020
+Establishment,Outcomes,reoff_legacy_long_frequency,"Reoffences per reoffender · adults, 12 months or more",per person,Period table,11,https://www.gov.uk/government/statistics/proven-reoffending-statistics-january-to-march-2020
+National,offender-management,population,Prison population,Series,Dated table with break notes,25,https://data.justice.gov.uk/api/prisons/offender-management/chartdata
+National,offender-management,population-ipp,Prison population - IPP,Series,Dated table with break notes,22,https://data.justice.gov.uk/api/prisons/offender-management/chartdata
+National,offender-management,population-life,Prison population - life sentence,Series,Dated table with break notes,25,https://data.justice.gov.uk/api/prisons/offender-management/chartdata
+National,offender-management,population-remand,Prison population - remand,Series,Dated table with break notes,19,https://data.justice.gov.uk/api/prisons/offender-management/chartdata
+National,offender-management,receptions,Prison first receptions (quarterly),Series,Dated table with break notes,66,https://data.justice.gov.uk/api/prisons/offender-management/chartdata
+National,offender-management,releases,Prison releases (quarterly),Series,Dated table with break notes,46,https://data.justice.gov.uk/api/prisons/offender-management/chartdata
+National,offender-management,rotl,Individuals released on temporary licence,Series,Dated table with break notes,45,https://data.justice.gov.uk/api/prisons/offender-management/chartdata
+National,offender-management,prison-opcap,Prison operational capacity,Series,Dated table with break notes,16,https://data.justice.gov.uk/api/prisons/offender-management/chartdata
+National,safety-and-order,assaults-rate-prisoner,"Prisoner on prisoner assaults per 1,000 prisoners",Series,Dated table with break notes,11,https://data.justice.gov.uk/api/prisons/safety-and-order/chartdata
+National,safety-and-order,assaults-rate-staff,"Assaults on staff per 1,000 prisoners",Series,Dated table with break notes,11,https://data.justice.gov.uk/api/prisons/safety-and-order/chartdata
+National,safety-and-order,self-harm-rate,"Self-harm incidents per 1,000 prisoners",Series,Dated table with break notes,11,https://data.justice.gov.uk/api/prisons/safety-and-order/chartdata
+National,safety-and-order,self-inflicted-deaths,Self inflicted deaths,Series,Dated table with break notes,11,https://data.justice.gov.uk/api/prisons/safety-and-order/chartdata
+National,safety-and-order,barricades,Barricades or prevention of access,Series,Dated table with break notes,19,https://data.justice.gov.uk/api/prisons/safety-and-order/chartdata
+National,safety-and-order,hostage,Hostage incidents,Series,Dated table with break notes,19,https://data.justice.gov.uk/api/prisons/safety-and-order/chartdata
+National,safety-and-order,concerted-indiscipline,Concerted indiscipline,Series,Dated table with break notes,19,https://data.justice.gov.uk/api/prisons/safety-and-order/chartdata
+National,safety-and-order,incidents-at-height,Incidents at height,Series,Dated table with break notes,14,https://data.justice.gov.uk/api/prisons/safety-and-order/chartdata
+National,safety-and-order,risk-management-audit,Safety Audit / Risk Management Audit,Breakdown,Category counts and shares,1,https://data.justice.gov.uk/api/prisons/safety-and-order/chartdata
+National,life-after-prison,accommodation-on-release,Accommodation on the first night following release,Breakdown,Category counts and shares,1,https://data.justice.gov.uk/api/prisons/life-after-prison/chartdata
+National,life-after-prison,employment-on-release,Employment at six weeks following release,Breakdown,Category counts and shares,1,https://data.justice.gov.uk/api/prisons/life-after-prison/chartdata
+National,additional,performance-band,Annual prison performance ratings,Breakdown,Category counts and shares,1,https://data.justice.gov.uk/api/prisons/additional/chartdata
+National,additional,crowding2,Crowding,Series,Dated table with break notes,2,https://data.justice.gov.uk/api/prisons/additional/chartdata
+National,additional,crowding,Historic crowding data from 1998 to 2024,Series,Dated table with break notes,26,https://data.justice.gov.uk/api/prisons/additional/chartdata
+National,additional,releases-in-error,Releases in error,Series,Dated table with break notes,20,https://data.justice.gov.uk/api/prisons/additional/chartdata
+National,additional,prison-staff-in-post,Prison staff in post (bands 3-5),Series,Dated table with break notes,17,https://data.justice.gov.uk/api/prisons/additional/chartdata
+National,additional,prison-staff-sickness,Staff sickness (prisons),Series,Dated table with break notes,17,https://data.justice.gov.uk/api/prisons/additional/chartdata
+National,additional,prison-staff-overview,Number (FTE) of band 3-5 prison officers and OSGs,Breakdown,Category counts and shares,1,https://data.justice.gov.uk/api/prisons/additional/chartdata
+National,public-protection,escapes,Escapes from prison establishments and escorts,Series,Dated table with break notes,31,https://data.justice.gov.uk/api/prisons/public-protection/chartdata
+National,public-protection,absconds,Absconds,Series,Dated table with break notes,31,https://data.justice.gov.uk/api/prisons/public-protection/chartdata
+National,public-protection,temporary-release-failures,Temporary release failures,Series,Dated table with break notes,22,https://data.justice.gov.uk/api/prisons/public-protection/chartdata
+National,public-protection,security-audit,Security audit,Breakdown,Category counts and shares,1,https://data.justice.gov.uk/api/prisons/public-protection/chartdata
+National,prison-reform,random-mandatory-drug-testing,Random mandatory drug testing (traditional drugs),Series,Dated table with break notes,22,https://data.justice.gov.uk/api/prisons/prison-reform/chartdata
+National,prison-reform,random-mandatory-drug-testing-nps,Random mandatory drug testing - new psychoactive substances only,Series,Dated table with break notes,3,https://data.justice.gov.uk/api/prisons/prison-reform/chartdata
+National,prison-reform,alcohol-drug-treatment,Prisoners completing treatment free from dependence,Series,Dated table with break notes,10,https://data.justice.gov.uk/api/prisons/prison-reform/chartdata
+National,overview,jin-prison-ownership,Prison type - public / private,Breakdown,Category counts and shares,1,https://data.justice.gov.uk/api/justice-in-numbers/jin-public-protection/jin-prison-ownership/chartdata
+National,overview,jin-prison-type,Prison type - male / female,Breakdown,Category counts and shares,1,https://data.justice.gov.uk/api/justice-in-numbers/jin-public-protection/jin-prison-type/chartdata
+National,overview,jin-prison-population-sex,Prison population by sex,Breakdown,Category counts and shares,1,https://data.justice.gov.uk/api/justice-in-numbers/jin-public-protection/jin-prison-population-sex/chartdata
+National,overview,jin-prison-population-age,Prison population by age,Breakdown,Category counts and shares,1,https://data.justice.gov.uk/api/justice-in-numbers/jin-public-protection/jin-prison-population-age/chartdata
+National,overview,jin-prison-population-offence,Prison population by offence group,Breakdown,Category counts and shares,1,https://data.justice.gov.uk/api/justice-in-numbers/jin-public-protection/jin-prison-population-offence/chartdata
