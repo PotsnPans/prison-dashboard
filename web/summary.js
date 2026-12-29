@@ -270,7 +270,7 @@ function overview(){
  const summary=keys.length?`<section class="panel quickRead">${miniHead(keys.some(i=>num(previous(i,last(i))?.[1]))?'Year-on-year changes':'Reported measures','Select a measure for its definition, history and source.',tabs)}${measureTable(keys)}<div class="row seam">${btn('go','All '+ids.length+' measures','Table2','btn','all')}${btn('go','Site sources','Database','btn','sources')}</div></section>`:`<section class="panel">${miniHead('Available publications','This unit has no separate numerical series.')}<div class="row">${btn('go','Inspection reports','FileText','btn','reports')}${btn('go','Prisoner surveys','MessageSquareText','btn','survey')}</div></section>`;
  const timeline=points('population').filter(p=>num(p[1])).length>=4?trend('population'):'';
  const showInspect=cap&&!rating&&!crowd;
- return chooseSite()+jointNote()+pair(cap,rating||crowd||(showInspect?inspect:''))+facts+pair(incidents,outcomes,'overviewMiddle')+summary+pair(timeline,showInspect?'':inspect,'historyGrid');
+ return chooseSite()+jointNote()+pair(cap,rating||crowd||(showInspect?inspect:''))+facts+strengthPanel()+pair(incidents,outcomes,'overviewMiddle')+summary+pair(timeline,showInspect?'':inspect,'historyGrid');
 }
 function topic(){
  const ids=getIds(),groups=[...new Set(ids.map(id=>M[id].group))].sort();

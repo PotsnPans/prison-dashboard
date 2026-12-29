@@ -7,9 +7,9 @@ def render():
     def read(name):
         return (ui/name).read_text(encoding='utf8')
     old=SITE.read_text(encoding='utf8')
-    scripts=['benchmarks','direction','sources','summary','topics','evidence','compare','insight','analysis','operations','outcomes','visuals','picker','history','multi']
+    scripts=['benchmarks','direction','sources','summary','topics','evidence','compare','insight','analysis','operations','outcomes','visuals','picker','history','multi','strengths']
     app=read('app.js').replace('// MODULES','\n'.join(read(m+'.js') for m in scripts))
-    css='\n'.join(read(k+'.css') for k in ['style','work','summary','topics','evidence','compare','insight','analysis','operations','outcomes','visuals','picker','history','multi','direction'])
+    css='\n'.join(read(k+'.css') for k in ['style','work','summary','topics','evidence','compare','insight','analysis','operations','outcomes','visuals','picker','history','multi','direction','strengths'])
     parts=dict(TOKENS=read('tokens.css'),CSS=css,LICENSE=read('LUCIDE-LICENSE.txt'),
                ICONS=read('icons.json'),DATA=PAYLOAD.search(old)[2],APP=app)
     doc=read('template.html').replace('Opening the local prison data','Opening prison data')

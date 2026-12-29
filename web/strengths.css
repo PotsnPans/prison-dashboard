@@ -1,0 +1,95 @@
+.stPanel{container-type:inline-size;scroll-margin-top:12px;--st-cols:minmax(0,1.65fr) minmax(0,.9fr) minmax(0,1.08fr) minmax(0,1.08fr) minmax(0,1.22fr) 15px}
+.stHead,.stControls,.stFilters,.stFilters>div,.stBar,.stBar h3,.stFoot,.stFilters label{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap}
+.stHead,.stFoot{justify-content:space-between}
+.stHead h2{font-size:20px;letter-spacing:-.5px}
+.stHead p,.stNotice,.stMethods p,.stFoot>span{font-size:14px;color:var(--muted);line-height:1.55}
+.stHead p{margin-top:3px}
+.stNotice{margin-top:9px}
+.stControls label{display:grid;gap:4px;min-width:0}
+.stControls label,.stFilters label,.stColumns{font-weight:550;font-size:13px;color:var(--muted)}
+.stPanel select,.stFixed{background-color:var(--raised);color:var(--ink);font-size:14px;min-width:0;height:36px}
+.stFixed{display:flex;align-items:center;border-radius:var(--r);padding:0 13px}
+.stFilters{border-block:1px solid var(--line);margin-top:17px;padding:12px 0;gap:12px 20px}
+.stFilters>div{gap:5px}
+.stFilters label{gap:9px}
+.stFilters button{gap:6px;font-size:13px;font-weight:550;padding:6px 10px;line-height:1.45;border-radius:8px;color:var(--ink2);border:1px solid transparent}
+.stFilters button:hover:not(:disabled){background:var(--soft)}
+.stFilters [aria-pressed=true]{color:var(--hi);border-color:var(--accent);background:var(--cr-blue-soft)}
+.stFilters b{font-size:14px}
+.stFilters [data-v=better] b{color:var(--cmGood)}.stFilters [data-v=worse] b{color:var(--cmBad)}
+.stColumns,.stCard{display:grid;align-items:center;grid-template-columns:var(--st-cols);gap:14px;padding:11px 12px;width:100%;text-align:right}
+.stColumns{font-size:13px;padding-block:14px 9px}
+.stColumns>span:first-child,.stWhat{text-align:left}
+.stBar{color:var(--muted);padding:8px 12px;gap:6px 15px;font-size:13px;border-radius:8px;background:var(--soft);border-left:3px solid var(--st-color,var(--accent))}
+.stBar h3{font-size:15px;gap:10px;color:var(--st-color,var(--ink))}
+.stBar h3 span{font-weight:550;font-size:12px;color:var(--ink2);background:var(--surface);border-radius:5px;padding:2px 7px}
+.stGroup[data-group=strength]{--st-color:var(--cmGood)}
+.stGroup[data-group=improve]{--st-color:var(--cmBad)}
+.stGroup+.stGroup{margin-top:9px}
+.stCard{border-radius:6px;line-height:1.42;font-size:14px;overflow-wrap:anywhere;position:relative}
+.stCard+.stCard:before{content:'';position:absolute;top:0;left:10px;right:10px;height:1px;background:var(--line)}
+.stCard:hover{background:color-mix(in srgb,var(--hi) 7%,transparent)}
+.stCard:focus-visible{outline-offset:-2px}
+.stCard>span{display:grid;justify-items:end;align-content:center;gap:3px;min-width:0}
+.stCard .stWhat{justify-items:start}
+.stWhat b,.stNow b{font-size:15px;font-weight:650}
+.stNow b{font-size:16px}
+.stCard svg{width:15px;height:15px;color:var(--muted)}
+.stCard:is(:hover,:focus-visible) .stWhat b,.stCard:is(:hover,:focus-visible) svg{color:var(--hi)}
+.stCard small,.stMini{font-size:13px;color:var(--muted);font-weight:430}
+.stMini{display:none}
+.stGap{font-weight:630;color:var(--signal,var(--ink2))}
+.stMovement .cmTag{font-size:13px;padding:3px 8px;white-space:normal}
+.stFoot{border-top:1px solid var(--line);padding-top:15px;margin-top:8px}
+.stFoot .btn{font-size:13px}
+.stMethods{margin-top:12px}
+.stMethods summary{color:var(--hi);font-weight:620;font-size:14px;cursor:pointer;width:fit-content}
+.stMethods p{max-width:100ch;margin-top:9px}
+@container(max-width:1010px){
+ .stColumns,.stCard{gap:9px;padding-inline:6px}
+ .stCard small,.stColumns{font-size:12px}
+ .stGap,.stFilters button,.stWhat b{font-size:13px}
+ .stMovement .cmTag{font-size:12px;padding:3px 5px}
+ .stNow b{font-size:14px}
+ .stFilters{gap:10px}
+ .stFilters button{padding:5px 6px}
+}
+@container(max-width:800px){
+ .stHead h2{font-size:18px}
+ .stColumns{display:none}
+ .stFilters{margin-top:13px}
+ .stMini{display:block}
+ .stBenchLabel{display:none}
+ .stCard{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px;padding:16px 8px}
+ .stCard .stWhat{grid-column:1/3}
+ .stCard .stNow{padding-right:17px}
+ .stCard .stNow .stMini{display:none}
+ .stCard svg{position:absolute;top:19px;right:4px}
+ .stCard .stBench,.stCard .stMovement{text-align:left;align-self:start;justify-items:start}
+ .stGroup{margin-top:12px}
+ .stWhat b,.stNow b{font-size:15px}
+ .stMovement .cmTag{padding:1px 5px;font-size:13px}
+ .stMini{font-weight:550}
+ .stFilters button{padding:5px 8px}
+ .stControls{display:grid;grid-template-columns:1fr 1fr;width:100%}
+ .stPanel select{width:100%}
+ .stFilters label{flex-wrap:nowrap;white-space:nowrap}
+}
+@container(max-width:515px){
+ .stControls{gap:9px;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+ .stControls :is(select,.stFixed){padding-inline:6px;font-size:13px}
+ .stFilters button{padding:5px 7px;font-size:12px}
+ .stFilters>div{gap:4px}
+ .stCard{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 7px;padding:14px 4px}
+ .stCard .stWhat{grid-column:1/-1;padding-right:16px;gap:3px}
+ .stCard .stNow{padding-right:0;justify-items:start;text-align:left;align-self:start}
+ .stCard .stNow .stMini{display:block}
+ .stCard .stMovement{grid-column:2;grid-row:2}
+ .stCard .stMovement .cmTag{font-size:12px}
+ .stNow b{font-size:17px}
+ .stGap,.stMini{font-size:12px}
+ .stBar{padding:8px;gap:3px;display:grid}
+ .stFoot .row{gap:7px}
+ .stFoot .btn{padding-inline:8px;font-size:12px}
+ .stHead p,.stNotice,.stMethods p,.stFoot>span{font-size:13px}
+}

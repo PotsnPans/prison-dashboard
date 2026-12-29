@@ -4,6 +4,16 @@
 
 Press **/** to find an establishment. Select any figure for its reporting period, definition, publication and history. Stars save a selection in your browser under **Highlights**. CSV exports include the relevant source links. The separate England and Wales view covers national figures that cannot be assigned to one establishment.
 
+## Strengths and areas for improvement
+
+Select **Strengths** on [Overview](https://potsnpans.github.io/prison-dashboard/?page=overview#strengths). The default view shows up to three strengths and three areas for improvement, with mixed or incomplete results kept separate. Select a row to see the same period in **Compare sites**, or use **Show all** to expand the list.
+
+- **Rank against** uses both benchmarks by default. A strength performs better than both the peer and national site averages. An area for improvement performs worse than both. You can also rank against one average at a time. **Similar prisons** switches between named MoJ comparators and the same registered function. Where no MoJ group exists the Overview uses the same function.
+- The ranking divides each absolute gap by the standard deviation across all current reporting prisons and YOIs for that measure and period. When using both benchmarks, the smaller of the two scaled gaps determines the order within strengths or areas for improvement. The larger gap orders mixed results. These comparisons describe relative performance without adjusting for case mix or assessing statistical significance.
+- **Change over** compares each establishment with its own result one or three years earlier for the same reporting month. Improved, worsened and unchanged refer to those two dates. A missing return or a break in the definition prevents a comparison. Filter by movement to find results that improved but still trail the benchmarks.
+- The section uses selected adult or youth measures with an interpretable direction and a numerical result in the latest published period. That period must end within 18 months of the newest period in the relevant set. Ratings, composite scores, costs, unadjusted totals and older replacement series are excluded. The workforce sickness return takes precedence over the annual performance figure. At least two contributing sites are needed for an average.
+- **Export results** downloads every matching measure, including those outside the highlights, with benchmarks, reporting counts, changes and source links. The main Overview export still covers the establishment’s full measure histories.
+
 ## Comparing establishments
 
 Open [Compare sites](https://potsnpans.github.io/prison-dashboard/?page=compare) and use **Choose sites** to add prisons. Your browser remembers the selection. The first site is the reference. Select a site name to make it the reference. Select an average to see the contributing establishments and add them to the comparison.

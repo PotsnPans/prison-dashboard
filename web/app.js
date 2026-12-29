@@ -46,7 +46,8 @@ function status(v){return v===1?'Serious concern':v===2?'Concern':v===3?'Good':v
 function miniHead(label,sub,right=''){return `<div class="panelhead"><div><h2>${esc(label)}</h2>${sub?'<p>'+esc(sub)+'</p>':''}</div>${right}</div>`}
 function chooseSite(){
  const s=A[selected],line=[s.district?[s.district,s.country].filter(Boolean).join(', '):s.kind+' reporting unit',s.operator?sector(s):'',s.cohort||''].filter(Boolean);
- return `<div class="titlebar"><div><h1><button class="name" data-act="find" title="Change establishment">${esc(full(selected))}${ico('ChevronDown')}</button></h1><div class="meta">${ico('MapPin')}${line.map(esc).join('<span class="dot"></span>')}</div></div><div class="row siteTools">${btn('profile','Site details','Info','btn')}${btn('go','Compare','GitCompareArrows','btn primary','compare')}</div></div>`
+ const jump=view==='overview'&&s.kind==='Current'?btn('stJump','Strengths','ArrowDown','btn','','Jump to strengths and areas for improvement'):'';
+ return `<div class="titlebar"><div><h1><button class="name" data-act="find" title="Change establishment">${esc(full(selected))}${ico('ChevronDown')}</button></h1><div class="meta">${ico('MapPin')}${line.map(esc).join('<span class="dot"></span>')}</div></div><div class="row siteTools">${btn('profile','Site details','Info','btn')}${jump}${btn('go','Compare','GitCompareArrows','btn primary','compare')}</div></div>`
 }
 function jointNote(){
  const s=A[selected],j=Object.keys(db.related).filter(k=>A[k]&&db.related[k].includes(selected));
@@ -253,6 +254,8 @@ function go(v='overview',comparisonPeriod=null){
 }
 function click(act,v){
  if(act.startsWith('cm')){cmAction(act,v);return}
+ if(['stFilter','stMore','stExport'].includes(act)){stAction(act,v);return}
+ if(act==='stJump'){stJump();return}
  switch(act){
  case 'evPatientExport':evPatientExport(+v);break;
  case 'costBasis':costBasis=v;$('costHistory').innerHTML=costLedger();$('costHistory').querySelector('[aria-pressed=true]')?.focus({preventScroll:true});break;
@@ -320,6 +323,7 @@ async function init(){
  window.addEventListener('scroll',hideTip,{passive:true});window.addEventListener('resize',updateCollapse);
  const pageName=Object.hasOwn(pages,start.get('page'))?start.get('page'):'overview';
  go(pageName,pageName==='compare'?cmOpenLink():null)
+ if(pageName==='overview'&&location.hash==='#strengths')stJump()
 }
 // MODULES
 init().catch(e=>{console.error(e);$('main').innerHTML='<div class="panel">Unable to open the data. Use a current version of Chrome, Edge or Firefox. Reload the file to try again.</div>'});

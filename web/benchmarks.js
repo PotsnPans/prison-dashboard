@@ -11,7 +11,8 @@ function cmCohort(k){
 }
 function cmSetup(){
  if(cmCurrent.length){
-  if(!cmUserMode)cmPeerMode=cmOfficial.has(selected)?'official':'function';
+  if(view==='overview')cmPeerMode=cmOfficial.has(selected)?cmUserMode||'official':'function';
+  else if(!cmUserMode)cmPeerMode=cmOfficial.has(selected)?'official':'function';
   return
  }
  cmCurrent=Object.keys(A).filter(k=>A[k].kind==='Current');
@@ -37,7 +38,7 @@ function cmSetup(){
  try{const list=JSON.parse(get('cmSites'));if(Array.isArray(list))saved=cmUnique(list)}catch{}
  const defaults=[selected,compare,...(cmOfficial.get(selected)||[]),'pentonville','leeds'];
  cmSelection=saved.length?saved:cmUnique(defaults).slice(0,3);
- cmPeerMode=cmUserMode||(cmOfficial.has(selected)?'official':'function');
+ cmPeerMode=view==='overview'&&!cmOfficial.has(selected)?'function':cmUserMode||(cmOfficial.has(selected)?'official':'function');
 }
 let cmUserMode=['official','function'].includes(get('cmPeers'))?get('cmPeers'):'';
 function cmOpenResult(id,other){
