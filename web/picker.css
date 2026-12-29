@@ -1,0 +1,77 @@
+/* Comparison picker, scoped to the shared dialog while the editor is open. */
+#dialog:has(#cpEditor){width:min(890px,95vw);max-height:94dvh}
+#modal:has(#cpEditor) #modalTitle{color:var(--ink);font-size:21px;font-weight:700}
+#cpEditor{margin-top:15px;line-height:1.4}
+.cpLayout{display:grid;grid-template-columns:minmax(0,1.38fr) minmax(0,1fr);gap:22px;height:clamp(345px,62dvh,530px)}
+.cpSearch,.cpDraft{display:flex;flex-direction:column;min-height:0;min-width:0;gap:10px}
+.cpDraft{border:1px solid var(--line);border-radius:14px;background:var(--soft);padding:15px}
+#modal .cpSearch .field{margin:0;flex-shrink:0;background:var(--bg)}
+#modal .cpSearch .field:focus-within{outline-offset:0}
+.cpSearch .field input{font-size:15px}
+.cpFilter,.cpHeader,.cpFooter,.cpChip,.cpOption{display:flex;align-items:center;gap:8px}
+.cpHeader{justify-content:space-between;min-height:26px;font-size:14px;color:var(--quiet)}
+.cpHeader h3{font-size:16px;color:var(--ink)}
+.cpHeader button{font-size:13px}
+.cpFilter select{width:0;flex:1}
+.cpFilter select,#cpSimilar{padding:0 10px;font-size:14px;min-height:38px}
+#cpSimilar{flex:none;border:1px solid var(--border);font-weight:600;border-radius:var(--r);color:var(--ink2)}
+#cpSimilar svg{width:15px;height:15px}
+#cpSimilar[aria-pressed=true]{color:var(--hi);background:var(--cr-blue-soft);border-color:var(--accent)}
+#cpSimilar:hover:not(:disabled){border-color:var(--accent)}
+#cpChips,#cpResults{flex:1;overflow-y:auto;min-height:0;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--border) transparent;padding-right:4px}
+#cpResults{border-block:1px solid var(--line);scroll-padding:5px}
+.cpOption{padding:10px;gap:12px;cursor:pointer;border-radius:8px;overflow-wrap:anywhere}
+.cpOption input{width:18px;height:18px;flex-shrink:0;accent-color:var(--accent);margin:0;cursor:pointer}
+.cpOption:has(input:checked){background:var(--cr-blue-soft);color:var(--hi)}
+.cpOption:hover{background:var(--soft)}
+.cpOption:focus-within{outline:2px solid var(--focus);outline-offset:-2px}
+.cpOption b{font-size:15px;font-weight:650}
+.cpOption small,.cpChip small{display:block;font-size:13px;color:var(--quiet);margin-top:2px}
+.cpChip{background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:6px 5px 6px 12px;gap:3px;font-size:14px;font-weight:600}
+.cpChip+.cpChip{margin-top:7px}
+.cpChip:first-child{background:var(--cr-blue-soft);border-color:var(--accent)}
+.cpChip small{color:var(--hi);font-size:12px;font-weight:650;margin:0 0 2px}
+.cpChip span{flex:1;overflow-wrap:anywhere}
+.cpChip button{width:32px;height:32px;color:var(--quiet);border-radius:6px;flex-shrink:0}
+.cpChip button:hover{background:var(--soft);color:var(--ink)}
+.cpChip button svg{width:16px;height:16px}
+.cpEmpty,.cpPeers,.cpFooter small{font-size:14px;color:var(--quiet)}
+.cpPeers{border-top:1px solid var(--line);padding-top:12px;display:grid;gap:6px;overflow-wrap:anywhere}
+.cpPeers button{justify-self:start;text-align:left;font-size:14px}
+.cpFooter{justify-content:flex-end;border-top:1px solid var(--line);padding-top:15px;margin-top:18px}
+.cpFooter small{margin-right:auto}
+.cpFooter .btn{height:40px;font-size:14px}
+@media(max-width:720px){
+ #dialog:has(#cpEditor){width:96vw;max-height:96dvh}
+ #modal:has(#cpEditor){padding:14px}
+ #modal:has(#cpEditor) #modalTitle{font-size:18px}
+ #cpEditor{margin-top:9px}
+ .cpLayout{display:flex;flex-direction:column;gap:10px;height:clamp(425px,calc(94dvh - 147px),730px)}
+ .cpSearch{flex:1;gap:7px}
+ .cpDraft{padding:8px 10px;gap:6px;flex-shrink:0}
+ #cpChips{max-height:105px;flex:auto;padding-right:2px}
+ .cpChip+.cpChip{margin-top:4px}
+ .cpChip{padding:3px 5px 3px 9px;font-size:13px}
+ .cpChip small{font-size:11px}
+ .cpPeers,.cpEmpty{font-size:13px}
+ .cpPeers{gap:4px;padding-top:6px}
+ .cpPeers button{font-size:13px}
+ .cpHeader h3{font-size:14px}
+ .cpFilter select,#cpSimilar{font-size:13px;padding:0 7px;min-height:36px}
+ .cpFooter{margin-top:9px;padding-top:10px}
+ .cpFooter small{display:none}
+ .cpFooter .btn{font-size:13px}
+ .cpFooter .primary{flex:1}
+ .cpOption{padding:9px 7px}
+ .cpSearch .field input{font-size:16px}
+}
+@media(max-width:400px){
+ #cpSimilar svg{display:none}
+ .cpFilter{gap:5px}
+ .cpFilter select,#cpSimilar{font-size:12px;padding-inline:5px}
+}
+@media(max-height:670px) and (max-width:720px){
+ .cpLayout{height:435px}
+ #cpChips{max-height:60px}
+ .cpPeers>span{display:none}
+}

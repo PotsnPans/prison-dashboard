@@ -4,6 +4,16 @@
 
 Press **/** to find an establishment. Select any figure for its reporting period, definition, publication and history. Stars save a selection in your browser under **Highlights**. CSV exports include the relevant source links. The separate England and Wales view covers national figures that cannot be assigned to one establishment.
 
+## Comparing establishments
+
+Open [Compare sites](https://potsnpans.github.io/prison-dashboard/?page=compare) and use **Choose sites** to add prisons. Your browser remembers the selection. The first site is the reference. Select a site name to make it the reference. Select an average to see the contributing establishments and add them to the comparison.
+
+- **Similar prisons** uses each site's named MoJ comparators or other prisons with the same combination of functions. The site itself is excluded. The displayed MoJ group year or October 2026 register is held fixed when you change period.
+- **England & Wales** gives equal weight to each current prison or YOI reporting that measure for that period. Joint returns, historical units and secure training centres are excluded. Occupancy and crowding also show a separate estate figure where the dates match.
+- **Compare measures** shows values or differences from similar prisons, the national site average or the reference. Each row uses one period. The default is the latest shared period for each measure. If none exists, the latest period with a figure among the selection appears with gaps. Choose **Every site reporting** to hide incomplete rows.
+- At least two numeric returns are required for an average. Actual zeros count. Missing and withheld values are excluded. Incomplete event logs and ranks have no average. Grades show the share rated 3 or 4. Counts depend on prison size, so use rates when available. Higher values can have different meanings for different measures.
+- **Historical comparison** shows comparable periods on a shared scale. **Selected measure CSV** saves one measure for all selected sites. **Export CSV** includes every filtered measure, the periods, benchmarks and source links.
+
 ## Exploring the analysis sections
 
 Hover over the left navigation rail or move keyboard focus into it to reveal labels. Select the top control to pin it open. On smaller touchscreens, open the menu in the header.
@@ -35,7 +45,7 @@ The October 2026 register, historical archive, workbook name matches, one-off ed
 
 - Occupancy uses operational capacity. A site can have operational places left while exceeding uncrowded capacity. The excess does not count everyone sharing a crowded cell.
 - Monthly incident shading compares cells within a row. Categories overlap. Youth figures cover overlapping years. Missing or withheld values do not mean zero.
-- Target markers use the matching period. Changes between percentages are percentage points. Peer medians use other reporting sites with the same register function and source period. Counts are sensitive to establishment size.
+- Target markers use the matching period. Changes between percentages are percentage points. The separate peer medians in individual measure details use other reporting sites with the same register function and source period. Counts are sensitive to establishment size.
 - The measure audit lists the display rules for all 377 establishment measures and 38 national measures at launch. The actual display adapts to the number and spacing of observations for each prison. Short histories use labelled values, ordinal assessments retain their scale and national breakdowns use their own denominators.
 
 ## Maintenance
