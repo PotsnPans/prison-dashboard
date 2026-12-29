@@ -149,7 +149,7 @@ function overviewFacts(young){
   cards.push(`<button data-act="detail" data-v="${id}" title="${esc(M[id].label)} · Definition and history">
    <span class="factLabel">${ico(icon)}${esc(label)}</span>
    <strong>${display}${unit?` <small>${esc(unit)}</small>`:''}</strong>
-   <span class="factContext">${context}</span><small>${labelPeriod(id,r)}</small></button>`);
+   <span class="factContext">${context}</span><small>${labelPeriod(id,r)}</small>${cmSnapshot(id,r)}</button>`);
  }
  function annual(id,fallback){
   const v=value(id),was=previous(id,last(id))?.[1];
@@ -250,7 +250,7 @@ function outcomesPanel(young){
   return `<div class="outcomeLine">
   <button data-act="detail" data-v="${id}"><span>${label}</span><strong>${fmt(id,v)}</strong></button>
   <span class="outcomeTrack" aria-hidden="true"><i style="width:${v}%"></i>${valid?'<b style="left:'+target+'%"></b>':''}</span>
-  ${valid?`<button class="outcomeGoal" data-act="detail" data-v="${t}"><span>Target ${fmt(t,target)}</span><span>${gap}</span></button>`:''}</div>`;
+  ${valid?`<button class="outcomeGoal" data-act="detail" data-v="${t}"><span>Target ${fmt(t,target)}</span><span>${cmTarget(id,v,target,gap)}</span></button>`:''}</div>`;
  }).join('');
  if(!lines)return '';
  return `<section class="panel outcomeBox">${summaryHead('GraduationCap','Activity and release',stamp)}
@@ -312,7 +312,7 @@ function detail(id){
  const target=M[id+'_target']?.unit===m.unit?rows(id+'_target').findLast(q=>slot(id+'_target',q)[0]===current[0]&&slot(id+'_target',q)[1]===current[1]):null;
  const targetInfo=num(target?.[1])&&num(r[1])?'<button class="targetReading" data-act="detail" data-v="'+id+'_target">Published target for '+labelPeriod(id,r)+' <b>'+fmt(id,target[1])+'</b> · Actual minus target '+changeLabel(id,r[1],target[1])+'</button>':'';
  let body=`<div class="detailHero"><h2>${esc(m.label)}</h2>${starButton(id)}</div><p class="note">${esc(m.note)}${interval?' Separate part-year returns appear below and are excluded from comparisons.':''}</p>
- <div class="detailMetrics">${item('Latest · '+labelPeriod(id,r),now)}${prior}</div>${targetInfo}${peerContext(id,r)}
+ <div class="detailMetrics">${item('Latest · '+labelPeriod(id,r),now)}${prior}</div>${targetInfo}${cmSnapshot(id,r,true)}${peerContext(id,r)}
  ${graph?'<div class="between"><small>'+esc(m.unit)+'</small>'+segment(modalRange,'detailRange')+'</div>'+chart(id,[[id,m.label]],modalRange,true):periodDisplay(id,mode)}
  <div class="sourceHead">${fileLink(current[2],current[3])}</div>
  <div class="between row seriesHead"><h3>${number(data.length)} ${data.length===1?'record':'records'}</h3>${btn('exportDetail','Export series','Download','btn')}</div>

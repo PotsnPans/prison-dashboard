@@ -52,9 +52,11 @@ function cmhMount(panel){
   tracks.querySelectorAll('.cmhRow').forEach((el,i)=>{
    const v=p.values[i],gap=num(v)&&num(p.values[0])?+(v-p.values[0]).toFixed(2):null;
    el.querySelector('.cmhAmount').innerHTML=format(v);
-   el.querySelector('.cmhDiff').textContent=i===0?(p.n===1?'1 reporting site':number(p.n||0)+' reporting sites'):
-     !num(v)?'No reading':gap==null?'Mean unavailable':gap===0?'At mean (rounded)':
-     (gap>0?'+':'−')+number(Math.abs(gap),2)+(m.unit==='%'?' pp':'')+' vs mean';
+   const diff=el.querySelector('.cmhDiff'),state=cmStatus(id,v,{value:p.values[0]});
+   if(i&&cmDirection(id)&&state!=='missing')diff.dataset.verdict=state;else delete diff.dataset.verdict;
+   diff.textContent=i===0?(p.n===1?'1 reporting site':number(p.n||0)+' reporting sites'):
+     !num(v)?'No reading':gap==null?'Mean unavailable':state==='equal'?'Level with mean':gap===0&&!cmDirection(id)?'At mean (rounded)':
+     (diff.dataset.verdict?cmWords[state]+' · ':'')+(gap>0?'+':'−')+number(Math.abs(gap),2)+(m.unit==='%'?' pp':'')+' vs mean';
    const rule=el.querySelector('.cmhCursor');
    rule.setAttribute('x1',positions[index]);rule.setAttribute('x2',positions[index]);
    const dot=el.querySelector('.cmhDot');

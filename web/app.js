@@ -195,11 +195,11 @@ function peerContext(id,r){
  const q=rows(id,k).findLast(x=>x[0]===r[0]);
  if(num(q?.[1])&&!handover(id,q,k))peers.push([k,q[1]]);
  }
- if(peers.length<4)return '';
+ if(peers.length<4||cmEventLog(id))return '';
  peers.sort((a,b)=>a[1]-b[1]);
  const n=peers.length,med=(peers[Math.floor(n/2)][1]+peers[Math.floor((n-1)/2)][1])/2;
  const items=peers.map(([k,v])=>'<tr><td>'+esc(full(k))+'</td><td class="end">'+fmt(id,v)+'</td><td class="end">'+btn('peer','Compare','GitCompareArrows','textlink',k)+'</td></tr>').join('');
- return peerScale(id,r[1],peers,med)+'<details class="peers"><summary>Median for '+n+' other sites with the same function &nbsp; <b>'+fmt(id,med)+'</b></summary><p class="note">'+esc(site.cohort)+' · '+period(id,r)+'. These sites returned a number in the same table. Functions come from the October 2026 register and may have changed. Prison sizes and populations differ.</p><div class="scroll"><table><thead><tr><th>Other establishment</th><th class="end">Value</th><th></th></tr></thead><tbody>'+items+'</tbody></table></div></details>';
+ return '<details class="peers"><summary>Median for '+n+' other sites with the same function &nbsp; <b>'+fmt(id,med)+'</b></summary>'+peerScale(id,r[1],peers,med)+'<p class="note">'+esc(site.cohort)+' · '+period(id,r)+'. These sites returned a number in the same table. Functions come from the October 2026 register and may have changed. Prison sizes and populations differ.</p><div class="scroll"><table><thead><tr><th>Other establishment</th><th class="end">Value</th><th></th></tr></thead><tbody>'+items+'</tbody></table></div></details>';
 }
 function find(mode){
  placeMode=mode;showModal(mode==='findOther'?'Compare with':'Find an establishment',field('siteQuery','Search by prison, postcode, area or operator')+'<div class="between"><small id="siteCount"></small><select id="siteScope" aria-label="Reporting unit type">'+options([['','All reporting units'],['Current','Prisons and YOIs'],['Combined','Combined units'],['Historical','Historical units'],['STC','Secure training centre']],'')+'</select></div><div class="list" style="margin-top:8px" id="siteList"></div>',true);
@@ -239,9 +239,9 @@ function render(){
  $('main').innerHTML=({overview,national,highlights,directory:siteDirectory,compare:siteComparison,survey:evidenceSurvey,sources,library:sources,health:evidenceHealth,reports:evidenceReports}[view]||topic)();
  filtered();syncButton();updateStars();redraw();
 }
-function go(v='overview'){
+function go(v='overview',comparisonPeriod=null){
  if(!Object.hasOwn(pages,v))return;
- if(v==='compare'&&view!=='compare'){cmCoverage='all';cmDisplay='values';cmPeriodIndex=null}
+ if(v==='compare'&&view!=='compare'){cmCoverage='all';cmDisplay='values';cmPeriodIndex=comparisonPeriod}
   if(v==='national'&&!db.national)v='overview';
  if($('dialog').open)$('dialog').close();
  overviewSet='core';costBasis='overall';page=0;scope='Current';order='';term='';filter='';report=0;view=v;range='3Y';$('layout').classList.remove('open');
@@ -272,7 +272,8 @@ function click(act,v){
  case 'pick':if(placeMode==='findOther'){compare=v;go('compare')}else{selected=v;go(['directory','library','national'].includes(view)?'overview':view)}break;
  case 'switch':selected=v;go();break;
  case 'profile':profile();break;
- case 'peer':cmActive=detailKey;cmSaveSites([selected,v]);break;
+ case 'peer':cmOpenResult(detailKey,v);break;
+ case 'compareResult':cmOpenResult(v);break;
  case 'nationalItem':{const el=$('nat-'+v).querySelector('details');el.open=true;el.scrollIntoView({block:'start'});el.querySelector('summary').focus({preventScroll:true});break}
  case 'about':about();break;
  case 'range':range=v;render();break;
@@ -317,7 +318,8 @@ async function init(){
  $('dialog').addEventListener('click',e=>{if(e.target===$('dialog'))$('dialog').close()});
  $('dialog').addEventListener('close',()=>{if($('dialog').open)return;$('modal').replaceChildren();if(view==='highlights')render();hideTip();document.body.append($('tip'));modalExport=[];redraw()});
  window.addEventListener('scroll',hideTip,{passive:true});window.addEventListener('resize',updateCollapse);
- go(Object.hasOwn(pages,start.get('page'))?start.get('page'):'overview')
+ const pageName=Object.hasOwn(pages,start.get('page'))?start.get('page'):'overview';
+ go(pageName,pageName==='compare'?cmOpenLink():null)
 }
 // MODULES
 init().catch(e=>{console.error(e);$('main').innerHTML='<div class="panel">Unable to open the data. Use a current version of Chrome, Edge or Firefox. Reload the file to try again.</div>'});

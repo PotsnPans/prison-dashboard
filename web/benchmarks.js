@@ -10,7 +10,10 @@ function cmCohort(k){
  return a?.kind==='Current'&&a.cohort?a.cohort.toLowerCase().split(/, | & /).map(x=>x.trim()).sort().join('|'):''
 }
 function cmSetup(){
- if(cmCurrent.length)return;
+ if(cmCurrent.length){
+  if(!cmUserMode)cmPeerMode=cmOfficial.has(selected)?'official':'function';
+  return
+ }
  cmCurrent=Object.keys(A).filter(k=>A[k].kind==='Current');
  for(const k of cmCurrent){
   const key=cmCohort(k);
@@ -34,7 +37,14 @@ function cmSetup(){
  try{const list=JSON.parse(get('cmSites'));if(Array.isArray(list))saved=cmUnique(list)}catch{}
  const defaults=[selected,compare,...(cmOfficial.get(selected)||[]),'pentonville','leeds'];
  cmSelection=saved.length?saved:cmUnique(defaults).slice(0,3);
- cmPeerMode=['official','function'].includes(get('cmPeers'))?get('cmPeers'):(cmOfficial.has(selected)?'official':'function');
+ cmPeerMode=cmUserMode||(cmOfficial.has(selected)?'official':'function');
+}
+let cmUserMode=['official','function'].includes(get('cmPeers'))?get('cmPeers'):'';
+function cmOpenResult(id,other){
+ cmSetup();
+ cmActive=id;
+ cmSelection=cmUnique([selected,other,...cmSelection]);
+ go('compare',last(id)?.[0])
 }
 function cmSync(){
  cmSetup();
@@ -85,8 +95,9 @@ function cmGroupStats(id,map,units){
  // Where an event log omits sites without a record, averaging just listed sites is misleading.
  const incomplete=cmEventLog(id)&&n<units.length;
  const usable=n>=2&&!incomplete;
+ const grades=usable&&M[id].unit==='rating'&&bins.reduce((a,b)=>a+b,0)===n;
  return {n,possible:units.length,contributors,incomplete,bins,value:usable&&!cmCategory(id)?sum/n:null,
-   grades:usable&&M[id].unit==='rating'&&bins.reduce((a,b)=>a+b,0)===n}
+   grades,band:grades?cmMiddle(bins,n):null}
 }
 function cmPeriod(id,t,keys){
  const map=cmDataFor(id)[t],national=cmGroupStats(id,map,cmCurrent);
@@ -110,7 +121,7 @@ function cmMakeTable(keys){
  for(const k of keys)for(const id of Object.keys(B[k]||{})){
   if(!id.startsWith('reoff_')&&!['text','date'].includes(M[id].unit))ids.add(id)
  }
- const priority=['occupancy','saf_crowding','saf_assault_rate','saf_youth_assault_rate','wf_gap','perf_rating','perf_cost_prisoner','perf_housed','perf_employment_6m','population','operational_capacity'];
+ const priority=['saf_assault_rate','saf_youth_assault_rate','saf_crowding','perf_rating','perf_housed','perf_employment_6m','wf_sickness','perf_activity','occupancy','wf_gap','perf_cost_prisoner','population','operational_capacity'];
  const items=[];
  for(const id of ids){
   const times=cmTimes(id,keys);if(!times.length)continue;

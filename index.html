@@ -1195,6 +1195,78 @@ html[data-theme="light"] .sxUnit .sxAbove{color:#835113}
  .cmControls select{font-size:14px;min-width:0}.cmScroll th:first-child{min-width:140px;max-width:140px}.cmScroll td,.cmScroll th{padding:9px 7px;min-width:103px;font-size:13px}.cmScroll th button{font-size:14px}
  .cmSettings .segment{display:grid;grid-template-columns:1fr 1fr;width:100%}.cmMatrix .filters select{max-width:100%;min-width:130px}
 }
+
+/* Direction of a result is independent of the dashboard's grade and series palettes. */
+:root{--cmGood:#8be1bc;--cmBad:#ffacae;--cmEven:var(--ink2)}
+html[data-theme=light]{--cmGood:#066045;--cmBad:#a01d38}
+[data-verdict=better]{--signal:var(--cmGood)}
+[data-verdict=worse]{--signal:var(--cmBad)}
+[data-verdict=equal],[data-verdict=typical]{--signal:var(--cmEven)}
+.cmTag,.cmVerdict,.cmDirection{font-size:13px;font-weight:650;line-height:1.4;letter-spacing:0}
+.cmTag,.cmVerdict{color:var(--signal,var(--muted));background:color-mix(in srgb,currentColor 10%,transparent);border-radius:7px}
+.cmVerdict{display:inline-grid;min-width:min(94px,100%);max-width:100%;gap:1px;padding:5px 8px;text-align:center;justify-items:center;vertical-align:middle}
+.cmVerdict b{font-size:13px;font-weight:720}.cmVerdict>span{font-size:14px;font-weight:550}
+.cmTag{display:inline-block;padding:2px 7px;text-align:center;font-size:12px;white-space:nowrap}
+.cmTag[data-verdict=missing]{color:var(--muted);background:transparent}
+.cmDirection{background:var(--cr-blue-soft);padding:4px 9px;border-radius:7px;display:inline-flex;align-items:center;gap:5px;color:var(--hi)}
+.cmDirection[data-rule="0"]{background:var(--soft);color:var(--muted)}
+.cmRuleHint{font-size:14px;color:var(--ink2);margin:-3px 0 16px}
+.cmKey{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:16px}
+.cmKey>span:last-child{font-size:13px;color:var(--muted);margin-left:3px}
+.cmDual{margin-top:5px;display:grid;gap:3px;justify-content:end}
+.cmDual>span{display:grid;grid-template-columns:auto 62px;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.cmScroll .cmDirection{background:none;padding:0;font-weight:520;font-size:12px}
+.cmScroll .grade{white-space:normal}
+.cmScroll td{vertical-align:middle}
+.cmScroll .cmTag{padding-inline:3px}
+.cmScroll small{font-size:12px}
+.cmFoot{display:flex;gap:10px 18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.cmFoot .cmOfficial{margin:0;flex:1 1 380px;order:-1}
+.cmLines[tabindex]{overflow:auto;max-height:65vh;scrollbar-width:thin}
+.cmLines .cmLabels{position:sticky;top:0;z-index:1}
+.cmUnavailable{color:var(--muted)}
+.cmFocus .cmLine>:is(.cmDelta,.cmPeer){min-width:0}
+.cmFocus .cmLine .cmBadge small{font-size:12px}
+.cmFocus .cmLabels>:nth-last-child(-n+2){text-align:center}
+.cmFocus .cmDelta{text-align:center}
+.cmSpotActions{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;margin:15px 0}
+.cmSpotActions>small{color:var(--muted);font-size:13px;flex:1 1 170px}
+.cmQuick{display:grid;gap:6px;grid-column:1/-1;margin-top:9px;padding-top:10px;border-top:1px solid var(--line);min-width:0}
+.cmQuickLine{font-size:13px;color:var(--ink2);display:flex;flex-wrap:wrap;gap:4px 7px;align-items:center;line-height:1.4;min-height:21px}
+.cmQuickLine b{font-weight:600;margin-left:auto}
+.cmQuickLine .cmTag{min-width:58px}
+.overviewFacts button:has(.cmQuick){grid-template-rows:auto auto 1fr auto auto;min-width:0}
+.cmQuickDetail{padding:13px 16px;border-radius:10px;background:var(--soft);margin:16px 0}
+.cmQuickDetail .cmSpotActions{margin:0;justify-content:space-between}
+.cmQuickDetail .cmQuick{border-top:0;padding:3px 0 0;gap:10px}
+.cmQuickDetail .cmQuickLine{font-size:14px}
+.cmQuickDetail>small{display:block;margin-top:9px;color:var(--muted);font-size:13px}
+.cmTarget[data-verdict],.cmhDiff[data-verdict]{color:var(--signal);font-weight:620}
+@media(max-width:600px){
+ .cmQuickLine{font-size:12px}
+ .overviewFacts .cmQuickLine .cmTag{width:100%}
+ .overviewFacts[data-count="3"] button:has(.cmQuick){grid-template-rows:auto auto auto}
+}
+@container(min-width:881px){
+ .cmFocus:not(.cmCategorical) .cmLine{grid-template-columns:minmax(130px,1.45fr) minmax(92px,1fr) minmax(122px,1.8fr) minmax(94px,1fr) minmax(100px,.82fr) minmax(100px,.82fr);gap:12px}
+ .cmLine .grade{white-space:normal}
+}
+@container(max-width:880px){
+ .cmFocus .cmDelta{grid-column:span 1;align-self:start;text-align:right}
+ .cmFocus .cmDelta small{margin-bottom:4px}
+ .cmFocus .cmLine .cmPlot:empty{display:none}
+}
+@container(max-width:540px){
+ .cmFocus .cmDelta{grid-column:span 2;text-align:left}
+ .cmDelta .cmVerdict{display:flex;gap:4px;justify-content:space-between;flex-wrap:wrap;align-items:center}
+ .cmFocus .cmTools select{max-width:100%}
+ .cmScroll :is(td,th):not(:first-child){min-width:137px}
+ .cmScroll th:first-child{min-width:119px;max-width:119px}
+ .cmScroll .cmDirection{font-size:11px}
+ .cmKey>span:last-child{margin:0}
+ .cmMatrix .filters{display:grid;grid-template-columns:minmax(0,1fr)}
+ .cmMatrix .filters>*{width:100%;max-width:100%}
+}
 </style>
 </head>
 <body>
@@ -1428,11 +1500,11 @@ function peerContext(id,r){
  const q=rows(id,k).findLast(x=>x[0]===r[0]);
  if(num(q?.[1])&&!handover(id,q,k))peers.push([k,q[1]]);
  }
- if(peers.length<4)return '';
+ if(peers.length<4||cmEventLog(id))return '';
  peers.sort((a,b)=>a[1]-b[1]);
  const n=peers.length,med=(peers[Math.floor(n/2)][1]+peers[Math.floor((n-1)/2)][1])/2;
  const items=peers.map(([k,v])=>'<tr><td>'+esc(full(k))+'</td><td class="end">'+fmt(id,v)+'</td><td class="end">'+btn('peer','Compare','GitCompareArrows','textlink',k)+'</td></tr>').join('');
- return peerScale(id,r[1],peers,med)+'<details class="peers"><summary>Median for '+n+' other sites with the same function &nbsp; <b>'+fmt(id,med)+'</b></summary><p class="note">'+esc(site.cohort)+' · '+period(id,r)+'. These sites returned a number in the same table. Functions come from the October 2026 register and may have changed. Prison sizes and populations differ.</p><div class="scroll"><table><thead><tr><th>Other establishment</th><th class="end">Value</th><th></th></tr></thead><tbody>'+items+'</tbody></table></div></details>';
+ return '<details class="peers"><summary>Median for '+n+' other sites with the same function &nbsp; <b>'+fmt(id,med)+'</b></summary>'+peerScale(id,r[1],peers,med)+'<p class="note">'+esc(site.cohort)+' · '+period(id,r)+'. These sites returned a number in the same table. Functions come from the October 2026 register and may have changed. Prison sizes and populations differ.</p><div class="scroll"><table><thead><tr><th>Other establishment</th><th class="end">Value</th><th></th></tr></thead><tbody>'+items+'</tbody></table></div></details>';
 }
 function find(mode){
  placeMode=mode;showModal(mode==='findOther'?'Compare with':'Find an establishment',field('siteQuery','Search by prison, postcode, area or operator')+'<div class="between"><small id="siteCount"></small><select id="siteScope" aria-label="Reporting unit type">'+options([['','All reporting units'],['Current','Prisons and YOIs'],['Combined','Combined units'],['Historical','Historical units'],['STC','Secure training centre']],'')+'</select></div><div class="list" style="margin-top:8px" id="siteList"></div>',true);
@@ -1472,9 +1544,9 @@ function render(){
  $('main').innerHTML=({overview,national,highlights,directory:siteDirectory,compare:siteComparison,survey:evidenceSurvey,sources,library:sources,health:evidenceHealth,reports:evidenceReports}[view]||topic)();
  filtered();syncButton();updateStars();redraw();
 }
-function go(v='overview'){
+function go(v='overview',comparisonPeriod=null){
  if(!Object.hasOwn(pages,v))return;
- if(v==='compare'&&view!=='compare'){cmCoverage='all';cmDisplay='values';cmPeriodIndex=null}
+ if(v==='compare'&&view!=='compare'){cmCoverage='all';cmDisplay='values';cmPeriodIndex=comparisonPeriod}
   if(v==='national'&&!db.national)v='overview';
  if($('dialog').open)$('dialog').close();
  overviewSet='core';costBasis='overall';page=0;scope='Current';order='';term='';filter='';report=0;view=v;range='3Y';$('layout').classList.remove('open');
@@ -1505,7 +1577,8 @@ function click(act,v){
  case 'pick':if(placeMode==='findOther'){compare=v;go('compare')}else{selected=v;go(['directory','library','national'].includes(view)?'overview':view)}break;
  case 'switch':selected=v;go();break;
  case 'profile':profile();break;
- case 'peer':cmActive=detailKey;cmSaveSites([selected,v]);break;
+ case 'peer':cmOpenResult(detailKey,v);break;
+ case 'compareResult':cmOpenResult(v);break;
  case 'nationalItem':{const el=$('nat-'+v).querySelector('details');el.open=true;el.scrollIntoView({block:'start'});el.querySelector('summary').focus({preventScroll:true});break}
  case 'about':about();break;
  case 'range':range=v;render();break;
@@ -1550,7 +1623,8 @@ async function init(){
  $('dialog').addEventListener('click',e=>{if(e.target===$('dialog'))$('dialog').close()});
  $('dialog').addEventListener('close',()=>{if($('dialog').open)return;$('modal').replaceChildren();if(view==='highlights')render();hideTip();document.body.append($('tip'));modalExport=[];redraw()});
  window.addEventListener('scroll',hideTip,{passive:true});window.addEventListener('resize',updateCollapse);
- go(Object.hasOwn(pages,start.get('page'))?start.get('page'):'overview')
+ const pageName=Object.hasOwn(pages,start.get('page'))?start.get('page'):'overview';
+ go(pageName,pageName==='compare'?cmOpenLink():null)
 }
 
 // All comparisons use a published slot, never the last figure independently for each site.
@@ -1564,7 +1638,10 @@ function cmCohort(k){
  return a?.kind==='Current'&&a.cohort?a.cohort.toLowerCase().split(/, | & /).map(x=>x.trim()).sort().join('|'):''
 }
 function cmSetup(){
- if(cmCurrent.length)return;
+ if(cmCurrent.length){
+  if(!cmUserMode)cmPeerMode=cmOfficial.has(selected)?'official':'function';
+  return
+ }
  cmCurrent=Object.keys(A).filter(k=>A[k].kind==='Current');
  for(const k of cmCurrent){
   const key=cmCohort(k);
@@ -1588,7 +1665,14 @@ function cmSetup(){
  try{const list=JSON.parse(get('cmSites'));if(Array.isArray(list))saved=cmUnique(list)}catch{}
  const defaults=[selected,compare,...(cmOfficial.get(selected)||[]),'pentonville','leeds'];
  cmSelection=saved.length?saved:cmUnique(defaults).slice(0,3);
- cmPeerMode=['official','function'].includes(get('cmPeers'))?get('cmPeers'):(cmOfficial.has(selected)?'official':'function');
+ cmPeerMode=cmUserMode||(cmOfficial.has(selected)?'official':'function');
+}
+let cmUserMode=['official','function'].includes(get('cmPeers'))?get('cmPeers'):'';
+function cmOpenResult(id,other){
+ cmSetup();
+ cmActive=id;
+ cmSelection=cmUnique([selected,other,...cmSelection]);
+ go('compare',last(id)?.[0])
 }
 function cmSync(){
  cmSetup();
@@ -1639,8 +1723,9 @@ function cmGroupStats(id,map,units){
  // Where an event log omits sites without a record, averaging just listed sites is misleading.
  const incomplete=cmEventLog(id)&&n<units.length;
  const usable=n>=2&&!incomplete;
+ const grades=usable&&M[id].unit==='rating'&&bins.reduce((a,b)=>a+b,0)===n;
  return {n,possible:units.length,contributors,incomplete,bins,value:usable&&!cmCategory(id)?sum/n:null,
-   grades:usable&&M[id].unit==='rating'&&bins.reduce((a,b)=>a+b,0)===n}
+   grades,band:grades?cmMiddle(bins,n):null}
 }
 function cmPeriod(id,t,keys){
  const map=cmDataFor(id)[t],national=cmGroupStats(id,map,cmCurrent);
@@ -1664,7 +1749,7 @@ function cmMakeTable(keys){
  for(const k of keys)for(const id of Object.keys(B[k]||{})){
   if(!id.startsWith('reoff_')&&!['text','date'].includes(M[id].unit))ids.add(id)
  }
- const priority=['occupancy','saf_crowding','saf_assault_rate','saf_youth_assault_rate','wf_gap','perf_rating','perf_cost_prisoner','perf_housed','perf_employment_6m','population','operational_capacity'];
+ const priority=['saf_assault_rate','saf_youth_assault_rate','saf_crowding','perf_rating','perf_housed','perf_employment_6m','wf_sickness','perf_activity','occupancy','wf_gap','perf_cost_prisoner','population','operational_capacity'];
  const items=[];
  for(const id of ids){
   const times=cmTimes(id,keys);if(!times.length)continue;
@@ -1687,6 +1772,138 @@ function cmOfficialFigure(id,t){
   const r=series?.rows.find(row=>row[0].replace('–','-')===p.replace('–','-'));
   if(num(r?.[2]))return {value:r[2]*100,source:series.api,label:'Prisoners in crowded accommodation across the estate'}
  }
+}
+
+// Explicit, editorial interpretation of measures. New measures stay neutral until reviewed.
+// Do not infer a direction from a unit, keyword, topic, target or the sign of the gap.
+const cmHigher=new Set([
+ 'perf_score','perf_housed','perf_employment_6w','perf_employment_6m','perf_family','perf_keywork',
+ 'perf_rotl_work','perf_activity','perf_attendance_pef','perf_progress','perf_full','perf_half',
+ 'perf_vocational','perf_participation','perf_dependence','perf_rotl_success','perf_irs_assault_pct',
+ 'perf_irs_harm_pct','perf_oasys','perf_screening','perf_earlier_housing','perf_earlier_jobs',
+ 'perf_earlier_training','perf_attendance','perf_youth_expectations',
+ 'wf_survey_wellbeing','wf_survey_morale','wf_survey_priorities','wf_survey_skills',
+ 'wf_survey_manager','wf_survey_know_procedure'
+]);
+const cmLower=new Set([
+ 'saf_assault_rate','saf_crowding','saf_double_crowding','saf_youth_assault_rate',
+ 'saf_youth_serious_rate','saf_youth_peer_rate','saf_youth_peers_serious_rate',
+ 'saf_youth_staff_rate','saf_youth_staff_serious_rate','saf_youth_harm_rate',
+ 'saf_youth_people_harm_rate','saf_youth_harm_frequency','saf_youth_harm_injury_pct',
+ 'saf_youth_force_injury_pct','saf_youth_force_serious_pct','perf_resignation','perf_sickness',
+ 'perf_keywork_invalid','perf_staff_assaults','perf_prisoner_assaults','perf_harm','perf_absconds',
+ 'perf_mdt_shortfall','wf_sickness'
+]);
+// Higher is favourable on a published 1–4 scale even when a lower underlying rate is better.
+const cmOrdinal=new Set([
+ 'perf_rating','perf_resignation_rating','perf_sickness_rating','perf_housed_rating',
+ 'perf_employment_6m_rating','perf_employment_6w_rating','perf_family_rating','perf_keywork_rating',
+ 'perf_rotl_work_rating','perf_activity_rating','perf_staff_assaults_rating','perf_prisoner_assaults_rating',
+ 'perf_harm_rating','perf_absconds_rating','perf_escapes_rating','perf_attendance_pef_rating',
+ 'perf_progress_rating','perf_full_rating','perf_half_rating','perf_vocational_rating','perf_participation_rating',
+ 'perf_hmip_release','perf_hmip_activity','perf_hmip_respect','perf_hmip_safety',
+ 'wf_hmip_safety','wf_hmip_respect','wf_hmip_activity','wf_hmip_release','wf_hmip_care','wf_hmip_resettlement'
+]);
+function cmDirection(id){
+ if(cmOrdinal.has(id))return M[id]?.unit==='rating'?1:0;
+ return cmHigher.has(id)?1:cmLower.has(id)?-1:0
+}
+function cmRuleText(id){
+ return cmDirection(id)>0?'Higher is better':cmDirection(id)<0?'Lower is better':'Context only'
+}
+function cmContextReason(id){
+ const m=M[id];
+ if(id==='occupancy')return 'Occupancy measures how full a prison is. Use the share in crowded cells to compare crowding.';
+ if(id==='wf_gap')return 'A negative value means fewer officers than planned. A surplus does not necessarily improve performance.';
+ if(m.group==='Costs'||id==='perf_budget')return 'Spending varies with prison size, role and population. Lower spending alone does not indicate better outcomes.';
+ if(m.group==='Targets'||id.endsWith('_target'))return 'Targets vary with the prison’s role. Compare the actual results to judge performance.';
+ if(/^saf_(find_|drug_|phones|sims)/.test(id))return 'Finds reflect both the items present and how intensively staff search.';
+ if(m.unit==='count'||id==='wf_lost')return 'Totals depend on the number of people at each site. Use a rate where available.';
+ if(m.unit==='rank')return 'Ranks are positions in an ordered list. They have no average here.';
+ if(m.group==='Workforce')return 'Staffing needs and survey responses vary with the establishment and its workforce.';
+ return 'A higher or lower figure alone does not establish better performance.'
+}
+const cmWords={better:'Better',worse:'Worse',equal:'Level',typical:'In band',neutral:'Context only',missing:'No comparison'};
+const cmIsGrade=v=>Number.isInteger(v)&&v>=1&&v<=4;
+function cmMiddle(bins,n){
+ // Use the middle observation(s), never invent a fractional grade.
+ function at(index){
+  for(let i=0;i<4;i++){index-=bins[i];if(index<0)return i+1}
+ }
+ return [at(Math.floor((n-1)/2)),at(Math.floor(n/2))]
+}
+function cmBandText(stats){
+ if(!stats.band)return '';
+ const [lo,hi]=stats.band;
+ return lo===hi?String(lo):lo+'–'+hi
+}
+function cmStatus(id,value,stats){
+ if(!num(value)||!stats)return 'missing';
+ const dir=cmDirection(id);
+ if(M[id]?.unit==='rating'){
+  if(!stats.band||!cmIsGrade(value))return 'missing';
+  if(!dir)return 'neutral';
+  const [lo,hi]=stats.band;
+  return value>hi?'better':value<lo?'worse':lo===hi?'equal':'typical'
+ }
+ if(!num(stats.value))return 'missing';
+ if(!dir)return 'neutral';
+ // Published figures and displayed means use up to two decimal places.
+ const round=x=>Math.sign(x)*Math.round(Math.abs(x)*100+1e-9);
+ const diff=(round(value)-round(stats.value))*dir;
+ return diff>0?'better':diff<0?'worse':'equal'
+}
+function cmAgainst(id,v){
+ return {value:v,band:M[id].unit==='rating'&&cmIsGrade(v)?[v,v]:null}
+}
+function cmTag(state,label=cmWords[state]){
+ return `<span class="cmTag" data-verdict="${state}">${esc(label)}</span>`
+}
+function cmDual(id,r,national){
+ if(!cmDirection(id)||!num(r.value))return '';
+ const peer=cmStatus(id,r.value,r.peer),country=cmStatus(id,r.value,national);
+ const mark=(where,s)=>`<span><span>${where}</span>${cmTag(s,s==='missing'?'N/A':cmWords[s])}</span>`;
+ return `<span class="cmDual">${mark('Peers',peer)}${mark('National',country)}</span>`
+}
+function cmResult(id,value,stats){
+ const state=cmStatus(id,value,stats);
+ if(state==='missing')return '<span class="cmUnavailable">—</span>';
+ const grade=M[id].unit==='rating';
+ const gap=grade?(stats.band?value+' vs '+cmBandText(stats):''):cmGap(id,value,stats.value);
+ if(state==='neutral')return gap;
+ return `<span class="cmVerdict" data-verdict="${state}"><b>${cmWords[state]}</b><span>${state==='equal'&&!grade?(value===stats.value?'No gap':'At 2 d.p.'):gap}</span></span>`
+}
+function cmNote(id){
+ const dir=cmDirection(id);
+ return `<span class="cmDirection" data-rule="${dir}">${dir?'<span aria-hidden="true">'+(dir===1?'↑':'↓')+'</span> ':''}${cmRuleText(id)}</span>`
+}
+function cmKey(){
+ return `<span class="cmKey">${cmTag('better')}${cmTag('worse')}${cmTag('equal')}<span>Each site is compared separately with its peers and with England &amp; Wales.</span></span>`
+}
+
+// The overview and detail dialog always refer to the exact period on the card.
+function cmSnapshot(id,row,detail=false){
+ if(!num(row?.[1])||id.startsWith('reoff_')||handover(id,row,selected)||M[id].unit==='rank')return '';
+ cmSetup();
+ const item=cmPeriod(id,row[0],[selected]),r=item.records[0];
+ if(!num(r.value))return '';
+ const line=(label,stats)=>{
+  const state=cmStatus(id,r.value,stats),grade=M[id].unit==='rating';
+  const staffing=id==='wf_gap'&&num(stats.value)&&!detail;
+  const shown=grade&&stats.band?'Median '+cmBandText(stats):staffing?(stats.value===0?'On target':number(Math.abs(stats.value),2)+(stats.value<0?' below':' above')):num(stats.value)?fmt(id,stats.value,!detail):'—';
+  return `<span class="cmQuickLine"><span>vs ${esc(label)}${detail?' · '+cmStatsCaption(stats):''}</span><b>${shown}</b>${state!=='neutral'&&state!=='missing'?cmTag(state):''}</span>`
+ };
+ const available=[r.peer,item.national].some(s=>s.grades||num(s.value));
+ const facts=available?`<span class="cmQuick">${line(detail?cmBenchmarkLabel():cmPeerMode==='official'?'MoJ peers':'Same function',r.peer)}${line(detail?'England & Wales':'national',item.national)}</span>`:'';
+ if(!detail)return facts;
+ return `<section class="cmQuickDetail"><div class="cmSpotActions">${btn('compareResult','Compare this measure','GitCompareArrows','btn',id)}${cmNote(id)}</div>${facts}
+ <small>${available?(M[id].unit==='rating'?'Middle grades':'Unweighted averages')+' · '+labelPeriod(id,row):'Choose sites to see their published results for this period.'}</small></section>`
+}
+function cmTarget(id,v,target,content){
+ const s=cmStatus(id,v,cmAgainst(id,target));
+ if(!['better','worse','equal'].includes(s))return content;
+ const label=s==='worse'?'Missed':s==='better'?'Met':'On target';
+ return `<span class="cmTarget" data-verdict="${s}">${s==='equal'?label:label+' · '+content}</span>`
 }
 
 // Saved files in the archive edition and publisher URLs in portable editions.
@@ -1862,7 +2079,7 @@ function overviewFacts(young){
   cards.push(`<button data-act="detail" data-v="${id}" title="${esc(M[id].label)} · Definition and history">
    <span class="factLabel">${ico(icon)}${esc(label)}</span>
    <strong>${display}${unit?` <small>${esc(unit)}</small>`:''}</strong>
-   <span class="factContext">${context}</span><small>${labelPeriod(id,r)}</small></button>`);
+   <span class="factContext">${context}</span><small>${labelPeriod(id,r)}</small>${cmSnapshot(id,r)}</button>`);
  }
  function annual(id,fallback){
   const v=value(id),was=previous(id,last(id))?.[1];
@@ -1963,7 +2180,7 @@ function outcomesPanel(young){
   return `<div class="outcomeLine">
   <button data-act="detail" data-v="${id}"><span>${label}</span><strong>${fmt(id,v)}</strong></button>
   <span class="outcomeTrack" aria-hidden="true"><i style="width:${v}%"></i>${valid?'<b style="left:'+target+'%"></b>':''}</span>
-  ${valid?`<button class="outcomeGoal" data-act="detail" data-v="${t}"><span>Target ${fmt(t,target)}</span><span>${gap}</span></button>`:''}</div>`;
+  ${valid?`<button class="outcomeGoal" data-act="detail" data-v="${t}"><span>Target ${fmt(t,target)}</span><span>${cmTarget(id,v,target,gap)}</span></button>`:''}</div>`;
  }).join('');
  if(!lines)return '';
  return `<section class="panel outcomeBox">${summaryHead('GraduationCap','Activity and release',stamp)}
@@ -2025,7 +2242,7 @@ function detail(id){
  const target=M[id+'_target']?.unit===m.unit?rows(id+'_target').findLast(q=>slot(id+'_target',q)[0]===current[0]&&slot(id+'_target',q)[1]===current[1]):null;
  const targetInfo=num(target?.[1])&&num(r[1])?'<button class="targetReading" data-act="detail" data-v="'+id+'_target">Published target for '+labelPeriod(id,r)+' <b>'+fmt(id,target[1])+'</b> · Actual minus target '+changeLabel(id,r[1],target[1])+'</button>':'';
  let body=`<div class="detailHero"><h2>${esc(m.label)}</h2>${starButton(id)}</div><p class="note">${esc(m.note)}${interval?' Separate part-year returns appear below and are excluded from comparisons.':''}</p>
- <div class="detailMetrics">${item('Latest · '+labelPeriod(id,r),now)}${prior}</div>${targetInfo}${peerContext(id,r)}
+ <div class="detailMetrics">${item('Latest · '+labelPeriod(id,r),now)}${prior}</div>${targetInfo}${cmSnapshot(id,r,true)}${peerContext(id,r)}
  ${graph?'<div class="between"><small>'+esc(m.unit)+'</small>'+segment(modalRange,'detailRange')+'</div>'+chart(id,[[id,m.label]],modalRange,true):periodDisplay(id,mode)}
  <div class="sourceHead">${fileLink(current[2],current[3])}</div>
  <div class="between row seriesHead"><h3>${number(data.length)} ${data.length===1?'record':'records'}</h3>${btn('exportDetail','Export series','Download','btn')}</div>
@@ -2964,7 +3181,7 @@ function outcomesAnalysis(view,ids){
    const unit=M[i].unit,sub=['%','count','score'].includes(unit)?'':esc(unit);
    const cell=(id,title)=>detail(id,`<small>${title}</small><b>${fmt(id,value(id),true)}</b>`,'oaCell');
    const grade=same(i,r)&&numeric(r)?detail(r,`<small>Rating</small><b class="oaGrade oaTone${value(r)}">${value(r)}</b>`,'oaCell'):'<span class="oaCell"><small>Rating</small>—</span>';
-   return `<div class="oaTarget"><span>${label(i)}${sub?`<small>${sub}</small>`:''}</span>${cell(i,'Actual')}${cell(t,'Target')}<span class="oaCell"><small>Difference</small>${dist}</span>${grade}</div>`;
+   return `<div class="oaTarget"><span>${label(i)}${sub?`<small>${sub}</small>`:''}</span>${cell(i,'Actual')}${cell(t,'Target')}<span class="oaCell"><small>Difference</small>${cmTarget(i,value(i),value(t),dist)}</span>${grade}</div>`;
   }).join('');
   return `<section class="oaPanel oaTargets panel">${fold(`All matched targets · ${when(base)} <b>${options.length}</b>`,
     '<p>Difference is actual minus target. Percentage gaps use percentage points (pp). The direction that is favourable varies by measure. Ratings are published separately.</p><div class="oaTarget oaHeader"><span>Measure</span><span>Actual</span><span>Target</span><span>Difference</span><span>Rating</span></div>'+output)}</section>`;
@@ -3124,7 +3341,7 @@ function editComparisonSites(){
     <section class="cpDraft">
      <div class="cpHeader"><h3 id="cpCount" aria-live="polite"></h3><button type="button" class="textlink" id="cpClear">Clear all</button></div>
      <div id="cpChips" aria-label="Selected sites. Use up and down to move between sites, left and right to choose an action." role="group"></div>
-     <div class="cpPeers"><span id="cpHint"></span><button type="button" class="textlink" id="cpAdd"></button></div>
+    <div class="cpPeers"><span id="cpHint"></span><button type="button" class="textlink" id="cpMoJ"></button><button type="button" class="textlink" id="cpAdd"></button></div>
     </section>
    </div>
    <div class="cpFooter">
@@ -3169,10 +3386,14 @@ function editComparisonSites(){
   similar.disabled=!group;
   if(!group)toggleFilter(false);
   similar.title=group?'Same function as '+full(first):'Select a reference prison with a recorded function';
-  $('cpHint').textContent=group?'Same function as '+full(first)+' · '+A[first].cohort:first?'No comparable function recorded for this reference.':'Select a reference prison to find similar sites.';
+  $('cpHint').textContent=group?full(first)+' · '+A[first].cohort:first?'No comparable function recorded for this reference.':'Select a reference prison to find similar sites.';
+  const official=(cmOfficial.get(first)||[]).filter(k=>!chosen.includes(k));
+  $('cpMoJ').hidden=!cmOfficial.has(first);
+  $('cpMoJ').disabled=!official.length;
+  $('cpMoJ').textContent=official.length?'Add '+official.length+' MoJ comparator'+(official.length===1?'':'s'):'All MoJ comparators selected';
   add.hidden=!group;
   add.disabled=!peers.length;
-  add.textContent=peers.length===1?'Add 1 similar site':peers.length?'Add all '+peers.length+' similar sites':'All similar sites selected';
+  add.textContent=peers.length?'Add '+peers.length+' with the same function':'All same-function sites selected';
   for(const input of list.querySelectorAll('input'))input.checked=chosen.includes(input.value);
  }
  function update(next){
@@ -3191,6 +3412,7 @@ function editComparisonSites(){
  similar.onclick=()=>{toggleFilter(!matching());scope.value='';results()};
  $('cpReset').onclick=()=>{scope.value='';query.value='';toggleFilter(false);results();query.focus()};
  $('cpClear').onclick=()=>{update([]);query.focus()};
+ $('cpMoJ').onclick=()=>{update(chosen.concat(cmOfficial.get(reference())||[]));apply.focus()};
  add.onclick=()=>{update(chosen.concat(remainingPeers()));apply.focus()};
  apply.onclick=()=>{if(chosen.length)cmSaveSites([...chosen])};
  list.addEventListener('change',e=>{
@@ -3300,9 +3522,11 @@ function cmhMount(panel){
   tracks.querySelectorAll('.cmhRow').forEach((el,i)=>{
    const v=p.values[i],gap=num(v)&&num(p.values[0])?+(v-p.values[0]).toFixed(2):null;
    el.querySelector('.cmhAmount').innerHTML=format(v);
-   el.querySelector('.cmhDiff').textContent=i===0?(p.n===1?'1 reporting site':number(p.n||0)+' reporting sites'):
-     !num(v)?'No reading':gap==null?'Mean unavailable':gap===0?'At mean (rounded)':
-     (gap>0?'+':'−')+number(Math.abs(gap),2)+(m.unit==='%'?' pp':'')+' vs mean';
+   const diff=el.querySelector('.cmhDiff'),state=cmStatus(id,v,{value:p.values[0]});
+   if(i&&cmDirection(id)&&state!=='missing')diff.dataset.verdict=state;else delete diff.dataset.verdict;
+   diff.textContent=i===0?(p.n===1?'1 reporting site':number(p.n||0)+' reporting sites'):
+     !num(v)?'No reading':gap==null?'Mean unavailable':state==='equal'?'Level with mean':gap===0&&!cmDirection(id)?'At mean (rounded)':
+     (diff.dataset.verdict?cmWords[state]+' · ':'')+(gap>0?'+':'−')+number(Math.abs(gap),2)+(m.unit==='%'?' pp':'')+' vs mean';
    const rule=el.querySelector('.cmhCursor');
    rule.setAttribute('x1',positions[index]);rule.setAttribute('x2',positions[index]);
    const dot=el.querySelector('.cmhDot');
@@ -3374,6 +3598,7 @@ document.addEventListener('toggle',e=>{
 function cmReading(id,v){
  if(!num(v))return '—';
  if(M[id].unit==='rating'){
+  if(!cmIsGrade(v))return number(v,2)+' / 4';
   const name=assessment(id,v);
   return `<span class="grade grade${v}">${number(v)}${name?' · '+esc(name):' / 4'}</span>`;
  }
@@ -3404,9 +3629,9 @@ function cmStatsCaption(stats){
  return number(stats.n)+' reporting'
 }
 function cmBadge(id,stats,k){
- const html=`<span>${cmStatsText(id,stats)}</span><small>${cmStatsCaption(stats)}</small>`;
+ const html=`<span>${cmStatsText(id,stats)}</span><small>${stats.band&&cmDirection(id)?'Median '+cmBandText(stats)+' · ':''}${cmStatsCaption(stats)}</small>`;
  if(!stats.possible)return `<div class="cmBadge">${html}</div>`;
- const text=readable(cmStatsText(id,stats))+' · '+cmStatsCaption(stats);
+ const text=readable(html.replace('</span>','</span> · '));
  return btn('cmMembers',html,'','cmBadge',k,text+'. See contributing prisons'+(k?' for '+full(k):' in England and Wales'))
 }
 function cmContributors(k){
@@ -3486,7 +3711,8 @@ function cmMeasureOptions(id){
 function cmSpotlight(item){
  const {id,t,records,national,times}=item;
  const m=M[id],grade=m.unit==='rating',category=cmCategory(id),scale=cmScale(item),first=records[0];
- const official=cmOfficialFigure(id,t);
+ const official=cmOfficialFigure(id,t),directed=cmDirection(id),showGaps=!category||directed;
+ const interpretation=directed?(grade?'Compare the grade with the middle grade or pair of grades in each group.':''):cmContextReason(id);
  const per=times.map(([idx,n])=>[idx,cmLabel(id,idx)+' · '+n+'/'+records.length+' sites']);
  const periods=`<label>Period<select id="cmPeriod">${options(per,t)}</select></label>`;
  const orders=[['chosen','Selection order'],['name','Name A–Z'],['high','Highest first'],['low','Lowest first']];
@@ -3503,16 +3729,16 @@ function cmSpotlight(item){
  const legend=scale?`<div class="cmLegend"><span><i class="cmMarkV"></i>Site</span><span><i class="cmMarkP"></i>Similar average</span><span><i class="cmMarkN"></i>National average</span></div>`:grade?`<div class="cmLegend">${[1,2,3,4].map(n=>`<span><b class="grade${n}">${n}</b>${esc(assessment(id,n)||'Grade '+n)}</span>`).join('')}</div>`:'';
  const heading=`<div class="cmLine cmLabels"><span>Establishment</span><span>Result</span>
  <span class="cmAxis">${scale?`<span>${fmt(id,scale.lo,true)}</span><span>${fmt(id,scale.hi,true)}</span>`:grade?'Similar prisons by grade':''}</span>
- <span>${grade?'Peers rated 3–4':category?'Peers reporting':'Similar average'}</span>${category?'':`<span>vs similar</span><span>vs national</span>`}</div>`;
+ <span>${grade?'Peers rated 3–4':category?'Peers reporting':'Similar average'}</span>${!showGaps?'':`<span>vs similar</span><span>vs national</span>`}</div>`;
  const lines=cmSortRecords(item).map(r=>{
   const site=A[r.k],isFirst=r.k===selected;
   const name=`<div class="cmWho">${btn('cmFirst',esc(full(r.k)),'','',r.k,isFirst?'Reference establishment':'Make '+full(r.k)+' the reference')}<small>${esc(site.cohort||site.kind)}</small></div>`;
   const value=num(r.value)?cmReading(id,r.value):`<small>${r.row?code(id,r.row[1]):'No return'}</small>`;
-  const diff=(title,stats)=>`<div class="cmDelta"><small>${title}</small>${cmGap(id,r.value,stats.value)}</div>`;
+  const diff=(title,stats)=>`<div class="cmDelta"><small>${title}</small>${cmResult(id,r.value,stats)}</div>`;
   return `<div class="cmLine${isFirst?' cmReference':''}">${name}<strong>${value}</strong><div class="cmPlot">${scale?cmPoint(item,r,scale):cmGradeMeter(r.peer)}</div>
-  <div class="cmPeer"><small>Similar prisons</small>${cmBadge(id,r.peer,r.k)}</div>${category?'':diff('vs similar',r.peer)+diff('vs national',national)}</div>`;
+  <div class="cmPeer"><small>Similar prisons</small>${cmBadge(id,r.peer,r.k)}</div>${!showGaps?'':diff('vs similar',r.peer)+diff('vs national',national)}</div>`;
  }).join('');
- const hint=m.unit==='rank'?'Ranks are ordinal, so no averages are calculated.':grade?'Grades are categories. Benchmarks show the share rated 3 or 4, with counts by grade.':
+ const hint=m.unit==='rank'?'':grade?'Bars count peers in each grade. The percentage is the share rated 3 or 4.':
   (m.unit==='%'?'Gaps are in percentage points. ':'Gaps use the same units as the result. ')+(m.unit==='count'?'Counts are affected by the size of the prison. ':'')+(national.incomplete?'Averages are hidden for incomplete event logs.':'');
  const matched=records.length===item.reported;
  const notice=[
@@ -3522,20 +3748,60 @@ function cmSpotlight(item){
  ].filter(Boolean).join(' ');
  const method=`<details class="cmNotes"><summary>How these comparisons work</summary>
  <p>${esc(m.note)}</p>
+ <p>Better and worse describe the direction of the difference for this measure. These labels are guidance. Differences may be small, reflect a prison’s population or role, or arise by chance. They do not establish an official rating or statistical significance. Level means the same result at the precision shown.</p>
+ ${grade?'<p>For an ordered scale of 1 to 4, the median is the middle grade when sorted. With two different middle grades, a result between them is labelled In band. Only results outside this band are better or worse. A group with fractional grades has no grade comparison.</p>':''}
  <p>The national comparison includes each current prison and young offender institution in England and Wales with a numeric return for this measure and period, including selected sites. Each counts once, regardless of size. This is a calculated site average. Coverage varies by publication.</p>
  <p>Similar prisons exclude the site itself. ${cmPeerMode==='official'?'Each row uses that prison’s named MoJ group from '+esc(cmYear)+' for every period. '+cmSource('perf_peers',M.perf_peers.slots.length-1,'Comparator source'):'Each row uses other establishments with the same combination of functions in the October 2026 register.'} Group membership is held fixed for older periods. Click an average to inspect its contributors.</p>
  <p>Historical, combined and secure training centre returns are excluded from both averages. Figures for individual sites can still be shown. At least two numeric returns are needed. Missing and withheld values are excluded, and genuine zeros count. Rankings, grades and incomplete event logs are never averaged. Split operator years are omitted.</p></details>`;
- return `<section class="panel cmFocus${category?' cmCategorical':''}" id="cmFocus">${controls}
- <div class="cmTitle"><h2>${esc(m.label)}</h2><div class="row"><span>${cmLabel(id,t)}</span>${cmSource(id,t,'Publication')}</div></div>
+ return `<section class="panel cmFocus${!showGaps?' cmCategorical':''}" id="cmFocus">${controls}
+ <div class="cmTitle"><div class="row"><h2>${esc(m.label)}</h2>${cmNote(id)}</div><div class="row"><span>${cmLabel(id,t)}</span>${cmSource(id,t,'Publication')}</div></div>
+ ${interpretation?`<p class="cmRuleHint">${esc(interpretation)}</p>`:''}
  ${notice?`<p class="cmNotice">${notice}</p>`:''}
  ${header}
  <div class="cmTools">${legend}<select id="cmSort" aria-label="Order sites">${options(orders,cmSort)}</select></div>
- <div class="cmLines">${heading}${lines}</div><p class="cmHelp">${hint} Each row uses its own similar prisons. Select a site name to change the reference.</p>
- ${info}${method}
+ <div class="cmLines"${records.length>7?' tabindex="0" role="region" aria-label="Selected prison results"':''}>${heading}${lines}</div><p class="cmHelp">${hint} Each prison has its own peer group. Select a site name to change the reference.</p>
+ <div class="cmFoot"><div class="row">${btn('cmCopy','Copy comparison link','ClipboardList','btn')}${btn('cmExport','Selected measure CSV','Download','btn')}<small id="cmCopied" role="status"></small></div>${info}</div>${method}
  ${!category?cmHistory(id,t,records.map(x=>x.k)):''}</section>`;
 }
 
 
+// Only include public selection identifiers. The fragment never contains notes or browser settings.
+function cmLink(){
+ const item=cmTable.find(i=>i.id===cmActive);
+ const [day,period]=M[item.id].slots[item.t];
+ const params=new URLSearchParams({sites:cmSites().join(','),measure:item.id,day,period,peers:cmPeerMode,order:cmSort});
+ return 'https://potsnpans.github.io/prison-dashboard/?page=compare#'+params
+}
+async function cmCopyLink(){
+ const url=cmLink(),el=$('cmCopied');
+ try{
+  await navigator.clipboard.writeText(url);
+  el.textContent='Link copied · sites, measure, period and peers';
+  setTimeout(()=>{el.textContent=''},6000)
+ }catch{
+  showModal('Copy comparison link','<p class="note">This link opens your chosen sites, measure, period and peer group on the public dashboard.</p><textarea id="copyText" aria-label="Comparison link" readonly>'+esc(url)+'</textarea>',true);
+  $('copyText').select()
+ }
+}
+let cmLinkWarning='';
+function cmOpenLink(){
+ const params=new URLSearchParams(location.hash.slice(1));
+ if(!params.has('sites'))return null;
+ const requested=params.get('sites').split(','),keys=cmUnique(requested);
+ if(!keys.length){cmLinkWarning='The linked establishments are unavailable. Showing your usual selection.';return null}
+ selected=keys[0];cmSetup();cmSelection=keys;
+ if(requested.length!==keys.length)cmLinkWarning='Some linked establishments are unavailable.';
+ if(['official','function'].includes(params.get('peers')))cmPeerMode=cmUserMode=params.get('peers');
+ cmSort=params.get('order')||'chosen';
+ const id=params.get('measure');
+ if(Object.hasOwn(M,id)&&!id.startsWith('reoff_')&&!['text','date'].includes(M[id].unit)){
+  cmActive=id;
+  const t=M[id].slots.findIndex(([day,p])=>day===params.get('day')&&p===params.get('period'));
+  if(t>=0&&cmTimes(id,keys).some(([idx])=>idx===t))return t
+ }
+ cmLinkWarning+=' The linked measure or period is unavailable. Check the selection below.';
+ return null
+}
 function siteComparison(){
  cmSync();
  const keys=cmSites();
@@ -3545,25 +3811,27 @@ function siteComparison(){
  if(focus?.t!==cmPeriodIndex)cmPeriodIndex=null;
  const groups=[...new Set(cmTable.map(x=>M[x.id].group))].sort();
  const title=`<div class="titlebar"><div><h1>Compare sites</h1><p class="meta">Compare reporting prisons across England and Wales</p></div>
- <div class="row">${btn('go','Overview','LayoutDashboard','btn','overview')}${btn('cmChoose','Choose sites','Plus','btn primary')}</div></div>`;
+ <div class="row">${btn('go','Overview','LayoutDashboard','btn','overview')}${focus?btn('cmJump','Compare measures','Table2','btn'):''}${btn('cmChoose','Choose sites','Plus','btn primary')}</div></div>`;
  const selectedChips=keys.map((k,i)=>`<div class="cmChip ${i?'':'first'}">
  ${btn('cmFirst',esc(full(k)),i?'':'MapPin','',k,i?'Make '+full(k)+' the reference':'Reference site')}
  ${keys.length>1?iconbtn('cmRemove','X','Remove '+full(k),k):''}</div>`).join('');
- const chips=`<div class="cmSelection"><div class="cmChips">${selectedChips}</div><small>${keys.length} selected · first site is the reference</small></div>`;
+ const chips=`<div class="cmSelection"><div class="cmChips">${selectedChips}</div><small>${keys.length} selected · first site is the reference</small></div>${cmLinkWarning?'<p role="status" class="cmNotice">'+esc(cmLinkWarning)+'</p>':''}`;
+ cmLinkWarning='';
  if(!focus)return title+chips+noData('No numeric measures','Choose a prison with published figures to compare.');
- const table=`<section class="panel cmMatrix" id="cmMatrix">
- ${miniHead('Compare measures','Select a row to inspect its benchmarks and source.',btn('cmExport','Selected measure CSV','Download','btn'))}
+ const table=`<section class="panel cmMatrix" id="cmMatrix" tabindex="-1">
+ ${miniHead('Compare measures','Select a row to explore the figures for each prison.',btn('cmTop','Back to comparison','ArrowUp','btn'))}
+ ${cmKey()}
  <div class="cmSettings">
  <div role="group" aria-label="Values to show" class="segment">${[['values','Values'],['peer','vs similar'],['national','vs national'],['reference','vs reference']].map(([key,label])=>`<button data-act="cmDisplay" data-v="${key}" aria-pressed="${cmDisplay===key}" class="${cmDisplay===key?'on':''}">${label}</button>`).join('')}</div>
  <label>Period rule <select id="cmRule">${options([['shared','Latest shared'],['latest','Latest available']],cmRule)}</select></label></div>
- ${tableFilters(groups,filter,'Search measures and definitions',`<select id="cmCoverage" aria-label="Site coverage">${options([['all','All measures'],['full','Every site reporting'],['national','With national average'],['peers','With peer averages for all']],cmCoverage)}</select>`)}
+ ${tableFilters(groups,filter,'Search measures and definitions',`<select id="cmCoverage" aria-label="Site coverage">${options([['all','All measures'],['performance','Performance comparisons'],['worseBoth','Reference worse than both'],['betterBoth','Reference better than both'],['mixed','Reference has mixed results'],['full','Every site reporting'],['national','With national average'],['peers','With peer averages for all']],cmCoverage)}</select>`)}
  <div id="results"></div>
  <p class="cmHelp">Each row uses one source period. When no period covers every site, the most recent return among your sites is shown with gaps. A period chosen above overrides the rule for that measure. Reoffending by releasing prison is excluded because differences in release groups can distort comparisons.</p></section>`;
  return title+chips+cmSpotlight(focus)+table
 }
 let cmCoverage='all';
 function cmCSV(items){
- const csv=[['Measure ID','Measure','Topic','Period','Period date','Site','Unit','Value','Return status','Peer method','Peer mean','Peers reporting','Peer group size','Site minus peers','England and Wales site mean','National sites reporting','Site minus national','Reference','Site minus reference','Gap unit','Peers % rated 3 or 4','National % rated 3 or 4','Published estate figure','Publication URL','File URL','Peer source','Peer contributors']];
+ const csv=[['Measure ID','Measure','Topic','Period','Period date','Site','Unit','Value','Return status','Peer method','Peer mean','Peers reporting','Peer group size','Site minus peers','England and Wales site mean','National sites reporting','Site minus national','Reference','Site minus reference','Gap unit','Peers % rated 3 or 4','National % rated 3 or 4','Published estate figure','Publication URL','File URL','Peer source','Peer contributors','Direction','Peer grade median','National grade median','Vs peers','Vs national','Vs reference']];
  const round=n=>num(n)?+n.toFixed(5):'';
  const grades=stat=>stat.grades?round(100*(stat.bins[2]+stat.bins[3])/stat.n):'';
  for(const item of items){
@@ -3572,41 +3840,58 @@ function cmCSV(items){
    const gap=base=>num(value)&&num(base)&&!cmCategory(id)?round(value-base):'';
    csv.push([id,m.label,m.group,readable(cmLabel(id,t)),day,full(k),m.unit,value,num(value)?'Reported':row?readable(code(id,row[1])):'No comparable return',
     cmBenchmarkLabel(),round(peer.value),peer.n,peer.possible,gap(peer.value),round(national.value),national.n,gap(national.value),full(selected),gap(records[0].value),
-    cmCategory(id)?'':m.unit==='%'?'pp':m.unit,grades(peer),grades(national),round(official?.value),file[5],file[7],cmPeerMode==='official'?F[cmPeerSlot[2]][5]:'October 2026 register',peer.contributors.map(full).join(' | ')])
+    cmCategory(id)?'':m.unit==='%'?'pp':m.unit,grades(peer),grades(national),round(official?.value),file[5],file[7],cmPeerMode==='official'?F[cmPeerSlot[2]][5]:'October 2026 register',peer.contributors.map(full).join(' | '),
+    cmRuleText(id),cmBandText(peer),cmBandText(national),cmWords[cmStatus(id,value,peer)],cmWords[cmStatus(id,value,national)],k===selected?'Reference':cmWords[cmStatus(id,value,cmAgainst(id,records[0].value))]])
   }
  }
  return csv
 }
 function cmValueCell(item,r){
  const {id,national,records}=item;
- if(!num(r.value))return '<span class="muted" title="'+(r.row?code(id,r.row[1]):'No comparable return')+'">—</span>';
- if(cmDisplay==='values')return cmReading(id,r.value);
- const target=cmDisplay==='peer'?r.peer.value:cmDisplay==='national'?national.value:records[0].value;
- if(cmDisplay==='reference'&&r.k===selected)return '<small>Reference</small>';
- return cmGap(id,r.value,target);
+ if(!num(r.value))return '<small>'+(r.row?code(id,r.row[1]):'No return')+'</small>';
+ if(cmDisplay==='values')return cmReading(id,r.value)+cmDual(id,r,national);
+ const target=cmDisplay==='peer'?r.peer:cmDisplay==='national'?national:cmAgainst(id,records[0].value);
+ if(cmDisplay==='reference'&&r.k===selected)return cmReading(id,r.value)+'<small>Reference</small>';
+ if(cmStatus(id,r.value,target)==='missing')return '<small>No comparison</small>';
+ return cmResult(id,r.value,target);
 }
 function siteCompareRows(){
  const ids=cmTable.filter(item=>{
   const m=M[item.id];
   if(filter&&m.group!==filter)return false;
+  const {id,records,national}=item,ref=records[0];
+  if(cmCoverage==='performance'&&(!cmDirection(id)||!records.some(r=>[r.peer,national].some(s=>cmStatus(id,r.value,s)!=='missing'))))return false;
+  if(['betterBoth','worseBoth','mixed'].includes(cmCoverage)){
+   const p=cmStatus(id,ref.value,ref.peer),n=cmStatus(id,ref.value,national);
+   if(!['better','worse'].includes(p)||!['better','worse'].includes(n))return false;
+   if(cmCoverage==='mixed'?p===n:p!==n||cmCoverage!==p+'Both')return false
+  }
+  if(cmDisplay!=='values'){
+   if(cmCategory(id)&&!cmDirection(id))return false;
+   if(!records.some(r=>{
+    if(cmDisplay==='reference'&&r.k===selected)return false;
+    const target=cmDisplay==='peer'?r.peer:cmDisplay==='national'?national:cmAgainst(id,ref.value);
+    return cmStatus(id,r.value,target)!=='missing'
+   }))return false
+  }
   if(cmCoverage==='full'&&item.reported!==item.records.length)return false;
   if(cmCoverage==='national'&&!num(item.national.value))return false;
   if(cmCoverage==='peers'&&!item.records.every(r=>num(r.peer.value)&&num(r.value)))return false;
   return has([m.group,m.label,m.note,item.id].join(' '),term)
  });
  rowsExport=cmCSV(ids);
- const note=cmDisplay==='values'?'The national column shows the mean per reporting site, or the share rated 3 or 4 for grades.':`Gaps show site minus ${cmDisplay==='peer'?'its own similar group':cmDisplay==='national'?'the national site average':esc(full(selected))}. Percentages use percentage points. Grades and ranks have no numeric gap.`;
- const info=`<p class="cmHelp" aria-live="polite">${ids.length} measures · ${note}</p>`;
+ const note=cmDisplay==='values'?'Labels show performance where the direction is clear. N/A means the comparison is unavailable.':`Site minus ${cmDisplay==='peer'?'its own peer average':cmDisplay==='national'?'the national site average':esc(full(selected))}. Percentage gaps use percentage points. Ratings use grades. Rows with no comparison are hidden.`;
+ const info=`<p class="cmHelp" aria-live="polite">${ids.length} measures · Reference ${esc(full(selected))} · ${note}</p>`;
  $('results').innerHTML=info+paginate(ids,items=>{
-  if(!items.length)return noData();
-  const cols=cmSelection.map(k=>`<th scope="col">${esc(full(k))}</th>`).join('');
+  if(!items.length)return noData('No matching comparisons',cmDisplay==='reference'&&cmSelection.length<2?'Choose a second site to compare with the reference.':'Change the filters or switch to Values to see results without benchmarks.');
+  const cols=cmSelection.map(k=>`<th scope="col">${esc(full(k))}${cmDisplay==='values'?'':'<small>'+(cmDisplay==='reference'&&k===selected?'Reference':'Gap')+'</small>'}</th>`).join('');
   const body=items.map(item=>{
    const {id,t,national,records}=item;
    return `<tr data-act="cmMeasure" data-v="${id}" class="${id===cmActive?'cmPicked':''}">
-   <th scope="row"><button type="button" data-act="cmMeasure" data-v="${id}">${esc(M[id].label)}</button><small>${esc(M[id].group)} · ${cmLabel(id,t)}</small></th>
-   <td>${cmStatsText(id,national)}<small>${national.n} reporting</small></td>${records.map(r=>`<td>${cmValueCell(item,r)}</td>`).join('')}</tr>`;
+   <th scope="row"><button type="button" data-act="cmMeasure" data-v="${id}">${esc(M[id].label)}</button><small>${esc(M[id].group)} · ${cmLabel(id,t)}</small>${cmNote(id)}</th>
+   <td>${cmStatsText(id,national)}<small>${national.band&&cmDirection(id)?'Median '+cmBandText(national)+' · ':''}${cmStatsCaption(national)}</small></td>${records.map(r=>`<td>${cmValueCell(item,r)}</td>`).join('')}</tr>`;
   }).join('');
-  return `<div class="cmScroll" role="region" aria-label="Comparison table" tabindex="0"><table><thead><tr><th scope="col">Measure and period</th><th scope="col">England &amp; Wales</th>${cols}</tr></thead><tbody>${body}</tbody></table></div>`;
+  return `<div class="cmScroll" role="region" aria-label="Comparison table" tabindex="0"><table><thead><tr><th scope="col">Measure and period</th><th scope="col">England &amp; Wales<small>Benchmark</small></th>${cols}</tr></thead><tbody>${body}</tbody></table></div>`;
  });
 }
 function cmSelect(id,jump=true){
@@ -3616,7 +3901,10 @@ function cmSelect(id,jump=true){
 function cmAction(act,v){
  const keys=cmSites();
  switch(act){
+ case 'cmJump':$('cmMatrix')?.scrollIntoView({block:'start'});$('query')?.focus({preventScroll:true});break;
+ case 'cmTop':$('cmFocus')?.scrollIntoView({block:'start'});$('cmMetric')?.focus({preventScroll:true});break;
  case 'cmChoose':editComparisonSites();break;
+ case 'cmCopy':cmCopyLink();break;
  case 'cmRemove':if(keys.length>1)cmSaveSites(keys.filter(k=>k!==v));break;
  case 'cmFirst':if(v!==selected)cmSaveSites([v,...keys]);break;
  case 'cmMembers':cmContributors(v);break;
@@ -3624,7 +3912,7 @@ function cmAction(act,v){
  case 'cmAdd':cmSaveSites([...keys,v]);break;
  case 'cmMeasure':cmSelect(v);break;
  case 'cmExport':exportCSV(cmCSV(cmTable.filter(item=>item.id===cmActive)),'prison-comparison-'+cmActive);break;
- case 'cmDisplay':cmDisplay=v;
+ case 'cmDisplay':cmDisplay=v;page=0;
    document.querySelectorAll('[data-act=cmDisplay]').forEach(b=>{const on=b.dataset.v===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))});
    siteCompareRows();syncButton();break;
  }
@@ -3636,7 +3924,7 @@ document.addEventListener('change',e=>{
  if(id==='cmMetric'){cmSelect(value,false);return}
  if(id==='cmRule'){cmRule=value;cmPeriodIndex=null;page=0}
  else if(id==='cmPeriod')cmPeriodIndex=+value;
- else if(id==='cmPeerMode'){cmPeerMode=value;set('cmPeers',value)}
+ else if(id==='cmPeerMode'){cmPeerMode=cmUserMode=value;set('cmPeers',value);page=0}
  else if(id==='cmSort')cmSort=value;
  else return;
  render();$(id)?.focus({preventScroll:true})

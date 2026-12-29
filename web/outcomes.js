@@ -72,7 +72,7 @@ function outcomesAnalysis(view,ids){
    const unit=M[i].unit,sub=['%','count','score'].includes(unit)?'':esc(unit);
    const cell=(id,title)=>detail(id,`<small>${title}</small><b>${fmt(id,value(id),true)}</b>`,'oaCell');
    const grade=same(i,r)&&numeric(r)?detail(r,`<small>Rating</small><b class="oaGrade oaTone${value(r)}">${value(r)}</b>`,'oaCell'):'<span class="oaCell"><small>Rating</small>—</span>';
-   return `<div class="oaTarget"><span>${label(i)}${sub?`<small>${sub}</small>`:''}</span>${cell(i,'Actual')}${cell(t,'Target')}<span class="oaCell"><small>Difference</small>${dist}</span>${grade}</div>`;
+   return `<div class="oaTarget"><span>${label(i)}${sub?`<small>${sub}</small>`:''}</span>${cell(i,'Actual')}${cell(t,'Target')}<span class="oaCell"><small>Difference</small>${cmTarget(i,value(i),value(t),dist)}</span>${grade}</div>`;
   }).join('');
   return `<section class="oaPanel oaTargets panel">${fold(`All matched targets · ${when(base)} <b>${options.length}</b>`,
     '<p>Difference is actual minus target. Percentage gaps use percentage points (pp). The direction that is favourable varies by measure. Ratings are published separately.</p><div class="oaTarget oaHeader"><span>Measure</span><span>Actual</span><span>Target</span><span>Difference</span><span>Rating</span></div>'+output)}</section>`;

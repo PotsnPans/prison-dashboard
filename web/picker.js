@@ -19,7 +19,7 @@ function editComparisonSites(){
     <section class="cpDraft">
      <div class="cpHeader"><h3 id="cpCount" aria-live="polite"></h3><button type="button" class="textlink" id="cpClear">Clear all</button></div>
      <div id="cpChips" aria-label="Selected sites. Use up and down to move between sites, left and right to choose an action." role="group"></div>
-     <div class="cpPeers"><span id="cpHint"></span><button type="button" class="textlink" id="cpAdd"></button></div>
+    <div class="cpPeers"><span id="cpHint"></span><button type="button" class="textlink" id="cpMoJ"></button><button type="button" class="textlink" id="cpAdd"></button></div>
     </section>
    </div>
    <div class="cpFooter">
@@ -64,10 +64,14 @@ function editComparisonSites(){
   similar.disabled=!group;
   if(!group)toggleFilter(false);
   similar.title=group?'Same function as '+full(first):'Select a reference prison with a recorded function';
-  $('cpHint').textContent=group?'Same function as '+full(first)+' · '+A[first].cohort:first?'No comparable function recorded for this reference.':'Select a reference prison to find similar sites.';
+  $('cpHint').textContent=group?full(first)+' · '+A[first].cohort:first?'No comparable function recorded for this reference.':'Select a reference prison to find similar sites.';
+  const official=(cmOfficial.get(first)||[]).filter(k=>!chosen.includes(k));
+  $('cpMoJ').hidden=!cmOfficial.has(first);
+  $('cpMoJ').disabled=!official.length;
+  $('cpMoJ').textContent=official.length?'Add '+official.length+' MoJ comparator'+(official.length===1?'':'s'):'All MoJ comparators selected';
   add.hidden=!group;
   add.disabled=!peers.length;
-  add.textContent=peers.length===1?'Add 1 similar site':peers.length?'Add all '+peers.length+' similar sites':'All similar sites selected';
+  add.textContent=peers.length?'Add '+peers.length+' with the same function':'All same-function sites selected';
   for(const input of list.querySelectorAll('input'))input.checked=chosen.includes(input.value);
  }
  function update(next){
@@ -86,6 +90,7 @@ function editComparisonSites(){
  similar.onclick=()=>{toggleFilter(!matching());scope.value='';results()};
  $('cpReset').onclick=()=>{scope.value='';query.value='';toggleFilter(false);results();query.focus()};
  $('cpClear').onclick=()=>{update([]);query.focus()};
+ $('cpMoJ').onclick=()=>{update(chosen.concat(cmOfficial.get(reference())||[]));apply.focus()};
  add.onclick=()=>{update(chosen.concat(remainingPeers()));apply.focus()};
  apply.onclick=()=>{if(chosen.length)cmSaveSites([...chosen])};
  list.addEventListener('change',e=>{
