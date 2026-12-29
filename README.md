@@ -4,6 +4,17 @@
 
 Press **/** to find an establishment. Select any figure for its reporting period, definition, publication and history. Stars save a selection in your browser under **Highlights**. CSV exports include the relevant source links. The separate England and Wales view covers national figures that cannot be assigned to one establishment.
 
+## Exploring the analysis sections
+
+Hover over the left navigation rail or move keyboard focus into it to reveal labels. Select the top control to pin it open. On smaller touchscreens, open the menu in the header.
+
+Select **Browse measures** to jump to the visual index for a topic. Switch to **Table** to scan exact values in columns. Both layouts use the same filters, stars and source links. In **Further breakdowns**, expand a subject for additional figures grouped by their reporting period. Missing entries and withheld counts remain distinct from zero.
+
+- Population, safety and workforce show capacity gaps, incident calendars, categories of finds and staff changes. Compare shaded cells within a row only. Rolling youth returns overlap.
+- Performance shows individual assessments, evidence dates and matched targets. Learning and release distinguishes course plans, programme outcomes and release cohorts.
+- Costs lets you switch between total spending, cost per person and cost per place. Inspection scores separates actual visits from annual assessment years.
+- Inspection reports can be filtered by publication or subject. Survey comparisons require matching wording, prompt and topic, with valid responses in both publications. **Health survey CSV** saves patient responses separately from the care registration export.
+
 ## Data checks
 
 GitHub Actions checks supported sources daily at 07:23 and 16:23 UTC and on a manual run. GitHub can delay scheduled jobs. Standard public Linux runners and GitHub Pages are used. The workflow is restricted to this public repository. No paid API, database, ChatGPT account or local service is required. Only the current standalone HTML is deployed. An offline copy stays at the version you downloaded.

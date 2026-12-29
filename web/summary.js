@@ -275,7 +275,13 @@ function overview(){
 function topic(){
  const ids=getIds(),groups=[...new Set(ids.map(id=>M[id].group))].sort();
  let insight=view==='population'?pair(capacityPanel(),crowdPanel())+(points('population').filter(p=>num(p[1])).length>=4?trend('population'):''):view==='all'?'':topicInsight(view,ids);
- return chooseSite()+jointNote()+insight+`<section class="panel">${miniHead(view==='all'?'All measures':view==='cost'?'Cost measures':view==='inspections'?'Inspection records':pages[view][1]+' measures',number(ids.length)+' measures · Select a row to see the figures and source.',btn('go','Site sources','Database','btn','sources'))}${ids.length?tableFilters(groups,filter,'Search measures and definitions','<select aria-label="Values to include" id="sort">'+options([['','All entries'],['numeric','Numeric latest value'],['record','Ratings and references'],['change','Year comparison available'],['missing','Missing or withheld']],order)+'</select>'):''}<div id="results"></div></section>`;
+ if(view==='inspections')insight+=inspectionAnalysis(ids);
+ if(['population','safety','workforce'].includes(view))insight+=operationsAnalysis(view,ids);
+ if(['performance','outcomes'].includes(view))insight+=outcomesAnalysis(view,ids);
+ insight+=supportingPanels(ids,insight);
+ const jump=insight&&ids.length?btn('jumpMeasures','Browse '+ids.length+' measures','Table2','btn'):'';
+ const title=chooseSite().replace('<div class="row siteTools">','<div class="row siteTools">'+jump);
+ return title+jointNote()+insight+`<section class="panel" id="measureBrowser">${miniHead(view==='all'?'All measures':view==='cost'?'Cost measures':view==='inspections'?'Inspection records':pages[view][1]+' measures',number(ids.length)+' measures · Select a result for history, definitions and sources.',measureSwitch(ids.length))}${ids.length?tableFilters(groups,filter,'Search measures and definitions','<select aria-label="Values to include" id="sort">'+options([['','All entries'],['numeric','Numeric latest value'],['record','Ratings and references'],['change','Year comparison available'],['missing','Missing or withheld']],order)+'</select>'):''}<div id="results"></div></section>`;
 }
 function listMeasures(box){
  const all=getIds(),ids=all.filter(id=>{
@@ -283,7 +289,7 @@ function listMeasures(box){
  return (!filter||m.group===filter)&&(!order||(order==='record'&&isRecord(id))||(order==='numeric'&&n)||(order==='change'&&n&&num(previous(id,r)?.[1]))||(order==='missing'&&(r[1]==null||emptySymbols[r[1]])))&&has([m.label,m.group,m.note,id].join(' '),term);
  });
  rowsExport=exportMeasures(ids);
- box.innerHTML=all.length?((order||term||filter)?'<div class="filterCount">'+ids.length+' matching measures</div>':'')+paginate(ids,b=>measureTable(b)):noData('No site-level series in this topic','Check any joint reporting units for the site, or browse the source files.');
+ box.innerHTML=all.length?((order||term||filter)?'<div class="filterCount">'+ids.length+' matching measures</div>':'')+paginate(ids,b=>measureMode==='visual'?visualMeasures(b):measureTable(b)):noData('No site-level series in this topic','Check any joint reporting units for the site, or browse the source files.');
 }
 
 function detail(id){

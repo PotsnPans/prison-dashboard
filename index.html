@@ -173,10 +173,8 @@ select{max-width:100%;text-overflow:ellipsis;padding-right:8px}option{background
 .muted,small{color:var(--muted)}small,.small{font-size:12px}.nowrap{white-space:nowrap}.flex,.between,.row,.tools,.meta{display:flex;gap:9px;align-items:center}.between{justify-content:space-between}.row{flex-wrap:wrap}.grow{flex:1;min-width:0}.wrap{overflow-wrap:anywhere}.end{text-align:right}.gap{gap:var(--gap)}
 #sidebar{position:fixed;z-index:10;inset:0 auto 0 0;width:var(--rail);display:flex;flex-direction:column;overflow:hidden;background:var(--menu);border-right:1px solid var(--border);transition:width .2s ease}
 .brand{display:flex;align-items:center;gap:10px;padding:0 16px;min-height:72px;border-bottom:1px solid var(--line);flex:none}
-.logo,.logo svg{display:block;width:42px;height:42px;flex-shrink:0}html[data-theme=dark] .logo .bg{fill:#141322}html[data-theme=dark] .logo .letter{fill:#f8f7fa}html[data-theme=light] .logo .bg{fill:#faf8ff}html[data-theme=light] .logo .letter{fill:#171323}
 .brand strong{font-size:24px;font-style:italic;font-weight:800;letter-spacing:-1px;line-height:1.12}
 .brand strong:after{content:"";display:block;width:25px;height:3px;margin-top:4px;background:#8b3ef0;transform:skewX(-15deg)}
-.toggleRow{display:flex;justify-content:center;width:75px;padding:5px 0;flex:none}
 nav{flex:1;min-height:0;overflow:auto;padding:0 12px 8px;scrollbar-width:thin;scrollbar-color:var(--border) transparent}
 .navhead,.eyebrow,th{font-size:10.5px;letter-spacing:1.05px;text-transform:uppercase;color:var(--muted);font-weight:700}
 .navhead{padding:0 7px;height:24px;margin:12px 0 4px;display:flex;align-items:center}
@@ -186,7 +184,6 @@ nav{flex:1;min-height:0;overflow:auto;padding:0 12px 8px;scrollbar-width:thin;sc
 html[data-theme=light] .navitem.active{background:#e0dced;color:#514782}html[data-theme=light] .navitem.active svg{color:var(--hi)}
 .bottom{padding:9px 12px 13px;border-top:1px solid var(--line)}
 .bottom .navitem{margin:0}.stamp{font-size:11px;color:var(--muted);padding:4px 0 1px 15px;white-space:nowrap}
-#layout.compact{--rail:76px}.compact .brand strong,.compact .navitem span,.compact .stamp{display:none}.compact .navhead{font-size:0;height:1px;background:var(--border);margin:13px 5px}
 .main{margin-left:var(--rail);min-width:0;transition:margin-left .2s ease}
 #header{height:72px;padding:0 var(--pad);display:flex;align-items:center;justify-content:space-between;gap:15px;background:var(--surface);border-bottom:1px solid var(--border)}
 html[data-theme=light] #header{background:#f0edf5}
@@ -242,7 +239,7 @@ dialog::backdrop{background:#10111ec2}dialog.narrow{width:min(575px,94vw)}
 @media(min-width:1550px){#layout:not(.compact){--rail:242px}html{--pad:34px;--gap:21px}.chart{height:254px}.graphpanel .chart{min-height:245px}.ringWrap{width:181px;height:181px}.kpi{padding:18px 21px}.kpiBody{min-height:60px}}
 @media(max-height:860px){.navitem{height:35px}.navhead{margin:8px 0 2px}.toggleRow{padding:1px 0}.brand,#header{min-height:62px;height:62px}}
 @media(max-width:1240px){html{--pad:20px;--gap:15px;--rail:210px}.kpis{gap:12px}.kpi{padding:13px 14px}.kpiLabel{font-size:12px}.grid2{grid-template-columns:minmax(0,1.98fr) minmax(255px,1fr)}.fig{font-size:27px}.navitem{gap:10px;font-size:12.5px}.fig span{font-size:12px}.kpiFooter{font-size:11px}.graphpanel .chart{min-height:200px}}
-@media(max-width:1080px){#layout:not(.compact){--rail:76px}#layout:not(.compact) .brand strong,#layout:not(.compact) .navitem span,#layout:not(.compact) .stamp{display:none}#layout:not(.compact) .navhead{font-size:0;height:1px;background:var(--border);margin:13px 5px}#layout.compact{--rail:210px}.compact .brand strong,.compact .navitem span,.compact .stamp{display:block}.compact .navhead{font-size:10.5px;background:none;height:24px;margin:10px 0 3px}.crumb>span,.crumb>svg{display:none}.crumb .mobile svg{width:18px;height:18px}.find{min-width:195px}.kpi .spark{width:33%}}
+@media(max-width:1080px){.crumb>span,.crumb>svg{display:none}.crumb .mobile svg{width:18px;height:18px}.find{min-width:195px}.kpi .spark{width:33%}}
 @media(max-width:960px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi .spark{width:40%}.grid2{grid-template-columns:minmax(0,1fr)}.ringPanel .ringWrap{float:left;margin:0 25px 6px 0;width:135px;height:135px}.ringPanel .ringStats{margin-top:26px}.ringPanel .seam{overflow:hidden}.ringPanel:after{content:"";display:block;clear:both}.titlebar h1{font-size:26px}.chart{height:225px}}
 @media(max-width:760px){html{--pad:14px;--gap:14px}.mobile{display:inline-flex}#layout #sidebar{width:222px;transform:translateX(-105%);transition:transform .2s}#layout .main{margin:0}#layout.open #sidebar{transform:none}#layout.open #shade{position:fixed;inset:0;background:#10111ea1;z-index:9}#layout #sidebar .brand strong,#layout #sidebar .navitem span,#layout #sidebar .stamp{display:block}#layout #sidebar .navhead{font-size:10.5px;background:none;height:23px;margin:9px 0 3px}.toggleRow{display:none}#main{padding-top:18px}#header{height:58px;min-height:58px;gap:6px}.find{min-width:0;width:34px;padding:0;justify-content:center;background:none;border:none;color:var(--ink)}.find span,.find kbd,.hideSm{display:none!important}.tools{gap:4px}.titlebar{margin-bottom:15px}.titlebar h1{font-size:24px}.meta{font-size:12px;gap:5px}.btn{padding:0 11px;font-size:12px;height:34px}.kpi{padding:12px}.kpiLabel{gap:6px}.kpiBody{min-height:41px}.fig{font-size:25px}.kpiFooter{gap:3px}.kpiFooter .delta{font-size:11px}.panel{padding:15px}.scroll{margin:0 -15px}th,td{padding:10px;min-width:65px}td:first-child,th:first-child{padding-left:15px;min-width:155px}td:last-child,th:last-child{padding-right:15px}.chartfoot{font-size:11px}.crumb{font-size:12px;gap:4px}#modal{padding:16px}#modal .scroll{margin:0 -16px}dl{grid-template-columns:116px 1fr}h2{font-size:16px}.grid2 .panelhead{margin-bottom:10px}.ringPanel .ringWrap{width:116px;height:116px;margin-right:10px}.ringText b{font-size:21px}.ringStats b{font-size:16px}.ringPanel .ringStats{margin-top:14px}.ringPanel .note{font-size:11px}.filters select{flex:1}.filters .field{flex-basis:100%}.kpis{gap:10px}}
 @media(max-width:460px){.kpi .spark{max-width:48px;height:28px}.kpiFooter{min-height:32px;align-content:center}.kpiLabel{font-size:11.5px;min-height:20px}.kpiLabel svg{height:14px;width:14px}.kpiBody .fig{font-size:22px}.kpiBody .fig span{font-size:11px}.tools .btn span{display:none}.panelhead{gap:8px}.graphpanel .chart{min-height:182px}.chart{height:195px}.legend{font-size:11px;gap:10px}.brand{margin-bottom:11px}.titlebar .btn{font-size:12px}.meta .dot{margin:0 1px}.crumb strong{max-width:145px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
@@ -586,6 +583,59 @@ html[data-theme=light] .tiGrade2 .tiGrade{color:#8c591b}
 .evService strong{font-weight:600;color:var(--ink2)}
 .evService+.evService{border-top:1px solid var(--line);padding-top:12px}
 .ev #results{scroll-margin-top:96px}
+.evCompare,.evToggle,.evOutcomes{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.evCompare{margin-top:20px;gap:12px 24px}
+.evToggle{font-size:14px;cursor:pointer;color:var(--ink2);gap:7px}
+.evToggle input{accent-color:var(--accent);height:17px;width:17px;margin:0}
+.ev #evCompareNote{font-size:14px;margin-top:10px}
+.evPair{display:grid;grid-template-columns:minmax(0,1fr) repeat(2,minmax(128px,16%)) 85px;gap:10px 18px;align-items:center;color:var(--ink2);padding:12px 14px;border-bottom:1px solid var(--line);font-size:15px}
+.evPair:hover{background:var(--soft)}
+.evPair>:not(:first-child){text-align:right}
+.evPair>.evValue{display:grid}
+.evPair b,.evPair strong{color:var(--ink)}
+.evPair small{font-size:12px}
+.evValue .surveyScale{margin:5px 0}
+.evPair>.evValue:nth-child(3) .surveyScale i{background:var(--muted)}
+.evPairHead{font-size:14px;font-weight:600;color:var(--muted)}
+.ev .evColumn{display:none}
+.ev .evPair mark,.ev .evAnswer mark{background:color-mix(in srgb,var(--amber) 30%,transparent);color:inherit}
+.evTimeline{display:grid;gap:9px;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));margin:18px 0}
+.evTimeline button{display:grid;justify-content:stretch;gap:4px;border:1px solid var(--line);padding:11px 14px;text-align:left;position:relative;border-radius:var(--r);color:var(--ink2);font-size:15px}
+.evTimeline small{font-size:13px}
+.evTimeline button:hover,.evTimeline button[aria-pressed=true]{background:var(--evTone);border-color:var(--accent);color:var(--hi)}
+.evTimeline button[aria-pressed=true]{box-shadow:inset 0 -3px var(--accent)}
+.evOutcomes{margin:16px 0;padding:13px 16px;border-radius:var(--r);background:var(--evTone);font-size:14px;gap:8px 20px;color:var(--ink2)}
+.evOutcomes small{flex:0 0 100%}
+.evOutcomes span{display:flex;align-items:center;gap:8px}
+.evOutcomes b{font-size:20px;color:var(--hi)}
+.evFocus{margin:14px 0}
+.ev .evFocus .btn{font-size:14px}
+.evReview{display:grid;align-items:baseline;grid-template-columns:1fr minmax(120px,auto);gap:8px 18px}
+.evReview b{color:var(--hi);font-size:14px}
+.evReview+.evReview{border-top:1px solid var(--line);padding-top:12px}
+.evCareGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px;margin-bottom:16px;align-items:start}
+.evCareSet{border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.evCareSet h3{padding:12px 14px;line-height:1.45;min-height:68px;background:var(--soft);font-size:15px;color:var(--ink)}
+.evCareRow{padding:11px 14px;display:grid;grid-template-columns:1fr 25%;gap:12px;font-size:15px;align-items:center;color:var(--ink2)}
+.evCareRow small{font-size:12px;margin-top:2px}
+.evCareRow>div+div{text-align:right;color:var(--hi);font-size:17px}
+.evCareRow+.evCareRow{border-top:1px solid var(--line)}
+.evCareRow .surveyScale{margin:6px 0 2px}
+@media(max-width:1040px){
+.evPair{grid-template-columns:1fr 1fr .65fr;gap:8px 18px;padding:14px 7px}
+.evPair>span:first-child{grid-column:1/-1}
+.evPair>:not(:first-child){text-align:left}
+.evPairHead{display:none}
+.ev .evColumn{display:block;font-weight:500;margin-bottom:3px}
+.evPair>strong{align-self:start}
+}
+@media(max-width:680px){
+.evPair{font-size:14px;gap:10px}
+.evTimeline{grid-template-columns:repeat(2,minmax(0,1fr))}
+.evTimeline button{font-size:14px;padding:9px}
+.evReview{grid-template-columns:1fr}
+.evCareSet h3{min-height:0}
+}
 @media(max-width:1000px){
 .evAnswer{grid-template-columns:1fr 78px 142px;gap:2px 10px}
 .evAnswer small:first-of-type{grid-column:1;grid-row:2;text-align:left}
@@ -727,26 +777,237 @@ html[data-theme="light"] .sxUnit .sxAbove{color:#835113}
 @media(max-width:1280px){.nationalFeatures{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:800px){.estateHero>div:last-child{grid-template-columns:repeat(2,minmax(0,1fr))}.natItem summary{grid-template-columns:14px 1fr auto;gap:4px 8px;padding:14px 0}.natItem summary small{grid-row:2;grid-column:2/4}.natItem summary b{max-width:96px}.natDetail{padding:0 2px 10px}.natLine{grid-template-columns:1fr auto auto;gap:4px 9px}.natLine div{grid-column:1/-1;grid-row:2}.natFeature strong{font-size:18px}.natFeature{padding:10px}.periodCell{gap:5px;grid-template-columns:minmax(70px,1fr) 1fr minmax(80px,1.3fr)}.peerSpread,.periods{padding:10px}}
 @media(max-width:450px){.natFeature small,.natFeature span{font-size:13px}.natFeature svg{display:none}.nationalFeatures{gap:7px}.estateBody{padding:13px}.estateHero strong{font-size:23px}}
+
+.acPair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,370px),1fr));gap:var(--gap);margin-bottom:var(--gap)}
+.acPair>.panel{display:flex;flex-direction:column;margin-bottom:0}
+.acPair .note{margin-top:auto;padding-top:14px}.acTotal,.acLine,.acUnitValue{display:flex;width:100%;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 14px;padding:10px 0;text-align:left;color:var(--ink2);font-size:15px}
+.acTotal{justify-content:flex-start}.acTotal strong{font-size:clamp(24px,2.4vw,33px);color:var(--ink);letter-spacing:-.8px}
+.acTotal small,.acUnit small,.acDenom{font-size:14px;color:var(--muted)}.acUnitValue{padding:0;font-weight:600}.acUnitValue b{font-size:22px;margin-left:auto}.acUnitValue small{width:100%;text-align:right;font-weight:400}.acUnit+.acUnit{border-top:1px solid var(--line);padding-top:12px}
+.acLine+.acLine{border-top:1px solid var(--line)}.acPair button:hover,.acRow button:hover{color:var(--hi);text-decoration:underline}
+.acTrack{display:flex;overflow:hidden;border-radius:6px;background:var(--soft);height:12px;margin:7px 0 12px;gap:0}.acTrack i,.acChip{background:var(--accent)}.acTrack i+i,.acChip.other{background:var(--amber)}.acChip{width:10px;height:10px;display:inline-block;border-radius:3px;margin-right:7px}
+#costHistory,.acScore{container-type:inline-size}.acLedger{margin-bottom:14px}.acLedger.withBase{--extra:minmax(68px,9%)}.acRow{display:grid;grid-template-columns:78px 1fr repeat(3,118px) var(--extra,);align-items:center;gap:12px;padding:10px 0;font-size:14px;border-bottom:1px solid var(--line);text-align:right}.acRow button{justify-content:flex-end}.acRow span:first-child{text-align:left}.acHeader{font-weight:600;color:var(--muted)}.acRow .acTrack{height:14px;margin:0}
+.acLedger summary,.acScore summary{padding:14px 0 4px;font-size:14px;cursor:pointer;font-weight:600;color:var(--hi)}
+.acMatrix{overflow-x:auto;scrollbar-width:thin}.acMatrix table{table-layout:fixed;min-width:460px}.acMatrix tr>:first-child{width:122px;text-align:left;padding-left:0;background:none}
+.acMatrix tr>*{min-width:0;text-transform:none;font-size:14px;font-weight:500;letter-spacing:0;background:none;text-align:center;padding:6px;overflow-wrap:anywhere}
+.acGrade{width:100%;font-size:15px;font-weight:700;border-radius:7px;min-height:34px;padding:5px;background:color-mix(in srgb,var(--tier,var(--muted)) 13%,transparent);color:var(--tier,var(--muted))}
+.acGrade:hover{outline:1px solid currentColor}.acLegend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-bottom:14px;color:var(--ink2);font-size:14px}.acLegend b{display:inline-block;margin-right:5px;color:var(--tier);background:color-mix(in srgb,var(--tier) 14%,transparent);width:24px;text-align:center;border-radius:6px}
+:is(.acGrade,.acLegend b).grade3{--tier:var(--hi)}
+@container(max-width:710px){.acRow,.acLedger.withBase .acRow{grid-template-columns:repeat(4,minmax(0,1fr)) var(--extra,);font-size:13px;gap:8px 2px}.acRow .acTrack{grid-row:2;grid-column:1/-1;height:9px}.acRow span:nth-child(2):empty{display:none}.acRow button{font-size:13px}.acChip{margin-right:3px;width:7px;height:7px}.acRow span:nth-child(2){grid-column:1/-1}.acLedger.withBase{--extra:58px}}
+@container(max-width:490px){.acRow,.acLedger.withBase .acRow{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 0}.acRow span:first-child{font-weight:700;grid-column:1/-1}.acRow .acTrack{grid-row:3}.acRow span:last-child,.acRow button:last-child{grid-column:3}.acRow>*:nth-child(3){text-align:left;justify-content:flex-start}.acRow>*:nth-child(4){text-align:center}.acRow>*:nth-child(6){display:none}.acHeader span:first-child{display:none}.acLedger .acHeader{padding:5px 0}.acMatrix table{min-width:375px}.acMatrix tr>:first-child{width:84px;position:sticky;left:0;background:var(--surface)}.acMatrix tr>*{font-size:13px;padding:4px 3px}.acMatrix tr>*:nth-child(n+2){width:86px}}
+@media(max-width:470px){#costHistory .segment button{padding:3px 7px;font-size:13px}}
+
+/* Topic supplements use panel widths to adapt when the navigation is open. */
+.opGroup{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr));gap:var(--gap);margin-bottom:var(--gap)}
+.opPanel{container-type:inline-size;display:flex;flex-direction:column;gap:15px}
+.opGroup>.opPanel{margin-bottom:0}
+.opPanel .opHead,.opHead h2{display:flex;align-items:center;gap:6px 10px}
+.opPanel .opHead{justify-content:space-between;flex-wrap:wrap}
+.opHead h2{font-size:18px;font-weight:680}
+.opHead h2 svg{height:18px;width:18px;color:var(--hi)}
+.opHead>span,.opNote{font-size:14px;line-height:1.5;color:var(--quiet)}
+.opBody{flex:1;min-width:0}
+.opNote{border-top:1px solid var(--line);padding-top:12px;margin-top:auto}
+.opPanel button{font-size:15px;line-height:1.4;text-align:left;width:100%}
+.opPanel button:hover,.opDetails summary:hover,.opMatrix tr:hover th button{color:var(--hi);text-decoration:underline;text-underline-offset:3px}
+.opPanel .opLine,.opPanel .opRank,.opPanel .opRole{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center;padding:10px 0}
+.opLine b,.opRank b{text-align:right}
+.opLine+.opLine,.opRole+.opRole{border-top:1px solid var(--line)}
+.opBar,.opSplit{display:block;grid-column:1/-1;background:var(--border);border-radius:5px;overflow:hidden;height:6px}
+.opBar i,.opSplit i{display:block;background:var(--violet);height:100%;border-radius:inherit}
+.opGroup>.opPanel:nth-child(2) .opBar i{background:var(--positive)}
+.opSplit{height:12px;margin:12px 0}
+.opLead,.opHero{color:var(--ink2);font-size:15px}
+.opLead b,.opHero strong{color:var(--ink);font-size:clamp(23px,5cqi,31px);letter-spacing:-.65px;line-height:1.25}
+.opLead b{margin-right:4px}
+.opPanel .opHero{flex-wrap:wrap;justify-content:flex-start;align-items:baseline;padding:2px 0 12px;gap:4px 10px}
+.opPanel .opStrip{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;margin-top:15px}
+.opStrip span{display:grid;gap:4px;justify-items:center;padding:9px 2px;border-radius:8px;background:var(--soft);border-top:3px solid var(--violet)}
+.opStrip small{font-size:13px;color:var(--quiet)}
+.opStrip b{font-size:15px}
+.opStrip .opAmber{background:color-mix(in srgb,var(--heat) 10%,var(--surface));border-top-color:var(--heat)}
+.opStrip .opEmpty{background:none;color:var(--quiet);border-top-color:var(--line)}
+.opPanel .opStrip:hover{text-decoration:none}
+.opPanel .opStrip:hover span{outline:1px solid var(--violet)}
+.opPanel .opStrip:has(span:nth-child(8):last-child){grid-template-columns:repeat(8,minmax(0,1fr))}
+.opPanel .opRole{grid-template-columns:minmax(0,1fr) 17% 24%;gap:10px}
+.opRole span:last-child,.opRole b,.opRole span:nth-child(2){text-align:right}
+.opRole span:last-child{display:flex;justify-content:flex-end;align-items:center;gap:4px}
+.opRole span:last-child svg{width:14px;height:14px;color:var(--hi)}
+.opRole.opCols{font-size:13px;color:var(--quiet);padding:0 0 8px}
+.opDetails{margin-top:8px;border-top:1px solid var(--line)}
+.opDetails summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--hi);padding:10px 0 0}
+.opDetails[open] summary{font-size:0}
+.opDetails[open] summary::after{content:"Show fewer";font-size:14px}
+.opScroll{overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--border) transparent}
+.opMatrix{font-size:15px}
+.opMatrix :is(td,th){text-align:right;padding:11px 6px;line-height:1.3;min-width:56px}
+.opMatrix th{background:none;font-weight:520;color:var(--quiet);letter-spacing:0;text-transform:none;font-size:13px}
+.opMatrix th:first-child{text-align:left;min-width:107px;padding-left:0;width:30%;position:sticky;left:0;background:var(--surface);color:var(--ink2)}
+.opMatrix thead th:first-child{color:var(--quiet)}
+.opMatrix tbody tr:last-child th{border-bottom:0}
+.opMatrix .opName{font-size:14px;justify-content:flex-start;line-height:1.3}
+.opMatrix td span{color:var(--quiet)}
+.opMatrix td:last-child{background:var(--soft);font-weight:680}
+.opMatrix tr:last-child td:last-child{border-radius:0 0 6px 6px}
+.opMatrix tbody tr:first-child td:last-child{border-radius:6px 6px 0 0}
+@container(max-width:870px){.opPanel .opStrip{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@container(max-width:600px){.opPanel .opStrip:has(span:nth-child(8):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}}
+@container(max-width:430px){
+ .opHead h2{font-size:16px}.opPanel button,.opMatrix{font-size:14px}
+ .opPanel .opStrip{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .opStrip small,.opHead>span,.opNote{font-size:13px}.opStrip b{font-size:14px}
+ .opMatrix :is(td,th){min-width:46px;padding:9px 4px}
+ .opMatrix th:first-child{min-width:94px}
+ .opMatrix .opName{font-size:13px}
+ .opPanel .opRole{gap:5px;grid-template-columns:minmax(0,1fr) 18% 28%}
+ .opRole span:last-child{gap:2px}
+}
+
+.opMatrix tbody td[style]{background:color-mix(in srgb,var(--accent) var(--opIntensity),transparent);border:2px solid var(--surface);border-radius:8px}
+.opPanel .opName{line-height:1.3}
+
+.oaPair,.oaLegacyGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,365px),1fr));gap:var(--gap);margin-bottom:var(--gap)}
+.oaPanel.panel{display:flex;flex-direction:column;min-width:0;container-type:inline-size;font-size:14px;line-height:1.45;overflow-wrap:anywhere}
+.oaPair .oaPanel{margin-bottom:0}
+.oaTitle,.oaPanel h3{display:flex;align-items:center;justify-content:space-between;gap:7px 12px;flex-wrap:wrap}
+.oaTitle{margin-bottom:15px}
+.oaTitle h2,.oaFold summary>span,.oaLead,.oaHeadline{display:flex;align-items:center;gap:9px}
+.oaPanel h3{font-size:15px}
+.oaTitle h2 svg,.oaFold svg,.oaLine svg{height:18px;width:18px;color:var(--hi)}
+.oaTitle>span,.oaPanel small,.oaPanel p,.oaPanel h3 span,.oaHeader,.oaPeers span{font-weight:400;color:var(--muted)}
+.oaPanel small{display:block;font-size:13px;margin-top:2px}
+.oaLine,.oaPeers{width:100%;text-align:left;padding:10px 2px;justify-content:space-between;font-size:14px}
+.oaLine b{text-align:right;max-width:43%}
+.oaLine+.oaLine,.oaPeers,.oaFold,.oaAbsent,.oaSub,.oaNote,.oaTarget+.oaTarget,.oaCompletion+.oaCompletion{border-top:1px solid var(--line)}
+.oaPeers{display:grid;gap:5px}
+.oaNote{padding-top:13px;margin-top:auto}
+.oaLead,.oaHeadline{align-items:baseline;flex-wrap:wrap;gap:4px 10px;justify-content:flex-start;line-height:1.25;text-align:left;padding:0 0 12px;font-size:15px}
+.oaHeadline span,.oaLead{color:var(--ink2)}
+.oaHeadline strong,.oaLead b{font-weight:740;letter-spacing:-.7px;font-size:clamp(23px,7cqi,32px);color:var(--ink)}
+.oaStrip{height:12px;border-radius:8px;display:flex;overflow:hidden;gap:2px;margin:2px 0 16px}
+.oaTone0{--oaTone:var(--border)}.oaTone1{--oaTone:var(--negative)}.oaTone2{--oaTone:var(--amber)}.oaTone3{--oaTone:var(--accent)}.oaTone4{--oaTone:var(--positive)}
+.oaStrip i,.oaKey{background:var(--oaTone)}
+.oaKey{height:11px;width:11px;display:inline-block;border-radius:3px}
+.oaGrade{border:1px solid var(--oaTone);background:color-mix(in srgb,var(--oaTone) 24%,var(--surface));box-sizing:border-box;color:var(--ink);min-width:28px;min-height:26px;font-size:14px;border-radius:6px;display:inline-grid;place-items:center;font-weight:750}
+.oaFold summary,.oaAbsent{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:10px 2px;list-style:none}
+.oaFold summary{cursor:pointer;color:var(--ink2)}
+.oaFold summary::-webkit-details-marker{display:none}
+.oaFold summary svg{order:2}
+.oaFold[open]>summary svg{transform:rotate(90deg)}
+.oaFold summary b,.oaFold summary strong{font-size:15px;color:var(--ink)}
+.oaFold summary:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.oaAbsent{justify-content:flex-start;color:var(--muted)}
+.oaFold .oaGrade+b,.oaAbsent .oaGrade+b{border-left:1px solid var(--border);padding-left:12px;margin-left:2px}
+.oaAbsent .oaGrade{opacity:.65}
+.oaPanel button:hover,.oaPanel summary:hover{color:var(--hi);background:var(--soft);border-radius:5px}
+.oaPanel button:hover>span:first-child,.oaPanel button:hover>strong,.oaNumber:hover{text-decoration:underline;text-underline-offset:3px}
+.oaList{padding:2px 0 12px}
+.oaFold .oaLine{padding-inline:9px}
+.oaTargets.panel{padding-top:8px;padding-bottom:8px}
+.oaTargets .oaFold{border-top:0}
+.oaTargets .oaFold summary>span{font-size:16px;font-weight:700;color:var(--ink);flex-wrap:wrap}
+.oaTargets .oaFold summary b{background:var(--soft);color:var(--hi);padding:2px 9px;border-radius:20px;font-size:13px}
+.oaTargets .oaList>p{margin:4px 0 14px}
+.oaTarget,.oaCompletion{display:grid;align-items:center;gap:6px 12px;text-align:end;padding:8px 2px}
+.oaTarget{grid-template-columns:minmax(0,1fr) 15% 15% 18% 10%}
+.oaTarget>*:first-child,.oaCompletion>*:first-child{text-align:left}
+.oaCell,.oaNumber{justify-content:flex-end;text-align:right;min-height:30px}
+.oaNumber{font-weight:700}
+.oaCell small{display:none}
+.oaCompletion{grid-template-columns:minmax(0,1fr) 26% 24%;padding-inline:0}
+.oaSub{padding:14px 0 0}
+.oaSub:first-child{border:0}
+.oaSub p,.oaCaption{padding:6px 0 14px}
+.oaHeader{font-size:13px}
+.oaLegacyGrid{margin:0}
+@container (max-width:600px){
+ .oaTarget.oaHeader{display:none}
+ .oaTarget{grid-template-columns:1fr 1fr 1.3fr .8fr;gap:2px 7px;text-align:left}
+ .oaTarget>*:first-child{grid-column:1/-1;font-weight:650}
+ .oaCell{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;text-align:left;gap:4px;height:100%}
+ .oaCell small{display:block;font-size:12px}
+}
+@container (max-width:370px){
+ .oaCompletion{grid-template-columns:minmax(0,1fr) 81px 68px;gap:5px}
+ .oaHeader{font-size:12px}
+ .oaLine{flex-wrap:wrap}
+ .oaLine b{max-width:none;text-align:left}
+ .oaFold .oaLine{padding-inline:2px}
+}
+@container (max-width:260px){
+ .oaTarget{grid-template-columns:1fr 1fr}
+ .oaCompletion{grid-template-columns:1fr 1fr}
+ .oaCompletion>*:first-child{grid-column:1/-1}
+}
+
+.vmGuide{font-size:14px;color:var(--muted);margin:12px 0}.vmGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,272px),1fr));gap:12px;margin:16px 0}
+.vmItem{border-radius:12px;border:1px solid var(--border);padding:9px 15px 13px;display:flex;flex-direction:column;background:var(--raised);min-width:0}
+.vmItem:hover,.vmItem:focus-within{border-color:var(--accent)}
+.vmMeta{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.vmItem small{font-size:13px;line-height:1.45}.vmMeta .starMeasure{flex-shrink:0;margin-right:-6px}
+.vmReading{width:100%;flex:1;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;text-align:left;gap:9px;font-size:15px;line-height:1.35;overflow-wrap:anywhere}
+.vmReading>span:first-child{font-weight:600;color:var(--ink2);margin-top:3px}
+.vmReading strong{font-size:21px;letter-spacing:-.3px;margin:auto 0 0}.vmReading strong .muted{font-size:17px;font-weight:500}
+.vmReading:hover>span:first-child{color:var(--hi)}.vmScale,.vmHistory{display:flex;gap:4px}.vmScale i,.vmShare{height:8px;background:var(--soft);border-radius:4px;flex:1}
+.vmScale .vmSet,.vmShare i,.vmHistory b{background:var(--accent)}
+.vmShare{flex:none;position:relative;margin:3px 0}.vmShare i{display:block;height:100%;border-radius:4px}.vmShare b{position:absolute;top:-4px;width:3px;height:16px;background:var(--ink);transform:translateX(-50%);border-radius:2px}
+.vmHistory{position:relative;height:34px;border-bottom:1px solid var(--border)}.vmHistory.signed{border:none}.vmHistory.signed:before{content:"";position:absolute;width:100%;height:1px;top:50%;background:var(--border)}
+.vmHistory i{position:relative;flex:1;text-align:center;color:var(--muted);line-height:34px;font-style:normal}.vmHistory b{position:absolute;left:0;right:0;bottom:0;border-radius:3px 3px 0 0;opacity:.5}.vmHistory i:last-child b{opacity:1}.vmCaption .changeLabel{color:var(--ink2)}
+#measureBrowser{scroll-margin-top:20px}#measureBrowser .filterCount{margin-top:10px}
+#measureBrowser .filters select{min-width:0}
+#sidebar .brand{gap:14px;padding:0 20px}.brand #collapse{width:32px;height:34px;flex:none}
+.crumb .navWord{display:none;font-size:22px;line-height:1.1;letter-spacing:-.9px;font-weight:800;font-style:italic;color:var(--ink);margin-right:14px}
+.crumb .navWord:after{content:"";display:block;width:25px;height:3px;margin-top:4px;background:#8b3ef0;transform:skewX(-15deg)}
+@media(min-width:761px){
+ #layout.compact{--rail:74px}
+ #layout.compact .navWord{display:block}
+ #layout.compact #sidebar .navhead{color:transparent;white-space:nowrap;position:relative}
+ #layout.compact #sidebar .navhead:before{content:"";position:absolute;top:50%;left:7px;width:33px;height:1px;background:var(--border)}
+ #layout.compact #sidebar :is(.navitem span,.brand strong,.stamp){visibility:hidden}
+ #layout.compact #sidebar #nav{overflow-x:hidden}
+ #layout.compact #sidebar .navitem{padding-left:14px}
+ #layout.compact #sidebar:has(:focus-visible){width:226px;box-shadow:12px 0 38px #0003}
+ #layout.compact #sidebar:has(:focus-visible) :is(.navitem span,.brand strong,.stamp){visibility:visible}
+ #layout.compact #sidebar:has(:focus-visible) .navhead{color:var(--muted)}
+ #layout.compact #sidebar:has(:focus-visible) .navhead:before{display:none}
+ #layout.compact #sidebar:has(:focus-visible)~.main .navWord{visibility:hidden}
+ #sidebar .stamp{white-space:nowrap}
+ #sidebar .navitem>span{white-space:nowrap}
+ #sidebar .navitem>svg{flex:none}
+}
+@media(min-width:761px) and (hover:hover){
+ #layout.compact #sidebar:hover{width:226px;box-shadow:12px 0 38px #0003}
+ #layout.compact #sidebar:hover :is(.navitem span,.brand strong,.stamp){visibility:visible}
+ #layout.compact #sidebar:hover .navhead{color:var(--muted)}
+ #layout.compact #sidebar:hover .navhead:before{display:none}
+ #layout.compact #sidebar:hover~.main .navWord{visibility:hidden}
+}
+@media(max-width:1080px){.crumb strong{max-width:140px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.crumb .navWord{margin-right:0}}
+@media(min-width:761px) and (max-width:930px){.find{min-width:34px}.find span,.find kbd{display:none}}
+@media(max-width:760px){.brand #collapse{display:none}#sidebar .brand{padding:0 24px}.siteTools{flex-wrap:wrap}.vmGrid{gap:10px}}
+@media(prefers-reduced-motion:reduce){#sidebar,.main{transition:none!important}}
+
+#layout.compact .navWord{margin-right:38px}
+
+
+@media(max-width:760px){#layout.compact .navWord{display:none}}
+.acUnit .acDenom{padding:5px 0}.acUnit{padding-bottom:8px}
+.acExtras{container-type:inline-size}.acExtra{border-top:1px solid var(--line)}
+.acExtra summary{display:flex;align-items:center;list-style:none;cursor:pointer;font-size:15px;padding:13px 0;font-weight:600;gap:9px}
+.acExtra summary b{margin-left:auto;font-size:14px;background:var(--soft);padding:2px 9px;border-radius:6px;color:var(--ink2)}
+.acExtra summary:hover,.acSecondary:hover{color:var(--hi)}.acExtra svg{height:16px;width:16px;color:var(--muted)}
+.acExtra[open] summary svg{transform:rotate(90deg)}.acExtra h3{padding:7px 10px;margin-top:12px;background:var(--soft);border-radius:7px;font-size:14px}
+.acSecondary{display:grid;grid-template-columns:minmax(0,1fr) minmax(100px,24%) minmax(100px,24%) 18px;width:100%;gap:12px;align-items:center;text-align:left;padding:11px 7px;font-size:14px;overflow-wrap:anywhere}
+.acSecondary+.acSecondary{border-top:1px solid var(--line)}.acSecondary div,.acSecondary small{text-align:right}.acSecondary small{font-size:13px}
+.acSecondary .vmScale{margin:4px 0}.acSecondary .vmScale i{height:6px}
+@container(max-width:600px){.acSecondary{grid-template-columns:1fr minmax(80px,33%) 16px;gap:2px 6px}.acSecondary small{grid-row:2;grid-column:1/-1}.acSecondary small:empty{display:none}}
+.evHeadline>div{width:100%}.evHeadline>div strong{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:10px}.evHeadline .surveyScale{background:var(--border)}
 </style>
 </head>
 <body>
 <div id="layout">
 <aside id="sidebar">
-<div class="brand"><span class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <style>
-    .bg { fill:#faf8ff; stroke:#a477ed; stroke-width:1.5 }
-    .letter { fill:#171323 }
-    @media (prefers-color-scheme:dark) {
-      .bg { fill:#141322 }
-      .letter { fill:#f8f7fa }
-    }
-  </style>
-  <rect class="bg" x="1" y="1" width="62" height="62" rx="13"/>
-  <path class="letter" d="M19 15H38C48 15 56 22.5 56 31.8C56 41.4 48 49 36.5 49H24L29 39H36.5C41.5 39 45 35.7 45 31.8C45 27.9 41.5 25 36.5 25H15Z"/>
-  <path fill="#8b3ef0" d="M18 29H29L19 49H7Z"/>
-</svg>
-</span><strong>Debriefed</strong></div>
-<div class="toggleRow"><button class="icon" id="collapse" data-act="collapse" aria-label="Collapse sidebar"></button></div>
+<div class="brand"><button class="icon" id="collapse" data-act="collapse" aria-controls="nav" aria-label="Pin navigation"></button><strong>Debriefed</strong></div>
 <nav id="nav" aria-label="Main"></nav>
 <div class="bottom" id="bottom"></div>
 </aside>
@@ -838,15 +1099,18 @@ function header(){
  $('nav').querySelector('.active')?.setAttribute('aria-current','page');
  $('bottom').innerHTML=btn('about','<span>About the data</span>','CircleHelp','navitem','','About the data')+'<div class="stamp">'+checkLabel()+'</div>';
  let dark=document.documentElement.dataset.theme==='dark';
- $('header').innerHTML=`<div class="flex crumb">${iconbtn('mobile','Menu','Open menu')}<span>Prison data</span>${ico('ChevronRight')}<strong>${pages[view][1]}</strong></div><div class="tools">${btn('find','<span>Find an establishment</span><kbd>/</kbd>','Search','find','','Find an establishment')}${iconbtn('theme',dark?'Sun':'Moon',dark?'Use light theme':'Use dark theme')}${btn('export','<span>Export CSV</span>','Download','btn','','Export this view as CSV')}</div>`;
+ $('header').innerHTML=`<div class="flex crumb">${iconbtn('mobile','Menu','Open menu')}<b class="navWord">Debriefed</b><span>Prison data</span>${ico('ChevronRight')}<strong>${pages[view][1]}</strong></div><div class="tools">${btn('find','<span>Find an establishment</span><kbd>/</kbd>','Search','find','','Find an establishment')}${iconbtn('theme',dark?'Sun':'Moon',dark?'Use light theme':'Use dark theme')}${btn('export','<span>Export CSV</span>','Download','btn','','Export this view as CSV')}</div>`;
  $('header').querySelector('[data-act=mobile]').classList.add('mobile');
  updateCollapse();
 }
+let navPinned=get('pinNav')==='yes';
 function updateCollapse(){
- let small=matchMedia('(max-width:1080px)').matches;
- let closed=$('layout').classList.contains('compact')!==small;
- $('collapse').innerHTML=ico(closed?'PanelLeftOpen':'PanelLeftClose');
- $('collapse').title=closed?'Expand sidebar':'Collapse sidebar';$('collapse').setAttribute('aria-label',$('collapse').title);
+ const pinned=navPinned,layout=$('layout'),toggle=$('collapse');
+ layout.classList.toggle('compact',!pinned);
+ toggle.innerHTML=ico(pinned?'PanelLeftClose':'PanelLeftOpen');
+ toggle.title=pinned?'Unpin navigation':'Pin navigation';
+ toggle.setAttribute('aria-label',toggle.title);
+ toggle.setAttribute('aria-pressed',String(pinned));
 }
 function chart(id,names,selection,modal=false){
  let i=graphDefs.push({id,names,selection,modal})-1;
@@ -1027,7 +1291,7 @@ function render(){
 function go(v='overview'){
  if(!Object.hasOwn(pages,v))return; if(v==='national'&&!db.national)v='overview';
  if($('dialog').open)$('dialog').close();
- overviewSet='core';page=0;scope='Current';order='';term='';filter='';report=0;view=v;range='3Y';$('layout').classList.remove('open');
+ overviewSet='core';costBasis='overall';page=0;scope='Current';order='';term='';filter='';report=0;view=v;range='3Y';$('layout').classList.remove('open');
  if(compare===selected)compare=selected==='brixton'?'wandsworth':'brixton';
  set('site',selected);set('compare',compare);
  render();window.scrollTo(0,0);
@@ -1036,10 +1300,14 @@ function go(v='overview'){
 }
 function click(act,v){
  switch(act){
+ case 'evPatientExport':evPatientExport(+v);break;
+ case 'costBasis':costBasis=v;$('costHistory').innerHTML=costLedger();$('costHistory').querySelector('[aria-pressed=true]')?.focus({preventScroll:true});break;
+ case 'visualMode':measureMode=v;set('measureMode',v);filtered();syncButton();updateMeasureSwitch();break;
+ case 'jumpMeasures':$('measureBrowser')?.scrollIntoView();$('query')?.focus({preventScroll:true});break;
  case 'star':toggleStar(v);break;
  case 'copy':copyHighlights();break;
  case 'showSet':overviewSet=v;render();break;
- case 'collapse':$('layout').classList.toggle('compact');updateCollapse();break;
+ case 'collapse':navPinned=!navPinned;set('pinNav',navPinned?'yes':'no');updateCollapse();break;
  case 'mobile':$('layout').classList.add('open');break;
  case 'close-menu':$('layout').classList.remove('open');break;
  case 'theme':{let h=document.documentElement;h.dataset.theme=h.dataset.theme==='dark'?'light':'dark';set('theme',h.dataset.theme);header();updateStars();break}
@@ -1080,7 +1348,10 @@ async function init(){
  if(view==='compare'&&id==='sort'){range='All';render()}else{filtered();syncButton()}
  });
  document.addEventListener('keydown',e=>{
- if(e.key==='Escape'){$('layout').classList.remove('open');hideTip()}
+ if(e.key==='Escape'){
+  $('layout').classList.remove('open');hideTip();
+  if($('sidebar').contains(document.activeElement))$('header').querySelector('[data-act=find]')?.focus({preventScroll:true})
+ }
  if($('dialog').open&&$('siteQuery')){
  if(e.key==='Enter'&&e.target.id==='siteQuery'){$('siteList').querySelector('button')?.click();e.preventDefault()}
  if(['ArrowDown','ArrowUp'].includes(e.key)&&e.target.id!=='siteScope'){
@@ -1393,7 +1664,13 @@ function overview(){
 function topic(){
  const ids=getIds(),groups=[...new Set(ids.map(id=>M[id].group))].sort();
  let insight=view==='population'?pair(capacityPanel(),crowdPanel())+(points('population').filter(p=>num(p[1])).length>=4?trend('population'):''):view==='all'?'':topicInsight(view,ids);
- return chooseSite()+jointNote()+insight+`<section class="panel">${miniHead(view==='all'?'All measures':view==='cost'?'Cost measures':view==='inspections'?'Inspection records':pages[view][1]+' measures',number(ids.length)+' measures · Select a row to see the figures and source.',btn('go','Site sources','Database','btn','sources'))}${ids.length?tableFilters(groups,filter,'Search measures and definitions','<select aria-label="Values to include" id="sort">'+options([['','All entries'],['numeric','Numeric latest value'],['record','Ratings and references'],['change','Year comparison available'],['missing','Missing or withheld']],order)+'</select>'):''}<div id="results"></div></section>`;
+ if(view==='inspections')insight+=inspectionAnalysis(ids);
+ if(['population','safety','workforce'].includes(view))insight+=operationsAnalysis(view,ids);
+ if(['performance','outcomes'].includes(view))insight+=outcomesAnalysis(view,ids);
+ insight+=supportingPanels(ids,insight);
+ const jump=insight&&ids.length?btn('jumpMeasures','Browse '+ids.length+' measures','Table2','btn'):'';
+ const title=chooseSite().replace('<div class="row siteTools">','<div class="row siteTools">'+jump);
+ return title+jointNote()+insight+`<section class="panel" id="measureBrowser">${miniHead(view==='all'?'All measures':view==='cost'?'Cost measures':view==='inspections'?'Inspection records':pages[view][1]+' measures',number(ids.length)+' measures · Select a result for history, definitions and sources.',measureSwitch(ids.length))}${ids.length?tableFilters(groups,filter,'Search measures and definitions','<select aria-label="Values to include" id="sort">'+options([['','All entries'],['numeric','Numeric latest value'],['record','Ratings and references'],['change','Year comparison available'],['missing','Missing or withheld']],order)+'</select>'):''}<div id="results"></div></section>`;
 }
 function listMeasures(box){
  const all=getIds(),ids=all.filter(id=>{
@@ -1401,7 +1678,7 @@ function listMeasures(box){
  return (!filter||m.group===filter)&&(!order||(order==='record'&&isRecord(id))||(order==='numeric'&&n)||(order==='change'&&n&&num(previous(id,r)?.[1]))||(order==='missing'&&(r[1]==null||emptySymbols[r[1]])))&&has([m.label,m.group,m.note,id].join(' '),term);
  });
  rowsExport=exportMeasures(ids);
- box.innerHTML=all.length?((order||term||filter)?'<div class="filterCount">'+ids.length+' matching measures</div>':'')+paginate(ids,b=>measureTable(b)):noData('No site-level series in this topic','Check any joint reporting units for the site, or browse the source files.');
+ box.innerHTML=all.length?((order||term||filter)?'<div class="filterCount">'+ids.length+' matching measures</div>':'')+paginate(ids,b=>measureMode==='visual'?visualMeasures(b):measureTable(b)):noData('No site-level series in this topic','Check any joint reporting units for the site, or browse the source files.');
 }
 
 function detail(id){
@@ -1491,7 +1768,9 @@ function topicInsight(view,ids){
    let body=feature(rate,young?'assaults per 100 children and young people':'assaults per 1,000 prisoners',amount);
    if(num(old?.[1])){
     const d=+(val(rate)-old[1]).toFixed(2);
-    body+=drill(rate,`<span>Year to ${period(rate,old)}</span><b>${number(old[1],2)}</b>`)+`<div class="tiLine"><span>Change in rate</span><b>${d?number(Math.abs(d),2)+(d>0?' higher':' lower'):'No change'}</b></div>`;
+    const peak=Math.max(1,val(rate),old[1]);
+    const rateRow=row=>drill(rate,`<span>Year to ${period(rate,row)}</span><b>${number(row[1],2)}</b><span class="tiMeter" aria-hidden="true"><i style="width:${100*row[1]/peak}%"></i></span>`,'tiLine tiPortion');
+    body+=rateRow(old)+rateRow(current)+`<div class="tiLine"><span>Change in rate</span><b>${d?number(Math.abs(d),2)+(d>0?' higher':' lower'):'No change'}</b></div>`;
    }
    context=block('Assault rate','Year to '+when(rate),body,'This rate accounts for population size. It covers 12 months and counts incidents, including fights.','Scale');
   }
@@ -1523,24 +1802,10 @@ function topicInsight(view,ids){
   }
   return pair(score,targets);
  }
- case 'cost':{
-  const all='perf_cost_overall',direct='perf_cost_direct',person='perf_cost_prisoner',place='perf_cost_place';
-  if(!hasNum(all))return '';
-  let spend=feature(all,'overall resource expenditure');
-  if(align(all,direct))spend+=entry(direct,'Direct prison costs')+`<div class="tiLine"><span>Allocated wider costs<small>Overall less direct costs</small></span><b>${fmt(all,val(all)-val(direct))}</b></div>`;
-  const unit=[[person,'Per prisoner','perf_cost_population','average population'],[place,'Per place','perf_cost_cna','certified places']].filter(([i])=>align(i,all)).map(([i,label,count,unit])=>{
-   const subtitle=align(i,count)?'Based on '+(count==='perf_cost_population'?'an average population of '+show(count):show(count)+' '+unit):'';
-   return entry(i,label,subtitle)+(align(i,i+'_direct')?drill(i+'_direct',`<span>Direct costs only</span><b>${show(i+'_direct')}</b>`,'tiLine tiDirect'):'');
-  }).join('');
-  return pair(block('Annual spending',when(all),spend,'Cash figures include an allocation of wider costs. Funding and contract models vary across prisons.','PoundSterling'),block('Unit costs',when(all),unit,'Cost per prisoner uses average population. Cost per place uses certified normal accommodation.','Scale'));
- }
+ case 'cost':return costAnalysis();
  case 'inspections':{
   const latestTest=latest(ids.filter(i=>i.startsWith('wf_hmip_')));
-  if(!latestTest){
-   const annual=ids.filter(i=>i.startsWith('perf_hmip_'));
-   const t=latest(annual);
-   return t?pair(block('Inspection scores in the annual assessment',when(t),annual.filter(i=>align(i,t)).map(i=>entry(i)).join(''),'The year identifies the performance assessment. The original inspection may have taken place earlier.','ClipboardCheck')):'';
-  }
+  if(!latestTest)return '';
   const descriptors=['','Poor','Not sufficiently good','Reasonably good','Good'];
   const current=ids.filter(i=>i.startsWith('wf_hmip_')&&align(i,latestTest));
   const domains=current.map(i=>{
@@ -1556,13 +1821,7 @@ function topicInsight(view,ids){
   const release=eligible?block('After release',when(eligible),pathway.filter(i=>align(i,eligible)).map(i=>portion(i)).join(''),'Each percentage uses eligible releases for that measure. The groups can differ across follow-up points.','BriefcaseBusiness'):'';
   const learn=['perf_activity','perf_attendance','perf_attendance_pef','perf_progress'].filter(hasNum);
   const schooling=learn.length?block('Activity and learning','',learn.map(i=>portion(i,'',when(i))).join(''),'Attendance is the share of expected sessions attended. Education providers and reporting periods vary.','GraduationCap'):'';
-  const prefix=young?'reoff_youth_':'reoff_',rate=prefix+'rate',total=prefix+'cohort',people=prefix+'people';
-  const follow=hasNum(rate)?block('Proven reoffending','Released in '+when(rate),feature(rate,'of this release cohort')+(align(total,rate)?entry(total,'Release cohort'):'')+(align(people,rate)?entry(people,'People who reoffended'):''),'Follow-up covers one year after release. Circumstances and sentences vary. This figure cannot measure prison effectiveness.','Users'):'';
-  const programmes=ids.filter(i=>M[i].group==='Programmes'&&!i.endsWith('_milestones'));
-  const t=latest(programmes);
-  const course=t?block('Programme completions',when(t),programmes.filter(i=>align(t,i)).map(i=>entry(i)).join(''),'Completions count programme outcomes. One person may complete several programmes.','GraduationCap'):'';
-  const withheld=val(rate)==='*'?block('Proven reoffending','Released in '+when(rate),feature(rate,'small release cohort','Rate withheld'),'The published table suppresses the rate for this cohort. No estimate has been calculated.','Users'):'';
-  return pair(...[release,schooling,follow,course,withheld].filter(Boolean).slice(0,2));
+  return pair(release,schooling);
  }
  default:return '';
  }
@@ -1579,6 +1838,38 @@ const evSurveyQuestions=[
  'Do you think the overall quality of the health services here is very/quite good?'
 ];
 const evPercent=r=>r[4]>0?number(r[3],2)+'%':'—';
+// Only pair unambiguous rows with the same wording, context, topic and reporting unit.
+function evPairs(current,prior){
+ const pairs=new Map();
+ if(!prior)return pairs;
+ const index=s=>{
+  const map=new Map();
+  for(const row of s.rows){
+   const key=JSON.stringify(row.slice(0,3));
+   map.set(key,map.has(key)?null:row);
+  }
+  return map;
+ };
+ const earlier=index(prior);
+ for(const [k,r] of index(current)){
+  const prev=earlier.get(k);
+  if(r?.[4]>0&&prev?.[4]>0)pairs.set(r,prev);
+ }
+ return pairs;
+}
+function evComparePicker(list,s){
+ const unit=x=>norm(x.header.replace(/^(?:HMP\s*(?:&|\/)\s*YOI|HMYOI|HMPYOI|HMP)\s+/i,'').replace(/\s+(?:(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\w*\s+)?20\d\d$/i,''));
+ const choices=list.flatMap((item,i)=>item.published<s.published&&unit(s)===unit(item)&&evPairs(s,item).size?
+  [[i,dateText(item.published)+' · '+item.header]]:[]);
+ if(!choices.length)return '';
+ return `<div class="evCompare"><label class="evChooser"><span>Compare with</span><select id="evBase">${options([...choices,['','No comparison']],choices[0][0])}</select></label>
+ <label class="evToggle"><input type="checkbox" id="evShared"> Matching items only</label></div>
+ <p id="evCompareNote" class="evExplain"></p>`;
+}
+function evChange(r,p){
+ const diff=+(r[3]-p[3]).toFixed(2);
+ return (diff<0?'−':diff>0?'+':'')+number(Math.abs(diff),2)+' pp';
+}
 function evSurveyHeadlines(s,questions=evSurveyQuestions){
  const items=questions.map(q=>s.rows.find(r=>!r[1]&&r[2]===q&&r[4]>0)).filter(Boolean);
  if(!items.length)return '';
@@ -1599,37 +1890,78 @@ function evidenceSurvey(){
  <p class="evExplain">Each percentage uses the people who answered that item. The sample can differ from the prison population, and people may select more than one option.</p>
  <div class="evWorkbook">${fileLink(s.source,s.sheet)}</div></section>
  <section class="panel ev">${miniHead('Questions and responses','Search by wording or select a topic. For partial answer labels, check the original prompt at the worksheet row shown.')}
+ ${evComparePicker(list,s)}
  ${tableFilters(topics,filter,'Search questions and answers')}<div id="results"></div></section>`;
 }
 function evidenceSurveyRows(){
  const s=db.surveys[selected]?.[report];if(!s)return;
- const results=s.rows.filter(r=>(!filter||r[0]===filter)&&has(r.slice(0,3).join(' '),term));
- rowsExport=[['Site','Published','Survey','Questionnaires','Topic','Prompt','Question or option','Percent','Valid responses','Worksheet row','Sheet','File','Source URL'],...results.map(r=>[full(selected),s.published,s.header,s.questionnaires,...r,s.sheet,F[s.source][0],F[s.source][5]])];
+ const value=$('evBase')?.value,prior=value?db.surveys[selected][+value]:null;
+ const pairs=evPairs(s,prior),shared=$('evShared');
+ if(shared){
+  shared.disabled=!prior;
+  if(!prior)shared.checked=false;
+  $('evCompareNote').innerHTML=prior?evCount(pairs.size,'matching item')+' with the same topic, prompt and wording. Change is in percentage points (pp). Respondents can differ between surveys. A dash means no comparable answer.<br>'+evSourceLink(sourceUrl(prior.source),'Earlier workbook')+' · '+evCount(prior.questionnaires,'completed questionnaire'):'Choose an earlier publication to compare responses.';
+ }
+ const results=s.rows.filter(r=>(!shared?.checked||pairs.has(r))&&(!filter||r[0]===filter)&&has(r.slice(0,3).join(' '),term));
+ const cols=prior?['Earlier publication','Earlier survey','Earlier percent','Earlier valid responses','Earlier row','Change (pp)','Earlier source URL']:[];
+ rowsExport=[['Site','Published','Survey','Questionnaires','Topic','Prompt','Question or option','Percent','Valid responses','Worksheet row','Sheet','File','Source URL',...cols],...results.map(r=>{
+  const p=pairs.get(r);
+  const extra=p?[prior.published,prior.header,p[3],p[4],p[5],+(r[3]-p[3]).toFixed(2),F[prior.source][5]]:cols.map(()=>'');
+  return [full(selected),s.published,s.header,s.questionnaires,...r,s.sheet,F[s.source][0],F[s.source][5],...extra];
+ })];
  $('results').innerHTML=paginate(results,list=>{
   if(!list.length)return noData('No matching answers','Try another topic or a shorter search.');
   let html='<div class="evMeta" role="status">'+evCount(results.length,'result')+' · '+dateText(s.published)+'</div>',topic=null,prompt=null;
   for(const r of list){
    if(topic!==r[0]){
     html+='<h3 class="evTopic">'+esc(r[0]||'Additional questions')+'</h3>';topic=r[0];prompt=null;
+    if(prior)html+=`<div class="evPair evPairHead"><span>Question or option</span><span>${dateText(s.published)}</span><span>${dateText(prior.published)}</span><span>Change</span></div>`;
    }
    if(r[1]&&r[1]!==prompt)html+='<p class="evPrompt">'+esc(r[1])+'</p>';
    prompt=r[1];
-   html+=`<div class="evAnswer"><span>${esc(r[2])}</span><small>Row ${r[5]}</small><strong>${evPercent(r)}${r[4]?proportionBar(r[3]):''}</strong><small>${r[4]?evCount(r[4],'valid response'):'No valid responses'}</small></div>`;
+   if(prior){
+    const p=pairs.get(r);
+    const value=(row,survey)=>`<div class="evValue"><small class="evColumn">${dateText(survey.published)}</small><b>${row?evPercent(row):'—'}</b>${row?.[4]?proportionBar(row[3]):''}<small>${row?number(row[4])+' valid · row '+row[5]:'No match'}</small></div>`;
+    html+=`<div class="evPair"><span>${evHighlight(r[2])}</span>${value(r,s)}${value(p,prior)}<strong><small class="evColumn">Change</small>${p?evChange(r,p):'—'}</strong></div>`;
+   }else html+=`<div class="evAnswer"><span>${evHighlight(r[2])}</span><small>Row ${r[5]}</small><strong>${evPercent(r)}${r[4]?proportionBar(r[3]):''}</strong><small>${r[4]?evCount(r[4],'valid response'):'No valid responses'}</small></div>`;
   }
   return html;
  });
 }
 
+function evReportType(r){
+ const text=r.intro+' '+r.label;
+ if(/review of progress/i.test(text))return 'Progress review';
+ if(/scrutiny visit/i.test(text))return 'Scrutiny visit';
+ if(/inspection of/i.test(text))return 'Inspection';
+ if(/survey/i.test(text))return 'Survey';
+ return 'Publication';
+}
+const evClinical=/health|medicines|dental|care quality commission|pharmacy|primary care|inpatient|clinical governance|social care/i;
+function evJudgement(h,t){
+ if(!/^(HMI Prisons|Priority|Key) concerns?$/.test(h))return '';
+ return t.match(/(Not addressed|Partially addressed|Addressed|Reasonable progress|No meaningful progress|Insufficient progress|Good progress|No longer relevant|Not achieved|Achieved)$/)?.[1]||'';
+}
+const evThemes=[
+ ['evConcerns','What needs to improve',h=>h==='What needs to improve'],
+ ['evProgress','Previous concerns',(h,t)=>!!evJudgement(h,t)],
+ ['evGood','Notable practice',h=>h==='Notable positive practice'],
+ ['evCare','Health and care',h=>evClinical.test(h)],
+ ['evFindings','Findings',h=>/^What we found/.test(h)]
+];
 function evidenceReports(){
  const items=db.reports[selected]||[];
  const opts=[['','All publications'],...items.map((r,i)=>[String(i),dateText(r.day)+' · '+r.label])];
  const head=miniHead('Inspection reports','HM Inspectorate of Prisons',btn('go','Inspection scores','ClipboardCheck','btn','inspections'));
  if(!items.length)return chooseSite()+jointNote()+'<section class="panel ev">'+head+noData('No publications linked','Look in Site sources or check a joint reporting unit.')+'</section>';
  const sections=[...new Set(items.flatMap(r=>r.sections.map(s=>s[0])).filter(Boolean))];
- const sectionPicker=sections.length>1?'<select id="evSection" aria-label="Report section">'+options([['','All sections'],...sections.sort((a,b)=>a.localeCompare(b)).map(h=>[h,h])],'')+'</select>':'';
+ const themes=evThemes.filter(([,label,match])=>items.some(r=>r.sections.some(p=>match(...p))));
+ const sectionPicker=sections.length?'<select id="evSection" aria-label="Report section">'+options([['','All sections']],'')+'<optgroup label="Focus">'+options(themes,'')+'</optgroup><optgroup label="Report sections">'+options(sections.sort((a,b)=>a.localeCompare(b)).map(h=>[h,h]),'')+'</optgroup></select>':'';
+ const timeline=items.length>1?`<div class="evTimeline" role="group" aria-label="Filter publications by date">${items.map((r,i)=>`<button type="button" data-ev-date="${i}" aria-pressed="false"><small>${dateText(r.day)}</small><strong>${evReportType(r)}</strong><small>${r.sections.length?evCount(r.sections.length,'extract'):'Original link'}</small></button>`).join('')}</div>`:'';
  return chooseSite()+jointNote()+`<section class="panel ev">${head}
  <p class="evExplain">Search the saved text or expand a section. Dates show publication. For the full inspection, including figures, attachments and footnotes, use the original report.</p>
- <div class="filters">${field('query','Search findings or topics',term)}<select id="filter" aria-label="Publication">${options(opts,filter)}</select>${sectionPicker}</div><div id="results"></div></section>`;
+ ${timeline}
+ <div class="filters">${field('query','Search findings or topics',term)}<select id="filter" aria-label="Publication">${options(opts,filter)}</select>${sectionPicker}<button type="button" class="btn" data-ev-reset>Reset</button></div><div id="results"></div></section>`;
 }
 function evHighlight(text){
  if(!term.trim())return esc(text);
@@ -1637,7 +1969,9 @@ function evHighlight(text){
  if(!words.length)return esc(text);
  return text.split(new RegExp('('+words.join('|')+')','ig')).map((s,i)=>i%2?'<mark>'+esc(s)+'</mark>':esc(s)).join('');
 }
-function evPassage(t){
+function evPassage(t,h){
+ const status=evJudgement(h,t);
+ if(status)return `<div class="evReview"><span>${evHighlight(t.slice(0,-status.length).trim())}</span><b>${evHighlight(status)}</b></div>`;
  const concern=t.match(/^(\d+\.)\s*\|\s*(.+)$/);
  if(concern)return '<p class="evItem"><b>'+esc(concern[1])+'</b><span>'+evHighlight(concern[2])+'</span></p>';
  if(t==='Key concerns'||t==='Priority concerns')return '<h4>'+esc(t)+'</h4>';
@@ -1646,11 +1980,13 @@ function evPassage(t){
 }
 function evidenceReportRows(){
  const items=db.reports[selected]||[],matches=[],section=$('evSection')?.value||'';
+ const match=evThemes.find(([key])=>key===section)?.[2];
+ document.querySelectorAll('[data-ev-date]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.evDate===filter)));
  rowsExport=[['Site','Release','Published','Introduction','Section','Extract','Page URL','Saved web page']];
  items.forEach((r,i)=>{
   if(filter!==''&&i!==+filter)return;
   const matchAll=!term||has(r.intro+' '+r.label+' '+r.day+' '+dateText(r.day),term);
-  const parts=r.sections.filter(([h,t])=>(!section||h===section)&&(matchAll||has(h+' '+t,term)));
+  const parts=r.sections.filter(([h,t])=>(match?match(h,t):!section||h===section)&&(matchAll||has(h+' '+t,term)));
   if((section||!matchAll)&&!parts.length)return;
   matches.push([r,parts]);
   for(const [h,t] of parts.length?parts:[['','']])rowsExport.push([full(selected),r.label,r.day,r.intro,h,t,r.url,r.path]);
@@ -1666,16 +2002,67 @@ function evidenceReportRows(){
   const preferred=groups.find(g=>['What we found','What needs to improve'].includes(g.heading))||groups[0];
   let body=groups.map(g=>{
    const opened=section||!!term.trim()||(!i&&preferred===g);
-   return `<details class="evExcerpt" ${opened?'open':''}><summary><span>${evHighlight(g.heading||'Report')}</span><small>${evCount(g.text.length,'extract')}</small>${ico('ChevronDown')}</summary><div class="evReading">${g.text.map(evPassage).join('')}</div></details>`;
+   return `<details class="evExcerpt" ${opened?'open':''}><summary><span>${evHighlight(g.heading||'Report')}</span><small>${evCount(g.text.length,'extract')}</small>${ico('ChevronDown')}</summary><div class="evReading">${g.text.map(t=>evPassage(t,g.heading)).join('')}</div></details>`;
   }).join('');
   if(!parts.length)body='<small class="evOnly">Only the publication details are saved. Use the original report to read the findings.</small>';
-  return `<article class="evPublication"><div class="row between"><h3>${dateText(r.day)} <span>${evHighlight(r.label)}</span></h3>${evSourceLink(r.url,'Original report')}</div>${r.intro?'<p class="evIntro">'+evHighlight(r.intro)+'</p>':''}${body}</article>`;
+  const labels=parts.map(p=>evJudgement(...p)).filter(Boolean);
+  const outcomes=labels.length?`<div class="evOutcomes"><small>Review judgements in these extracts</small>${[...new Set(labels)].map(v=>`<span><b>${labels.filter(l=>l===v).length}</b> ${esc(v)}</span>`).join('')}</div>`:'';
+  const focus=!section&&!term?evThemes.filter(([key,label,match])=>key!=='evFindings'&&parts.some(p=>match(...p))).map(([key,label])=>`<button type="button" class="btn" data-ev-focus="${key}" data-ev-index="${items.indexOf(r)}">${label} ${ico('ChevronRight')}</button>`).join(''):'';
+  return `<article class="evPublication"><div class="row between"><h3>${dateText(r.day)} <span>${evHighlight(r.label)}</span></h3>${evSourceLink(r.url,'Original report')}</div>${r.intro?'<p class="evIntro">'+evHighlight(r.intro)+'</p>':''}${outcomes}${focus?'<div class="row evFocus">'+focus+'</div>':''}${body}</article>`;
  }).join('');
 }
 document.addEventListener('change',e=>{
  if(e.target.id==='evSection'&&view==='reports'){evidenceReportRows();syncButton()}
+ if(['evBase','evShared'].includes(e.target.id)&&view==='survey'){page=0;evidenceSurveyRows();syncButton()}
+});
+document.addEventListener('click',e=>{
+ const action=e.target.closest('[data-ev-date],[data-ev-reset],[data-ev-focus]');
+ if(!action)return;
+ const {evFocus,evIndex,evDate}=action.dataset;
+ if(view==='health')go('reports');
+ if(view!=='reports')return;
+ filter=evIndex??(filter===evDate?'':evDate??'');
+ $('filter').value=filter;
+ if($('evSection'))$('evSection').value=evFocus||'';
+ $('query').value=term='';
+ evidenceReportRows();syncButton();
+ if(evFocus){$('evSection')?.focus({preventScroll:true});$('results').scrollIntoView({block:'start'})}
 });
 
+function evHealthAccess(s){
+ const groups=new Map();
+ for(const row of s.rows){
+  if(!['Health care','Health and well-being'].includes(row[0])||!row[1]||!row[4])continue;
+  if(!/^(Is it .*easy to see|Do you think the quality of the health service|Since arriving .*delays)/i.test(row[1]))continue;
+  if(!groups.has(row[1]))groups.set(row[1],[]);
+  groups.get(row[1]).push(row);
+ }
+ if(!groups.size)return '';
+ return `<div class="evCareGrid">${[...groups].map(([prompt,answers])=>`<div class="evCareSet"><h3>${esc(prompt)}</h3>
+ ${answers.map(r=>`<div class="evCareRow"><div>${esc(r[2])}<small>${evCount(r[4],'valid response')} · Row ${r[5]}</small></div><div><strong>${evPercent(r)}</strong>${proportionBar(r[3])}</div></div>`).join('')}</div>`).join('')}</div>`;
+}
+function evPatientExport(index){
+ const s=db.surveys[selected]?.[index];if(!s)return;
+ const questions=s.rows.filter(r=>['Health care','Health and well-being'].includes(r[0])||[evSurveyQuestions[3],'Did you see someone from health care in reception?','Have you been helped with your mental health problems in this prison?'].includes(r[2]));
+ exportCSV([['Site','Survey','Published','Topic','Prompt','Question or option','Percent','Valid responses','Worksheet row','Source URL'],...questions.map(r=>[full(selected),s.header,s.published,...r,F[s.source][5]])],selected+'-patient-experience-'+s.published);
+}
+function evPatientView(index){
+ const list=db.surveys[selected]||[],s=list[index];
+ const choice=list.length>1?`<label class="evChooser"><span>Published</span><select id="evPatient">${options(list.map((x,i)=>[i,dateText(x.published)+' · '+x.header]),index)}</select></label>`:'';
+ const heading=miniHead('Patient experience',s?'HM Inspectorate of Prisons · '+s.header+' · Published '+dateText(s.published):'No prisoner survey linked for this site.',choice);
+ const hasCare=(db.reports[selected]||[]).some(x=>x.sections.some(([h])=>evClinical.test(h)));
+ const link=hasCare?'<button type="button" class="btn" data-ev-focus="evCare">'+ico('FileText')+'Healthcare findings</button>':btn('go','Inspection reports','FileText','btn','reports');
+ const controls='<div class="row seam">'+btn('go','Prisoner surveys','MessageSquareText','btn','survey')+link+(s&&s.rows.some(r=>['Health care','Health and well-being'].includes(r[0]))?btn('evPatientExport','Health survey CSV','Download','btn',index):'')+'</div>';
+ if(!s)return heading+controls;
+ const answers=evSurveyHeadlines(s,[evSurveyQuestions[3],'Did you see someone from health care in reception?','Have you been helped with your mental health problems in this prison?'])+evHealthAccess(s);
+ return heading+(answers?'<p class="evExplain">Percentages use valid responses to each question. They describe the survey sample and cannot be attributed to an individual provider.</p>'+answers:'<p class="evExplain">No matching healthcare questions in this summary. Check the published workbook for other wording.</p>')+'<div class="evWorkbook">'+fileLink(s.source,s.sheet)+'</div>'+controls;
+}
+document.addEventListener('change',e=>{
+ if(view==='health'&&e.target.id==='evPatient'){
+  $('evExperience').innerHTML=evPatientView(+e.target.value);
+  $('evPatient').focus({preventScroll:true});
+ }
+});
 function evidenceHealth(){
  const records=db.health[selected]||[],providers=new Map();
  for(const r of records){
@@ -1687,10 +2074,9 @@ function evidenceHealth(){
  const no=A[selected].country==='Wales'?'The Care Quality Commission covers England. For this Welsh establishment, use the prisoner survey and inspection reports.':'Check any joint reporting unit or the inspection reports. A missing registration does not establish whether a service is available.';
  const info=`<div class="evTop"><strong>${evCount(providers.size,'provider')}</strong><span>${evCount(records.length,'service registration')}</span></div><p class="evExplain">Each entry is a registered service. This directory does not measure care quality or how many people received treatment.</p>`;
  const services=[...providers].map(([provider,list])=>`<article class="evProvider"><h3>${esc(provider)}</h3>${list.map(r=>`<div class="evService"><div><strong>${esc(r.type)}</strong><small>${esc(r.name)} · ${esc(r.postcode)}</small></div><div><small>How the site was matched</small><span>${esc(r.match)}</span></div>${evSourceLink(r.url,'Registration')}</div>`).join('')}</article>`).join('');
- const survey=(db.surveys[selected]||[])[0];
- const questions=survey?evSurveyHeadlines(survey,[evSurveyQuestions[3],'Did you see someone from health care in reception?','Have you been helped with your mental health problems in this prison?']):'';
- const evidence=questions?miniHead('Patient experience','HM Inspectorate of Prisons · '+survey.header+' · Published '+dateText(survey.published))+questions+'<p class="evExplain">Results describe the people who answered each question. They cannot be attributed to an individual provider.</p>':miniHead('Related evidence','Look for patient experience in surveys and healthcare findings in inspection reports.');
- return chooseSite()+jointNote()+'<section class="panel ev">'+head+(records.length?info+services:noData('No CQC registrations linked',no))+'</section><section class="panel ev">'+evidence+'<div class="row seam">'+btn('go','Prisoner surveys','MessageSquareText','btn','survey')+btn('go','Inspection reports','FileText','btn','reports')+'</div></section>';
+ const directory='<section class="panel ev">'+head+(records.length?info+services:noData('No CQC registrations linked',no))+'</section>';
+ const experience='<section class="panel ev" id="evExperience">'+evPatientView(0)+'</section>';
+ return chooseSite()+jointNote()+((db.surveys[selected]||[]).length?experience+directory:directory+experience);
 }
 
 // Read the directory against one bulletin at a time, or each unit's last return.
@@ -1917,6 +2303,546 @@ function nationalRows(){
   const items=all.filter(([id,m])=>m.topic===topic);
   return items.length?`<h3 class="natHeading">${esc(title)}</h3>`+items.map(item=>`<div id="nat-${item[0]}">${show(item)}</div>`).join(''):''
  }).join(''):noData();
+}
+
+
+
+// Present cost components only where the underlying accounts cover the same period.
+let costBasis='overall';
+const costIds={overall:['Overall spending','perf_cost_overall','perf_cost_direct'],prisoner:['Per prisoner','perf_cost_prisoner','perf_cost_prisoner_direct','perf_cost_population'],place:['Per place','perf_cost_place','perf_cost_place_direct','perf_cost_cna']};
+function costFigure(id,r,body,cls=''){
+ return `<button type="button" data-act="detail" data-v="${id}" class="${cls}" title="${esc(M[id].label)} · ${period(id,r)} · View history and source">${body}</button>`;
+}
+function costSeries(basis){
+ const [,total,direct,denom]=costIds[basis];
+ return rows(total).filter(r=>num(r[1])&&!handover(total,r,selected)).map(r=>{
+  const [day,p,source]=slot(total,r);
+  const align=id=>id&&rows(id).findLast(q=>{
+    const d=slot(id,q);
+    return d[0]===day&&d[1]===p&&d[2]===source&&num(q[1])&&!handover(id,q,selected)
+  });
+  const sub=align(direct),count=align(denom);
+  return {day,p,total,r,sub,count,direct,denom,amount:r[1],part:sub?.[1],old:previous(total,r)};
+ }).reverse();
+}
+function costBreakdown(v){
+ return num(v.part)&&v.amount>0&&v.part>=0&&v.part<=v.amount&&(!v.denom||v.count?.[1]>0)
+}
+function spendSplit(v,peak){
+ if(!costBreakdown(v)||!peak)return '';
+ return `<span class="acTrack" aria-hidden="true"><i style="width:${v.part*100/peak}%"></i><i style="width:${(v.amount-v.part)*100/peak}%"></i></span>`;
+}
+function costAnalysis(){
+ const v=costSeries('overall')[0];
+ if(!v)return '';
+ const {amount,part,p,total,r,direct,sub}=v;
+ const change=num(v.old?.[1])?`<small>${changeLabel(total,amount,v.old[1])} since ${period(total,v.old)}</small>`:'';
+ const split=costBreakdown(v)?`${spendSplit(v,amount)}
+  ${costFigure(direct,sub,`<span><i class="acChip"></i>Direct costs · ${number(100*part/amount,1)}%</span><b>${fmt(direct,part)}</b>`,'acLine')}
+  <div class="acLine"><span><i class="acChip other"></i>Allocated costs · ${number(100*(amount-part)/amount,1)}%</span><b>${fmt(total,amount-part)}</b></div>`:'';
+ const unitCards=['prisoner','place'].map(b=>{
+  const q=costSeries(b).find(item=>item.day===v.day&&item.p===p);
+  if(!q)return '';
+  const desc=b==='prisoner'?'Annual average population':'Certified normal accommodation';
+  const base=q.count?costFigure(q.denom,q.count,`<span>${desc}</span><b>${fmt(q.denom,q.count[1])}</b>`,'acLine acDenom'):'';
+  const annual=num(q.old?.[1])&&q.old[1]>0&&q.amount>0?`<small>${changeLabel(q.total,q.amount,q.old[1])} since ${period(q.total,q.old)}</small>`:'';
+  return `<div class="acUnit">${costFigure(q.total,q.r,`<span>${costIds[b][0]}</span><b>${q.count?.[1]===0?'No population base':fmt(q.total,q.amount)}</b>${annual}`,'acUnitValue')}${base}${q.sub?costFigure(q.direct,q.sub,'<span>Direct costs only</span><b>'+fmt(q.direct,q.part)+'</b>','acLine acDenom'):''}</div>`;
+ }).join('');
+ const cards=`<div class="acPair"><section class="panel">${miniHead('Annual expenditure',p)}
+ ${costFigure(total,r,`<strong>${fmt(total,amount)}</strong>${change}`,'acTotal')}${split}
+ <p class="note">Allocated costs are the difference between overall and direct spending. All amounts are in cash terms.</p></section>
+ ${unitCards?`<section class="panel">${miniHead('How unit costs are calculated',p)}${unitCards}<p class="note">The same spending is divided by people or by places. These figures use annual cost returns.</p></section>`:''}</div>`;
+ return cards+`<section id="costHistory" class="panel">${costLedger()}</section>`;
+}
+function costLedger(){
+ const basis=costBasis,options=Object.keys(costIds).filter(k=>costSeries(k).length);
+ const key=options.includes(basis)?basis:options[0];
+ const entries=costSeries(key);
+ const pick=`<div class="segment" role="group" aria-label="Cost basis">${options.map(k=>`<button data-act="costBasis" aria-pressed="${key===k}" data-v="${k}" class="${key===k?'on':''}">${k==='overall'?'Total':costIds[k][0]}</button>`).join('')}</div>`;
+ const peak=Math.max(...entries.filter(costBreakdown).map(v=>v.amount),0);
+ const line=v=>{
+  const good=costBreakdown(v),split=good?spendSplit(v,peak):'<span></span>';
+  const sub=v.sub?costFigure(v.direct,v.sub,fmt(v.direct,v.part)):'<span>—</span>';
+  const base=v.denom?(v.count?costFigure(v.denom,v.count,fmt(v.denom,v.count[1])):'<span>—</span>'):'';
+  return `<div class="acRow"><span>${esc(v.p)}</span>${split}${sub}<span>${good?fmt(v.total,v.amount-v.part):'—'}</span>${costFigure(v.total,v.r,`<b>${fmt(v.total,v.amount)}</b>`)}${base}</div>`;
+ };
+ const header=`<div class="acRow acHeader"><span>Year</span><span></span><span><i class="acChip"></i>Direct</span><span><i class="acChip other"></i>Allocated</span><span>Overall</span>${key==='overall'?'':`<span>${key==='place'?'Places':'People'}</span>`}</div>`;
+ const more=entries.length>5?`<details><summary>Earlier years (${entries.length-5})</summary>${entries.slice(5).map(line).join('')}</details>`:'';
+ const excluded=rows(costIds[key][1]).some(r=>handover(costIds[key][1],r,selected));
+ return `${miniHead('Spending history','Select a basis to compare direct and allocated spending.',pick)}
+ <div class="acLedger ${key==='overall'?'':'withBase'}">${header}${entries.slice(0,5).map(line).join('')}${more}</div>
+ <p class="note">Bars use the largest complete amount in this history. Changes in contracts, population and inflation can affect costs.${excluded?' Split operator years are shown only in the underlying records.':''}</p>`;
+}
+
+// Scores are ordinal. Keep visit dates separate from the performance assessment year.
+function inspectionAnalysis(ids){
+ const scores=(prefix)=>ids.filter(k=>k.startsWith(prefix)).sort((a,b)=>{
+  const index=k=>['safety','respect','care','activity','release','resettlement'].indexOf(k.slice(prefix.length));
+  return index(a)-index(b);
+ });
+ function matrix(keys,annual){
+  const dates=new Map();
+  for(const id of keys)for(const q of rows(id)){
+   const [day,p]=slot(id,q);
+   if(!dates.has(day))dates.set(day,{day,p});
+   dates.get(day)[id]=q
+  }
+  const list=[...dates.values()].sort((a,b)=>b.day.localeCompare(a.day));
+  if(!list.length)return '';
+  const title=annual?'Scores used in annual performance returns':'Inspection history';
+  const name=k=>esc(M[k].label.replace(/^Inspection\s*[·–-]\s*/,''));
+  const cell=(id,q)=>{
+   const grade=q?.[1],valid=num(grade)&&grade>=1&&grade<=4;
+   const desc=valid?assessment(id,grade):'';
+   const label=valid?grade:!q?'—':code(id,grade);
+   return `<td>${q?`<button class="acGrade ${valid?'grade'+grade:''}" data-act="detail" data-v="${id}" aria-label="${name(id)}, ${period(id,q)}, ${desc?esc(desc)+', ':''}${label}" title="${desc?esc(desc):name(id)} · ${period(id,q)}">${label}</button>`:'—'}</td>`;
+  };
+  const grid=records=>`<div class="acMatrix"><table><thead><tr><th scope="col">${annual?'Return':'Visit'}</th>${keys.map(k=>`<th scope="col">${name(k)}</th>`).join('')}</tr></thead><tbody>${records.map(o=>`<tr><th scope="row">${esc(o.p)}</th>${keys.map(k=>cell(k,o[k])).join('')}</tr>`).join('')}</tbody></table></div>`;
+  const link=annual?'':btn('go','Inspection reports','FileText','btn','reports');
+  const note=annual?'A single visit may inform several annual returns. The year shown is the assessment year.':'Each row is one visit. The inspectorate uses different domains for adults and children.';
+  const legend=['Poor','Not sufficiently good','Reasonably good','Good'].map((label,i)=>`<span><b class="grade${i+1}">${i+1}</b>${label}</span>`).join('');
+  return `<section class="panel acScore">${miniHead(title,note,link)}<div class="acLegend">${legend}</div>${grid(list.slice(0,5))}
+  ${list.length>5?`<details><summary>Earlier ${annual?'returns':'visits'} (${list.length-5})</summary>${grid(list.slice(5))}</details>`:''}</section>`;
+ }
+ return matrix(scores('wf_hmip_'),false)+matrix(scores('perf_hmip_'),true);
+}
+
+
+// Add topic-specific drilldowns for secondary indicators without repeating the main panels.
+function supportingPanels(ids,existing){
+ const covered=new Set(Array.from(existing.matchAll(/data-act="detail" data-v="([^"]+)"/g),m=>m[1]));
+ const definition=view==='safety'?[
+  ['Assaults and self-harm',/^saf_(?:assault|staff|prisoner|serious|harm|hospital)/,'Annual and monthly returns have different time spans. Assault categories overlap.'],
+  ['Escapes, absconds and releases in error',/^saf_(?:escape|absconds|release_error)/,'An event log can omit sites without a recorded incident. Missing entries do not confirm zero.'],
+  ['Temporary release failures',/^saf_rotl/,'The total includes breaches of licence conditions. An offence can coincide with another type of failure.'],
+  ['Order and control',/^saf_(?:active|passive|indiscipline|barricade|hostage|at_height)/,'Several people may be involved in one incident.'],
+  ['Youth assaults and population',/^saf_youth_(?:population|assault|serious|peer|staff)/,'Rates are per 100 children and young people over a year. The same incident can appear in multiple categories.'],
+  ['Youth self-harm and medical care',/^saf_youth_(?:people_harm|harm)/,'Read the percentage of incidents alongside the number of people affected. Each covers the stated year.'],
+  ['Use of force and injuries',/^saf_youth_(?:force|people_force|mmpr|low|medium|high)/,'Reports cover overlapping years. The reason for an intervention and its outcome describe the same event.'],
+  ['Separation and isolation',/^saf_youth_/,'A young person may experience several episodes. Days, people and episodes are separate measures.'],
+  ['Other incident records',/^saf_/,'These figures use the event definitions and periods shown in each source.']
+ ]:view==='performance'?[
+  ['Testing and incident reporting',/^perf_(?:drug|mdt|legacy_drug|irs)/,'Recent drug testing results can be withheld for data quality reasons. These are assessment measures.'],
+  ['Public protection',/^perf_(?:error|abscond|escap|escort|rotl)/,'The scope of the annual assessment may differ from the incident register.'],
+  ['Youth custody returns',/^perf_youth/,'Earlier and current indicators can have different criteria. Each judgement belongs to the year shown.'],
+  ['Programme and education measures',/^perf_(?:programme|full|half|vocational|participation|progress|attendance|activity|legacy_)/,'Annual performance targets can use earlier returns than the programme statistics.'],
+  ['Further assessment records',/^perf_/,'Check the assessment year and source definitions before comparing results.']
+ ]:view==='outcomes'?[
+  ['Activity and qualifications',/^perf_(?:full|half|vocational|participation|attendance|activity|progress)/,'Earlier activity measures have different definitions from the current at least half-time measure.'],
+  ['Earlier release outcomes',/^perf_(?:earlier|rotl|dependence|family)/,'These returns refer to the specified years. Employment on release differs from employment measured several weeks later.'],
+  ['Cohort records',/^reoff_/,'Figures describe people leaving the establishment. Cohorts can differ in the length of sentence and follow-up.'],
+  ['Other education and release measures',/.*/,'Each figure retains its own period and denominator.']
+ ]:null;
+ if(!definition)return '';
+ const available=ids.filter(i=>!covered.has(i));
+ function row(i){
+  const m=M[i],r=last(i),v=r[1],grade=m.unit==='rating',old=previous(i,r);
+  const hint=num(v)&&num(old?.[1])?changeLabel(i,v,old[1])+' since '+period(i,old):'';
+  const context=m.unit==='%'&&num(v)&&v>=0&&v<=100?proportionBar(v):
+    grade&&Number.isInteger(v)&&v>0&&v<=4?`<span class="vmScale" aria-hidden="true">${[1,2,3,4].map(n=>`<i class="${n<=v?'vmSet':''}"></i>`).join('')}</span>`:'';
+  return `<button class="acSecondary" data-act="detail" data-v="${i}"><span>${esc(m.label.replace(/^Youth\s*·\s*/,''))}</span><div><b>${readValue(i,r)}</b>${context}</div><small>${hint}</small>${ico('ChevronRight')}</button>`;
+ }
+ const folds=definition.map(([title,re,note])=>{
+  const items=available.filter(i=>!covered.has(i)&&re.test(i));
+  if(!items.length)return '';
+  const sets=new Map();
+  for(const i of items){
+   covered.add(i);
+   const period=labelPeriod(i,last(i));
+   if(!sets.has(period))sets.set(period,[]);
+   sets.get(period).push(i)
+  }
+  const lines=[...sets.entries()].sort((a,b)=>slot(b[1][0],last(b[1][0]))[0].localeCompare(slot(a[1][0],last(a[1][0]))[0])).map(([stamp,keys])=>`<h3>${stamp}</h3>${keys.map(row).join('')}`).join('');
+  return `<details class="acExtra"><summary>${ico('ChevronRight')}${esc(title)}<b>${items.length}</b></summary><p class="note">${esc(note)}</p>${lines}</details>`;
+ }).join('');
+ return folds?`<section class="panel acExtras">${miniHead('Further breakdowns','Open a subject for the latest entry for each measure, grouped by reporting period.')}${folds}</section>`:'';
+}
+
+
+// Additional topic displays. Values retain their own unit, period and source.
+// Do not infer a count from an empty cell, a withheld entry or a missing month.
+function operationsAnalysis(view,ids){
+ if(!ids.length||!['population','safety','workforce'].includes(view))return '';
+ const value=id=>last(id)?.[1],date=id=>slot(id,last(id))[0],when=id=>labelPeriod(id,last(id));
+ const numeric=id=>num(value(id)),shown=id=>fmt(id,value(id));
+ const same=(a,b)=>numeric(a)&&numeric(b)&&date(a)===date(b)&&period(a,last(a))===period(b,last(b));
+ const latest=list=>list.filter(numeric).sort((a,b)=>date(b).localeCompare(date(a)))[0];
+ const drill=(id,body,style='opLine')=>`<button type="button" class="${style}" data-act="detail" data-v="${id}" title="${esc(M[id].label)} · View history and source">${body}</button>`;
+ const panel=(title,icon,stamp,body,note)=>body?`<section class="panel opPanel"><div class="opHead"><h2>${ico(icon)}${esc(title)}</h2><span>${stamp}</span></div><div class="opBody">${body}</div><p class="opNote">${esc(note)}</p></section>`:'';
+ const group=(...parts)=>parts.some(Boolean)?'<div class="opGroup">'+parts.join('')+'</div>':'';
+ const line=(id,label)=>numeric(id)?drill(id,`<span>${esc(label)}</span><b>${shown(id)}</b>`):'';
+ const feature=(id,caption)=>drill(id,`<strong>${shown(id)}</strong><span>${esc(caption)}</span>`,'opHero');
+ const extra=(items,count)=>items.slice(0,count).join('')+(items.length>count?`<details class="opDetails"><summary>Show ${items.length-count} more</summary>${items.slice(count).join('')}</details>`:'');
+ const signed=v=>(v>0?'+':v<0?'−':'')+number(Math.abs(v),2);
+ // For gaps, the date sequence is explicit. Gaps remain empty even when
+ // the data resumes on either side of a missing month or quarter.
+ function gapStrip(id,step,count){
+  if(!last(id))return '';
+  const end=date(id),byMonth=new Map(rows(id).map(r=>[slot(id,r)[0].slice(0,7),r]));
+  const cells=Array.from({length:count},(_,idx)=>{
+   const d=new Date(Date.UTC(+end.slice(0,4),+end.slice(5,7)-1-step*(count-1-idx),1));
+   const row=byMonth.get(d.toISOString().slice(0,7));
+   return {d:d.toLocaleDateString('en-GB',{month:'short',year:'numeric',timeZone:'UTC'}),v:row?.[1]};
+  });
+  const valid=cells.filter(c=>num(c.v));
+  if(valid.length<2)return '';
+  const staffing=id==='wf_gap';
+  const watch=v=>staffing?v<0:v>0;
+  const label=staffing?'quarterly returns below target':'monthly returns above uncrowded capacity';
+  const title=staffing?'Officer staffing against target':'Population against uncrowded capacity';
+  const body=`<p class="opLead"><b>${valid.filter(c=>watch(c.v)).length} of ${valid.length}</b> ${label}</p>`+
+   drill(id,cells.map(({d,v})=>`<span title="${d}" class="${!num(v)?'opEmpty':watch(v)?'opAmber':''}"><small>${staffing?d.replace(/ 20/,' ’'):d.split(' ')[0]}</small><b>${num(v)?signed(v):'—'}</b></span>`).join(''),'opStrip');
+  const note=staffing?'Adjusted officer FTE minus the staffing target. Negative figures show a shortfall.':'Population minus uncrowded places. The difference does not show how many people shared cells.';
+  return panel(title,'CalendarDays',cells[0].d+' – '+cells.at(-1).d,body,note+(valid.length<count?' A dash means no figure was available.':''));
+ }
+ // Rank by the count in a single return. Smaller categories stay accessible.
+ function ranked(list,title,icon,caption,limit=5){
+  const anchor=latest(list);
+  if(!anchor)return '';
+  const entries=list.filter(id=>same(id,anchor)&&value(id)>=0).sort((a,b)=>value(b)-value(a));
+  const high=Math.max(1,...entries.map(value));
+  const lines=entries.map(id=>{
+   const label=M[id].label.replace(/^Finds involving |^Drug finds · /,'');
+   const name=label[0].toUpperCase()+label.slice(1);
+   const head=`<span>${esc(name)}</span><b>${shown(id)}</b>`;
+   const bar=entries.length>1?`<span class="opBar" aria-hidden="true"><i style="width:${100*value(id)/high}%"></i></span>`:'';
+   return drill(id,head+bar,'opRank');
+  });
+  const historical=date(anchor)<M[anchor].slots.at(-1)[0];
+  return panel(title,icon,(historical?'Last reported · ':'')+when(anchor),extra(lines,limit),caption);
+ }
+ // Adjacent columns are individual source periods. The reference series supplies
+ // the dates, with other series matched by date rather than row position.
+ function matrix(spec,cols,title,icon,note){
+  const base=spec[0][0];
+  const ref=rows(base);
+  let end=ref.length-1;
+  while(end>=0&&ref[end][1]==null)end--;
+  if(end<0)return '';
+  const range=ref.slice(Math.max(0,end+1-cols),end+1);
+  const dates=range.map(r=>slot(base,r)[0]);
+  const entries=spec.map(([id,label])=>{
+   const data=new Map(rows(id).map(r=>[slot(id,r)[0],r[1]]));
+   return [id,label,dates.map(day=>data.get(day))];
+  }).filter(([,label,vs])=>vs.some(v=>v!=null));
+  if(!entries.some(([,label,vs])=>vs.some(num)))return '';
+  const headings=range.map(r=>`<th scope="col">${period(base,r)}</th>`).join('');
+  const lines=entries.map(([id,label,vs])=>{
+   const peak=Math.max(1,...vs.filter(num));
+   const cells=vs.map(v=>`<td${num(v)&&v>=0?' style="--opIntensity:'+Math.round(3+33*v/peak)+'%"':''}>${num(v)?fmt(id,v):'<span title="Unavailable or withheld">—</span>'}</td>`).join('');
+   return `<tr data-act="detail" data-v="${id}"><th scope="row">${drill(id,esc(label),'opName')}</th>${cells}</tr>`;
+  }).join('');
+  const table=`<div class="opScroll" tabindex="0" role="region" aria-label="${esc(title)}"><table class="opMatrix"><thead><tr><th scope="col">Measure</th>${headings}</tr></thead><tbody>${lines}</tbody></table></div>`;
+  return panel(title,icon,period(base,range[0])+(range.length>1?' – '+period(base,range.at(-1)):''),table,note+' Shading compares values within each row.'+(entries.some(([,label,vs])=>vs.some(v=>!num(v)))?' Dashes mean unavailable or withheld.':''));
+ }
+ if(view==='population'){
+  const base='baseline_cna',use='in_use_cna';
+  let places='',shared='';
+  if(same(base,use)&&value(base)>0&&value(use)>=0&&value(use)<=value(base)){
+   const diff=value(base)-value(use),pct=100*value(use)/value(base);
+   const summary=`<p class="opLead"><b>${number(diff)}</b> ${diff===1?'place':'places'} out of use against baseline</p>
+    <div class="opSplit" aria-hidden="true"><i style="width:${pct}%"></i></div>`;
+   places=panel('Normal accommodation','BedDouble',when(base),summary+line(base,'Baseline places')+line(use,'In use · '+number(pct,1)+'%'),'The baseline is the certified number of places before temporary closures. The bar shows the share in use.');
+  }
+  const avg='saf_average_population',crowd='saf_crowded',pair='saf_double_crowded',pct='saf_double_crowding';
+  const ref=latest([crowd,pair,pct]);
+  if(ref){
+   const items=[[avg,'Average population'],[crowd,'In crowded cells'],[pair,'Sharing cells meant for one'],[pct,'Share of prisoners sharing single cells']];
+   const content=items.filter(([id])=>same(id,ref)).map(([id,label])=>line(id,label)).join('');
+   shared=panel('Annual cell sharing','Users',when(ref),content,'Average counts of people, based on monthly returns. People sharing single cells are included in the wider crowding figure.');
+  }
+  return gapStrip('above',1,12)+group(places,shared)||
+   matrix([[avg,'Average population'],['saf_crowding','In crowded cells'],[pct,'Sharing single cells']],4,'Annual population records','Users','Average population and shares of prisoners. Figures refer to the years shown.');
+ }
+ if(view==='workforce'){
+  const payroll='wf_staff',absence='wf_sickness',plan=same('wf_gap','wf_target')&&same('wf_gap','wf_adjusted');
+  const roles=['wf_prison_officer','wf_supervisors','wf_custodial','wf_managers','wf_senior','wf_instructors','wf_psychology','wf_chaplaincy','wf_facilities','wf_admin','wf_exec','wf_other_managers'];
+  const ref=numeric(payroll)?payroll:latest(roles);
+  let grades='',experience='',sickness='';
+  if(ref){
+   const aligned=roles.filter(id=>same(id,ref));
+   const lines=aligned.map(id=>{
+    const now=value(id),old=previous(id,last(id))?.[1],diff=num(old)?+(now-old).toFixed(2):null;
+    const shift=diff?ico(diff>0?'ArrowUpRight':'ArrowDownRight'):'';
+    return drill(id,`<span>${esc(M[id].label)}</span><b>${number(now,2)}</b><span>${shift}${num(diff)?signed(diff):'—'}</span>`,'opRole');
+   });
+   if(lines.length)grades=panel('Staff by role','BriefcaseBusiness',when(ref),'<div class="opRole opCols"><span>Selected grades</span><span>FTE</span><span>Year change</span></div>'+extra(lines,6),'Full-time equivalents on payroll. Change is against the same quarter one year earlier. A dash means no comparison.');
+  }
+  const surveys=ids.filter(id=>id.startsWith('wf_survey_')&&M[id].unit==='%');
+  const survey=latest(surveys);
+  if(survey){
+   const repeats=!numeric(payroll)||(!plan&&!numeric(absence));
+   const responses=surveys.filter(id=>same(id,survey)&&(!repeats||!['wf_survey_morale','wf_survey_wellbeing','wf_survey_manager','wf_survey_priorities'].includes(id)));
+   const lines=responses.map(id=>drill(id,`<span>${esc(M[id].label)}</span><b>${shown(id)}</b><span class="opBar" aria-hidden="true"><i style="width:${value(id)}%"></i></span>`,'opRank'));
+   experience=panel('Staff experience','MessageSquareText','Published '+when(survey),extra(lines,5)+(same(survey,'wf_survey_morale_n')?line('wf_survey_morale_n','Responses to the morale question'):''),'HM Inspectorate of Prisons survey. Each bar uses the responses to that question.');
+  }
+  if(plan&&numeric(absence)){
+   const other=[['wf_lost','Total working days lost'],['wf_average_staff','Average staff in post']].filter(([id])=>same(absence,id)).map(([id,label])=>line(id,label)).join('');
+   const old=previous(absence,last(absence));
+   const prior=num(old?.[1])?drill(absence,`<span>Year to ${period(absence,old)} · per staff member</span><b>${fmt(absence,old[1])}</b>`):'';
+   sickness=panel('Sickness absence','Activity',when(absence),feature(absence,'lost per staff member')+prior+other,'Working days lost in the 12 months shown, divided by average staff in post.');
+  }
+  const details=group(gapStrip('wf_gap',3,8),sickness)+group(grades,experience);
+  if(details)return details;
+  const history=[['perf_sickness','Working days lost to sickness'],['perf_resignation','Officer resignation rate']].filter(([i])=>rows(i).length>1);
+  return history.length?matrix(history,4,'Annual workforce history','BriefcaseBusiness','Annual assessment measures may cover a different workforce from quarterly payroll returns.'):'';
+ }
+ // Keep annual incident counts, monthly item recoveries and rolling youth
+ // returns in separate panels. A sparse event log never implies zero.
+ const young=A[selected].cohort==='Children'||(!A[selected].cohort&&numeric('saf_youth_force'));
+ const finds=ids.filter(id=>id.startsWith('saf_find_'));
+ const drugs=ids.filter(id=>id.startsWith('saf_drug_'));
+ const fallbackFinds=!numeric(A[selected].cohort==='Children'?'saf_youth_assault_rate':'saf_assault_rate');
+ const security=ranked(fallbackFinds?finds.filter(i=>!['saf_find_drugs','saf_find_phones','saf_find_weapons','saf_find_alcohol'].includes(i)):finds,
+  fallbackFinds?'Other security finds':'Security finds','ShieldCheck','Incidents by category, ranked within the year. Several items may be found in one incident. Categories can overlap.');
+ const substances=ranked(drugs,'Substances found','ShieldAlert','Incidents by substance, ranked within the year. A find may involve more than one substance.');
+ const items=matrix([['saf_phones','Mobile phones'],['saf_sims','SIM cards']],4,'Items recovered','Rows3','Each month counts individual items. A single find can include several items.');
+ const disorder=ranked(['saf_barricades','saf_indiscipline','saf_hostage','saf_at_height'],'Order and control','Shield','Recorded incidents in the year to March. An absent category does not establish a zero count.');
+ const sep='saf_deaths_sep';
+ const mortality=matrix([['saf_deaths','All causes'],['saf_self_inflicted','Self-inflicted'],['saf_natural','Natural causes']],4,'Deaths in custody','CalendarDays','Calendar years and selected causes. Figures may change after inquests. Small counts can vary sharply.');
+ // Show this separately, and only for the latest published September period.
+ const latestSep=numeric(sep)&&date(sep)===M[sep].slots.at(-1)[0];
+ const recent=latestSep?panel('Deaths in the year to September','Clock3',when(sep),feature(sep,'deaths from all causes'),'This provisional 12-month count overlaps the calendar year. The two counts must not be added together.'):'';
+ const adult=young?'':matrix([['saf_assaults_month','All assaults'],['saf_serious_month','Of which serious'],['saf_prisoner_month','Prisoner on prisoner'],['saf_prisoner_serious_month','Of which serious'],['saf_staff_month','On staff'],['saf_staff_serious_month','Of which serious'],['saf_harm_month','Self-harm'],['saf_hospital_month','Requiring hospital care']],6,'Monthly safety incidents','CalendarDays','Assault categories overlap. Serious assaults and hospital treatment are subsets of the preceding rows.');
+ let youth='';
+ if(young){
+  const block=(id,title,icon,caption,sub,description)=>{
+   if(!numeric(id))return '';
+   const lines=sub.filter(([i])=>same(i,id)).map(([i,label])=>line(i,label)).join('');
+   return panel(title,icon,when(id),feature(id,caption)+lines,description);
+  };
+  const force='saf_youth_force',lengths=['saf_youth_force_short','saf_youth_force_medium','saf_youth_force_long'];
+  const times=lengths.every(id=>same(force,id))?lengths.map((id,j)=>[id,['Up to two minutes','Two to five minutes','Over five minutes'][j]]):[];
+  const use=block(force,'Use of force','Shield','uses of force',[
+   ['saf_youth_people_force','Young people involved'],['saf_youth_force_rate','Use of force rate'],...times],
+   'Counts cover a full year. One young person can be involved in several incidents.');
+  const harm=block('saf_youth_people_harm','Self-harm','HeartPulse','young people who self-harmed',[
+   ['saf_youth_harm_frequency','Incidents per person affected'],['saf_youth_harm_injury','Injuries requiring treatment'],['saf_youth_harm_hospital','Requiring hospital attendance']],
+   'The frequency uses only young people who self-harmed. Missing or withheld figures are omitted.');
+  const separation=A[selected].kind==='STC'?'saf_youth_stc_separations':'saf_youth_separations';
+  const time=block(separation,'Separation','Clock3','separation episodes',[
+   ['saf_youth_separated','Young people separated'],['saf_youth_stc_people','Young people separated'],['saf_youth_days','Total time separated'],['saf_youth_average_days','Average duration']],
+   'The same young person can experience more than one separation.');
+  const restraint=block('saf_youth_mmpr','Restraint and safety measures','ShieldAlert','restraints or exceptional safety measures',[
+   ['saf_youth_low','Low-level restraint'],['saf_youth_medium','Medium-level restraint'],['saf_youth_high','High-level restraint']],
+   'Levels describe the highest restraint technique used. The total also includes exceptional measures.');
+  youth=group(use,harm)+group(time,restraint);
+ }
+ return adult+youth+group(security,substances)+group(disorder,items)+group(mortality,recent)||
+  ranked(['saf_absconds','saf_rotl','saf_release_error','saf_escape_site'],'Custody and release incidents','Shield','Counts in the latest year with an entry. A gap does not establish a zero count.');
+}
+
+
+// Supplement the topic cards with aligned assessments and publication-specific context.
+function outcomesAnalysis(view,ids){
+ if(!ids.length||!['performance','outcomes'].includes(view))return '';
+ const value=i=>last(i)?.[1],numeric=i=>num(value(i)),date=i=>slot(i,last(i))[0],
+   when=i=>period(i,last(i)),same=(i,j)=>!!date(i)&&date(i)===date(j)&&when(i)===when(j),
+   latest=list=>list.filter(i=>date(i)).sort((a,b)=>date(b).localeCompare(date(a)))[0],
+   named=i=>value(i)!=null&&value(i)!==''&&!Object.hasOwn(emptySymbols,value(i)),
+   show=i=>fmt(i,value(i)),label=i=>esc(M[i].label.replace(/ · (rating|target|date)$/,'')),
+   detail=(i,html,css='oaLine')=>`<button type="button" class="${css}" data-act="detail" data-v="${i}" title="${esc(M[i].label)} · ${when(i)}">${html}</button>`,
+   line=(i,title=label(i),result=show(i),sub='')=>detail(i,`<span>${title}${sub?`<small>${sub}</small>`:''}</span><b>${result}</b>`),
+   panel=(title,stamp,body,note,icon='ClipboardList')=>body?`<section class="oaPanel panel"><div class="oaTitle"><h2>${ico(icon)}${title}</h2><span>${stamp}</span></div>${body}${note?`<p class="oaNote">${note}</p>`:''}</section>`:'',
+   pair=(...items)=>items.some(Boolean)?`<div class="oaPair">${items.join('')}</div>`:'',
+   fold=(title,body,open=false)=>body?`<details class="oaFold"${open?' open':''}><summary>${ico('ChevronRight')}<span>${title}</span></summary><div class="oaList">${body}</div></details>`:'',
+   strip=(counts,classes)=>`<div class="oaStrip" aria-hidden="true">${counts.map((n,i)=>n?`<i class="oaTone${classes[i]}" style="flex:${n}"></i>`:'').join('')}</div>`;
+ const youth='perf_youth_expectations',young=numeric(youth)&&A[selected].cohort==='Children';
+ function youthList(subset){
+  if(!young)return '';
+  const list=Object.keys(B[selected]).filter(i=>i.startsWith('perf_youth_')&&M[i].group==='Youth custody'&&M[i].unit==='text'&&same(i,youth)&&named(i)&&(!subset||subset.includes(i.slice(11))));
+  if(!list.length)return '';
+  const groups=new Map();
+  for(const i of list){
+   const verdict=String(value(i));
+   if(!groups.has(verdict))groups.set(verdict,[]);
+   groups.get(verdict).push(i);
+  }
+  const entries=[...groups].sort(([a],[b])=>Number(/concern/i.test(b))-Number(/concern/i.test(a)));
+  const tones=entries.map(([v])=>/concern/i.test(v)?1:/me[et].*expectations/i.test(v)?4:3);
+  const content=strip(entries.map(([,items])=>items.length),tones)+entries.map(([v,items],j)=>{
+   const text=`<i class="oaKey oaTone${tones[j]}"></i><strong>${items.length}</strong> ${esc(v)}`;
+   return fold(text,items.map(i=>detail(i,`<span>${label(i)}</span>${ico('ChevronRight')}`)).join(''),!!subset);
+  }).join('');
+  const amended=same(youth,'perf_youth_amended')&&named('perf_youth_amended')&&!subset?line('perf_youth_amended','Changed at moderation',({Y:'Yes',N:'No'})[value('perf_youth_amended')]||show('perf_youth_amended')):'';
+  return panel(subset?'Education and resettlement':'Youth indicators by judgement',when(youth),content+amended,
+   'Youth Custody Service judgements for indicators with a reported result. Select a group to see the measures.');
+ }
+ function ratings(base){
+  const rated=ids.filter(i=>M[i].unit==='rating'&&i!=='perf_rating'&&same(i,base)&&[1,2,3,4].includes(value(i)));
+  if(!rated.length)return '';
+  const groups=[1,2,3,4].map(n=>rated.filter(i=>value(i)===n).sort((a,b)=>M[a].label.localeCompare(M[b].label)));
+  const lanes=groups.map((g,j)=>{
+   const badge=`<span class="oaGrade oaTone${j+1}">${j+1}</span>`;
+   const items=g.map(i=>{
+    const id=i.endsWith('_rating')?i.slice(0,-7):'';
+    const amount=id&&same(i,id)&&numeric(id)?show(id):'';
+    return line(i,label(i),amount||`${j+1} / 4`,amount?'Reported result':'');
+   }).join('');
+   const key=`Rating ${badge} <b>${g.length}</b> ${g.length===1?'measure':'measures'}`;
+   return g.length?fold(key,items):`<div class="oaAbsent">${key}</div>`;
+  }).join('');
+  return panel('Individual ratings',when(base),`<div class="oaLead"><b>${groups[0].length+groups[1].length} of ${rated.length}</b> rated 1 or 2</div>`+
+   strip(groups.map(g=>g.length),[1,2,3,4])+lanes,
+   'Expand a score to see its measures. Each counts once here. The overall rating uses weights and moderation.','ChartNoAxesCombined');
+ }
+ function context(base){
+  const current=i=>same(i,base)&&named(i);
+  const facts=[['perf_function','Function'],['perf_area','Region'],['perf_moderation','Rating changed at moderation']]
+    .filter(([i])=>current(i)).map(([i,t])=>line(i,t)).join('');
+  const peers='perf_peers';
+  const places=current(peers)?detail(peers,`<b>Comparator prisons</b><span>${show(peers)}</span>`,'oaPeers'):'';
+  const dates=ids.filter(i=>M[i].unit==='date'&&current(i)&&/^\d{4}-\d\d-\d\d$/.test(value(i))).sort((a,b)=>value(a).localeCompare(value(b)));
+  const audit=fold(`Dates used for ${dates.length} measures`,dates.map(i=>line(i)).join(''));
+  return panel('Assessment context',when(base),facts+places+audit,
+   dates.length?'The annual assessment draws on earlier evidence. The oldest date shown is '+show(dates[0])+'.':'The assessment uses the prison’s role and management arrangements in this year.','Building2');
+ }
+ function targets(base){
+  const options=ids.filter(i=>i.endsWith('_target')&&same(i,base)&&numeric(i))
+   .map(i=>i.slice(0,-7)).filter(i=>same(i,base)&&numeric(i)&&M[i].unit===M[i+'_target'].unit);
+  if(!options.length)return '';
+  const output=options.sort((a,b)=>M[a].label.localeCompare(M[b].label)).map(i=>{
+   const t=i+'_target',r=i+'_rating',gap=+(value(i)-value(t)).toFixed(4);
+   const dist=gap===0?'On target':`${gap>0?'+':'−'}${number(Math.abs(gap),4)}${M[i].unit==='%'?' pp':''}`;
+   const unit=M[i].unit,sub=['%','count','score'].includes(unit)?'':esc(unit);
+   const cell=(id,title)=>detail(id,`<small>${title}</small><b>${fmt(id,value(id),true)}</b>`,'oaCell');
+   const grade=same(i,r)&&numeric(r)?detail(r,`<small>Rating</small><b class="oaGrade oaTone${value(r)}">${value(r)}</b>`,'oaCell'):'<span class="oaCell"><small>Rating</small>—</span>';
+   return `<div class="oaTarget"><span>${label(i)}${sub?`<small>${sub}</small>`:''}</span>${cell(i,'Actual')}${cell(t,'Target')}<span class="oaCell"><small>Difference</small>${dist}</span>${grade}</div>`;
+  }).join('');
+  return `<section class="oaPanel oaTargets panel">${fold(`All matched targets · ${when(base)} <b>${options.length}</b>`,
+    '<p>Difference is actual minus target. Percentage gaps use percentage points (pp). The direction that is favourable varies by measure. Ratings are published separately.</p><div class="oaTarget oaHeader"><span>Measure</span><span>Actual</span><span>Target</span><span>Difference</span><span>Rating</span></div>'+output)}</section>`;
+ }
+ if(view==='performance'){
+  if(young)return pair(youthList());
+  const base=latest(ids.filter(i=>i.startsWith('perf_')&&named(i)&&!i.startsWith('perf_youth_')));
+  return base?pair(ratings(base),context(base))+targets(base):'';
+ }
+
+ function cohort(prefix,title){
+  const [base,rate,people,offences,frequency]=['cohort','rate','people','offences','frequency'].map(k=>prefix+k);
+  if(!last(base)||!last(rate)||!same(base,rate))return '';
+  const valid=numeric(base)&&value(base)>0;
+  const published=valid&&numeric(rate)&&value(rate)>=0&&value(rate)<=100;
+  const count=i=>valid&&same(base,i)&&numeric(i);
+  const hero=published?detail(rate,`<strong>${show(rate)}</strong><span>with a proven reoffence</span>`,'oaHeadline')+
+   strip([value(rate),100-value(rate)],[3,0]):line(rate,'Proven reoffending rate',value(rate)==='*'?'Withheld':'Unavailable');
+  const group=valid?line(base,'Release cohort',show(base),'Entries in the study'):'';
+  const peopleLine=count(people)?line(people,'With at least one proven reoffence'):'';
+  const counts=(count(offences)?line(offences,'Proven reoffences'):'')+
+   (count(frequency)&&count(people)&&value(people)>0?line(frequency,'Reoffences per reoffender',number(value(frequency),2)):'');
+  const warning=published?'':value(rate)==='*'?'The source withholds this rate for a small group. ':'The source has no usable rate for this group. ';
+  return panel(title,'Released in '+when(base),hero+group+peopleLine+counts,
+   warning+'Follow-up covers one year plus six months for proof. People can appear in multiple quarters. The figures do not adjust for differences between release groups.','Users');
+ }
+ function programmes(){
+  const keys=ids.filter(i=>i.startsWith('perf_programme_')),anchor=latest(keys);
+  if(!anchor)return '';
+  const groups=[['behaviour','Offender behaviour'],['treatment','Sexual offending treatment'],['substance','Substance misuse'],['next','Next Generation']];
+  const available=groups.map(([key,title])=>{
+   const id='perf_programme_'+key,m=id+'_milestones';
+   const observed=i=>same(anchor,i)&&numeric(i);
+   const measure=i=>observed(i)?detail(i,show(i),'oaNumber'):'<span aria-label="No published number">—</span>';
+   if(!observed(id)&&!observed(m))return '';
+   return `<div class="oaCompletion"><span>${title}</span>${measure(id)}${measure(m)}</div>`;
+  }).join('');
+  if(!available)return '';
+  return `<div class="oaSub"><h3>Accredited programmes <span>${when(anchor)}</span></h3><div class="oaCompletion oaHeader"><span>Programme</span><span>Completions</span><span>Milestones</span></div>${available}
+   <p>One person may complete several programmes. Milestones record progress separately. A dash means there is no published number here.</p></div>`;
+ }
+ function learning(){
+  let school='';
+  const id='perf_hours';
+  if(numeric(id)){
+   const history=rows(id).filter(r=>num(r[1])).slice(-3).reverse();
+   school=detail(id,`<strong>${show(id)}</strong><span>planned for ${when(id)}</span>`,'oaHeadline')+
+    history.slice(1).map(r=>detail(id,`<span>${period(id,r)}</span><b>${fmt(id,r[1])}</b>`)).join('')+
+    '<p class="oaCaption">These are planned teaching hours. The two earlier plans each cover six months, while 2026–27 covers a full year.</p>';
+  }
+  const programmesBlock=programmes();
+  const links=[['saf_cas2','CAS-2 referrals','Referrals to Community Accommodation Service Tier 2. A referral does not guarantee a placement.'],['perf_rotl_work','Paid work on temporary release','For eligible open prisons.'],['perf_family','Family support score','Self-assessment of services for family relationships.']]
+   .filter(([i])=>numeric(i)).map(([i,t,s])=>line(i,t,show(i),when(i)+' · '+s)).join('');
+  const content=school+programmesBlock+(links?fold('Release preparation and support',links,!school&&!programmesBlock):'');
+  if(!school&&!programmesBlock)return panel('Support for release','',links,'','BriefcaseBusiness');
+  return panel(school?'Education plans':'Programme outcomes','',content,'','GraduationCap');
+ }
+ function legacy(){
+  const rows=['short','long'].map((kind,j)=>{
+   const pre='reoff_legacy_'+kind+'_',base=pre+'cohort',rate=pre+'rate';
+   if(!last(base)||!same(base,rate))return '';
+   const valid=numeric(base)&&value(base)>0;
+   if(!valid)return '';
+   const items=['cohort','people','offences','frequency'].map(k=>pre+k).filter(i=>valid&&same(base,i)&&numeric(i)).map(i=>line(i,label(i).split(' · ')[0],fmt(i,value(i),true))).join('');
+   return `<div class="oaLegacy"><h3>${j?'12 months or more':'Under 12 months'} <span>${when(base)}</span></h3>${line(rate,'Proven reoffending rate',valid?show(rate):'Unavailable')}${items}</div>`;
+  }).join('');
+  return rows?`<section class="oaPanel oaTargets panel">${fold('Historical adult cohorts by sentence length',`<p>These earlier figures use a different method. Dates refer to release. The series ended in 2015 after data quality concerns. Keep the two sentence groups separate.</p><div class="oaLegacyGrid">${rows}</div>`)}</section>`:'';
+ }
+ const youthLearning=youthList(['inspection','delivery','suitable','housing','training','rotl','released']);
+ const cards=[cohort('reoff_','Adult release cohort'),cohort('reoff_youth_','Youth release cohort'),youthLearning,learning()].filter(Boolean);
+ return pair(...cards.slice(0,2))+pair(...cards.slice(2))+legacy();
+}
+
+
+
+// The same filters, source links and CSV records apply to either representation.
+let measureMode=get('measureMode')==='table'?'table':'visual';
+function measureSwitch(size){
+ const toggle=size?`<div class="segment" aria-label="Measure layout" role="group">${[['visual','Visuals'],['table','Table']].map(([key,title])=>`<button data-act="visualMode" data-v="${key}" class="${key===measureMode?'on':''}" aria-pressed="${key===measureMode}">${title}</button>`).join('')}</div>`:'';
+ return `<div class="row">${toggle}${btn('go','Site sources','Database','btn','sources')}</div>`;
+}
+function updateMeasureSwitch(){
+ document.querySelectorAll('[data-act=visualMode]').forEach(b=>{
+  const active=b.dataset.v===measureMode;
+  b.setAttribute('aria-pressed',String(active));
+  b.classList.toggle('on',active)
+ });
+}
+function visualMark(id,r,prev){
+ const m=M[id],v=r[1],u=m.unit;
+ const foot=t=>`<small class="vmCaption">${t}</small>`;
+ if(!num(v)){
+  const code=v==null||!!emptySymbols[v];
+  return foot(code?'No comparable figure for this period':u==='date'?'Recorded date':'Published entry');
+ }
+ if(handover(id,r,selected))return foot('Part-year return · '+esc(r[2]));
+ if(u==='rating'&&Number.isInteger(v)&&v>0&&v<=4){
+  const grade=`<span class="vmScale" aria-hidden="true">${[1,2,3,4].map(n=>`<i class="${n<=v?'vmSet':''}"></i>`).join('')}</span>`;
+  return grade+foot(assessment(id,v)?`${v} of 4`:'Published four-point scale');
+ }
+ if(isRecord(id))return foot(u==='rank'?'Published rank':'Published record');
+ const delta=num(prev?.[1])?`${changeLabel(id,v,prev[1])} since ${period(id,prev)}`:'';
+ const target=id.endsWith('_target')?id.slice(0,-7):id+'_target';
+ const ref=M[target]?.unit===u?rows(target).findLast(q=>slot(target,q)[0]===slot(id,r)[0]&&slot(target,q)[1]===slot(id,r)[1]):null;
+ const linked=num(ref?.[1]);
+ const note=linked?(id.endsWith('_target')?'Actual ':'Target ')+fmt(target,ref[1]):delta;
+ const showNote=(fallback='')=>foot(note||fallback);
+ if(u==='%'&&v>=0&&v<=100&&id!=='occupancy'&&!/budget|resignation/.test(id)){
+  const mark=linked?ref[1]:prev?.[1];
+  const tick=num(mark)&&mark>=0&&mark<=100;
+  return `<span class="vmShare" aria-hidden="true"><i style="width:${v}%"></i>${tick?`<b style="left:${mark}%"></b>`:''}</span>`+showNote('0–100%');
+ }
+ // Compare magnitudes only within one measure, over consecutive comparable returns.
+ const values=rows(id).slice(-8).filter(q=>comparable(id,q,r)&&!handover(id,q,selected));
+ const valid=values.filter(q=>num(q[1]));
+ if(valid.length>=2&&!id.startsWith('reoff_')&&new Set(valid.map(q=>q[1])).size>1){
+  const peak=Math.max(...valid.map(q=>Math.abs(q[1]))),signed=valid.some(q=>q[1]<0);
+  const columns=values.map(q=>{
+   const n=q[1],height=num(n)?Math.abs(n)/peak*(signed?48:100):0;
+   const title=labelPeriod(id,q)+' · '+(num(n)?fmt(id,n):'Missing or withheld');
+   return `<i title="${title}">${num(n)?`<b style="height:${height}%;${signed?(n<0?'top:50%;background:var(--amber)':'bottom:50%'):''}"></b>`:'·'}</i>`;
+  }).join('');
+  return `<span class="vmHistory${signed?' signed':''}" aria-hidden="true">${columns}</span>`+showNote(period(id,values[0])+' – '+period(id,r));
+ }
+ return showNote(valid.length>1?'See reported periods':'Single observation');
+}
+function visualMeasures(ids){
+ if(!ids.length)return noData();
+ return `<div class="vmGuide">Bars compare recent periods within each measure, oldest first. Markers on percentage bars show the linked target, actual result or year-earlier reading. A dot means no numeric value.</div><div class="vmGrid">${ids.map(id=>{
+  const m=M[id],r=last(id),old=previous(id,r);
+  const label=m.label.replace(/^Inspection\s*[·–-]\s*/,'');
+  return `<article class="vmItem"><div class="vmMeta"><small>${esc(m.group)} · ${labelPeriod(id,r)}</small>${starButton(id)}</div>
+  <button type="button" class="vmReading" data-act="detail" data-v="${id}"><span>${esc(label)}</span>
+  <strong>${readValue(id,r)}</strong>${visualMark(id,r,old)}</button></article>`;
+ }).join('')}</div>`;
 }
 
 

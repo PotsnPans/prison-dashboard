@@ -1,0 +1,69 @@
+/* Topic supplements use panel widths to adapt when the navigation is open. */
+.opGroup{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr));gap:var(--gap);margin-bottom:var(--gap)}
+.opPanel{container-type:inline-size;display:flex;flex-direction:column;gap:15px}
+.opGroup>.opPanel{margin-bottom:0}
+.opPanel .opHead,.opHead h2{display:flex;align-items:center;gap:6px 10px}
+.opPanel .opHead{justify-content:space-between;flex-wrap:wrap}
+.opHead h2{font-size:18px;font-weight:680}
+.opHead h2 svg{height:18px;width:18px;color:var(--hi)}
+.opHead>span,.opNote{font-size:14px;line-height:1.5;color:var(--quiet)}
+.opBody{flex:1;min-width:0}
+.opNote{border-top:1px solid var(--line);padding-top:12px;margin-top:auto}
+.opPanel button{font-size:15px;line-height:1.4;text-align:left;width:100%}
+.opPanel button:hover,.opDetails summary:hover,.opMatrix tr:hover th button{color:var(--hi);text-decoration:underline;text-underline-offset:3px}
+.opPanel .opLine,.opPanel .opRank,.opPanel .opRole{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center;padding:10px 0}
+.opLine b,.opRank b{text-align:right}
+.opLine+.opLine,.opRole+.opRole{border-top:1px solid var(--line)}
+.opBar,.opSplit{display:block;grid-column:1/-1;background:var(--border);border-radius:5px;overflow:hidden;height:6px}
+.opBar i,.opSplit i{display:block;background:var(--violet);height:100%;border-radius:inherit}
+.opGroup>.opPanel:nth-child(2) .opBar i{background:var(--positive)}
+.opSplit{height:12px;margin:12px 0}
+.opLead,.opHero{color:var(--ink2);font-size:15px}
+.opLead b,.opHero strong{color:var(--ink);font-size:clamp(23px,5cqi,31px);letter-spacing:-.65px;line-height:1.25}
+.opLead b{margin-right:4px}
+.opPanel .opHero{flex-wrap:wrap;justify-content:flex-start;align-items:baseline;padding:2px 0 12px;gap:4px 10px}
+.opPanel .opStrip{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;margin-top:15px}
+.opStrip span{display:grid;gap:4px;justify-items:center;padding:9px 2px;border-radius:8px;background:var(--soft);border-top:3px solid var(--violet)}
+.opStrip small{font-size:13px;color:var(--quiet)}
+.opStrip b{font-size:15px}
+.opStrip .opAmber{background:color-mix(in srgb,var(--heat) 10%,var(--surface));border-top-color:var(--heat)}
+.opStrip .opEmpty{background:none;color:var(--quiet);border-top-color:var(--line)}
+.opPanel .opStrip:hover{text-decoration:none}
+.opPanel .opStrip:hover span{outline:1px solid var(--violet)}
+.opPanel .opStrip:has(span:nth-child(8):last-child){grid-template-columns:repeat(8,minmax(0,1fr))}
+.opPanel .opRole{grid-template-columns:minmax(0,1fr) 17% 24%;gap:10px}
+.opRole span:last-child,.opRole b,.opRole span:nth-child(2){text-align:right}
+.opRole span:last-child{display:flex;justify-content:flex-end;align-items:center;gap:4px}
+.opRole span:last-child svg{width:14px;height:14px;color:var(--hi)}
+.opRole.opCols{font-size:13px;color:var(--quiet);padding:0 0 8px}
+.opDetails{margin-top:8px;border-top:1px solid var(--line)}
+.opDetails summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--hi);padding:10px 0 0}
+.opDetails[open] summary{font-size:0}
+.opDetails[open] summary::after{content:"Show fewer";font-size:14px}
+.opScroll{overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--border) transparent}
+.opMatrix{font-size:15px}
+.opMatrix :is(td,th){text-align:right;padding:11px 6px;line-height:1.3;min-width:56px}
+.opMatrix th{background:none;font-weight:520;color:var(--quiet);letter-spacing:0;text-transform:none;font-size:13px}
+.opMatrix th:first-child{text-align:left;min-width:107px;padding-left:0;width:30%;position:sticky;left:0;background:var(--surface);color:var(--ink2)}
+.opMatrix thead th:first-child{color:var(--quiet)}
+.opMatrix tbody tr:last-child th{border-bottom:0}
+.opMatrix .opName{font-size:14px;justify-content:flex-start;line-height:1.3}
+.opMatrix td span{color:var(--quiet)}
+.opMatrix td:last-child{background:var(--soft);font-weight:680}
+.opMatrix tr:last-child td:last-child{border-radius:0 0 6px 6px}
+.opMatrix tbody tr:first-child td:last-child{border-radius:6px 6px 0 0}
+@container(max-width:870px){.opPanel .opStrip{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@container(max-width:600px){.opPanel .opStrip:has(span:nth-child(8):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}}
+@container(max-width:430px){
+ .opHead h2{font-size:16px}.opPanel button,.opMatrix{font-size:14px}
+ .opPanel .opStrip{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .opStrip small,.opHead>span,.opNote{font-size:13px}.opStrip b{font-size:14px}
+ .opMatrix :is(td,th){min-width:46px;padding:9px 4px}
+ .opMatrix th:first-child{min-width:94px}
+ .opMatrix .opName{font-size:13px}
+ .opPanel .opRole{gap:5px;grid-template-columns:minmax(0,1fr) 18% 28%}
+ .opRole span:last-child{gap:2px}
+}
+
+.opMatrix tbody td[style]{background:color-mix(in srgb,var(--accent) var(--opIntensity),transparent);border:2px solid var(--surface);border-radius:8px}
+.opPanel .opName{line-height:1.3}

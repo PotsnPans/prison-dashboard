@@ -57,7 +57,9 @@ function topicInsight(view,ids){
    let body=feature(rate,young?'assaults per 100 children and young people':'assaults per 1,000 prisoners',amount);
    if(num(old?.[1])){
     const d=+(val(rate)-old[1]).toFixed(2);
-    body+=drill(rate,`<span>Year to ${period(rate,old)}</span><b>${number(old[1],2)}</b>`)+`<div class="tiLine"><span>Change in rate</span><b>${d?number(Math.abs(d),2)+(d>0?' higher':' lower'):'No change'}</b></div>`;
+    const peak=Math.max(1,val(rate),old[1]);
+    const rateRow=row=>drill(rate,`<span>Year to ${period(rate,row)}</span><b>${number(row[1],2)}</b><span class="tiMeter" aria-hidden="true"><i style="width:${100*row[1]/peak}%"></i></span>`,'tiLine tiPortion');
+    body+=rateRow(old)+rateRow(current)+`<div class="tiLine"><span>Change in rate</span><b>${d?number(Math.abs(d),2)+(d>0?' higher':' lower'):'No change'}</b></div>`;
    }
    context=block('Assault rate','Year to '+when(rate),body,'This rate accounts for population size. It covers 12 months and counts incidents, including fights.','Scale');
   }
@@ -89,24 +91,10 @@ function topicInsight(view,ids){
   }
   return pair(score,targets);
  }
- case 'cost':{
-  const all='perf_cost_overall',direct='perf_cost_direct',person='perf_cost_prisoner',place='perf_cost_place';
-  if(!hasNum(all))return '';
-  let spend=feature(all,'overall resource expenditure');
-  if(align(all,direct))spend+=entry(direct,'Direct prison costs')+`<div class="tiLine"><span>Allocated wider costs<small>Overall less direct costs</small></span><b>${fmt(all,val(all)-val(direct))}</b></div>`;
-  const unit=[[person,'Per prisoner','perf_cost_population','average population'],[place,'Per place','perf_cost_cna','certified places']].filter(([i])=>align(i,all)).map(([i,label,count,unit])=>{
-   const subtitle=align(i,count)?'Based on '+(count==='perf_cost_population'?'an average population of '+show(count):show(count)+' '+unit):'';
-   return entry(i,label,subtitle)+(align(i,i+'_direct')?drill(i+'_direct',`<span>Direct costs only</span><b>${show(i+'_direct')}</b>`,'tiLine tiDirect'):'');
-  }).join('');
-  return pair(block('Annual spending',when(all),spend,'Cash figures include an allocation of wider costs. Funding and contract models vary across prisons.','PoundSterling'),block('Unit costs',when(all),unit,'Cost per prisoner uses average population. Cost per place uses certified normal accommodation.','Scale'));
- }
+ case 'cost':return costAnalysis();
  case 'inspections':{
   const latestTest=latest(ids.filter(i=>i.startsWith('wf_hmip_')));
-  if(!latestTest){
-   const annual=ids.filter(i=>i.startsWith('perf_hmip_'));
-   const t=latest(annual);
-   return t?pair(block('Inspection scores in the annual assessment',when(t),annual.filter(i=>align(i,t)).map(i=>entry(i)).join(''),'The year identifies the performance assessment. The original inspection may have taken place earlier.','ClipboardCheck')):'';
-  }
+  if(!latestTest)return '';
   const descriptors=['','Poor','Not sufficiently good','Reasonably good','Good'];
   const current=ids.filter(i=>i.startsWith('wf_hmip_')&&align(i,latestTest));
   const domains=current.map(i=>{
@@ -122,13 +110,7 @@ function topicInsight(view,ids){
   const release=eligible?block('After release',when(eligible),pathway.filter(i=>align(i,eligible)).map(i=>portion(i)).join(''),'Each percentage uses eligible releases for that measure. The groups can differ across follow-up points.','BriefcaseBusiness'):'';
   const learn=['perf_activity','perf_attendance','perf_attendance_pef','perf_progress'].filter(hasNum);
   const schooling=learn.length?block('Activity and learning','',learn.map(i=>portion(i,'',when(i))).join(''),'Attendance is the share of expected sessions attended. Education providers and reporting periods vary.','GraduationCap'):'';
-  const prefix=young?'reoff_youth_':'reoff_',rate=prefix+'rate',total=prefix+'cohort',people=prefix+'people';
-  const follow=hasNum(rate)?block('Proven reoffending','Released in '+when(rate),feature(rate,'of this release cohort')+(align(total,rate)?entry(total,'Release cohort'):'')+(align(people,rate)?entry(people,'People who reoffended'):''),'Follow-up covers one year after release. Circumstances and sentences vary. This figure cannot measure prison effectiveness.','Users'):'';
-  const programmes=ids.filter(i=>M[i].group==='Programmes'&&!i.endsWith('_milestones'));
-  const t=latest(programmes);
-  const course=t?block('Programme completions',when(t),programmes.filter(i=>align(t,i)).map(i=>entry(i)).join(''),'Completions count programme outcomes. One person may complete several programmes.','GraduationCap'):'';
-  const withheld=val(rate)==='*'?block('Proven reoffending','Released in '+when(rate),feature(rate,'small release cohort','Rate withheld'),'The published table suppresses the rate for this cohort. No estimate has been calculated.','Users'):'';
-  return pair(...[release,schooling,follow,course,withheld].filter(Boolean).slice(0,2));
+  return pair(release,schooling);
  }
  default:return '';
  }

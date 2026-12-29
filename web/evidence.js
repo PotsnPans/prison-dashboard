@@ -9,6 +9,38 @@ const evSurveyQuestions=[
  'Do you think the overall quality of the health services here is very/quite good?'
 ];
 const evPercent=r=>r[4]>0?number(r[3],2)+'%':'—';
+// Only pair unambiguous rows with the same wording, context, topic and reporting unit.
+function evPairs(current,prior){
+ const pairs=new Map();
+ if(!prior)return pairs;
+ const index=s=>{
+  const map=new Map();
+  for(const row of s.rows){
+   const key=JSON.stringify(row.slice(0,3));
+   map.set(key,map.has(key)?null:row);
+  }
+  return map;
+ };
+ const earlier=index(prior);
+ for(const [k,r] of index(current)){
+  const prev=earlier.get(k);
+  if(r?.[4]>0&&prev?.[4]>0)pairs.set(r,prev);
+ }
+ return pairs;
+}
+function evComparePicker(list,s){
+ const unit=x=>norm(x.header.replace(/^(?:HMP\s*(?:&|\/)\s*YOI|HMYOI|HMPYOI|HMP)\s+/i,'').replace(/\s+(?:(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\w*\s+)?20\d\d$/i,''));
+ const choices=list.flatMap((item,i)=>item.published<s.published&&unit(s)===unit(item)&&evPairs(s,item).size?
+  [[i,dateText(item.published)+' · '+item.header]]:[]);
+ if(!choices.length)return '';
+ return `<div class="evCompare"><label class="evChooser"><span>Compare with</span><select id="evBase">${options([...choices,['','No comparison']],choices[0][0])}</select></label>
+ <label class="evToggle"><input type="checkbox" id="evShared"> Matching items only</label></div>
+ <p id="evCompareNote" class="evExplain"></p>`;
+}
+function evChange(r,p){
+ const diff=+(r[3]-p[3]).toFixed(2);
+ return (diff<0?'−':diff>0?'+':'')+number(Math.abs(diff),2)+' pp';
+}
 function evSurveyHeadlines(s,questions=evSurveyQuestions){
  const items=questions.map(q=>s.rows.find(r=>!r[1]&&r[2]===q&&r[4]>0)).filter(Boolean);
  if(!items.length)return '';
@@ -29,37 +61,78 @@ function evidenceSurvey(){
  <p class="evExplain">Each percentage uses the people who answered that item. The sample can differ from the prison population, and people may select more than one option.</p>
  <div class="evWorkbook">${fileLink(s.source,s.sheet)}</div></section>
  <section class="panel ev">${miniHead('Questions and responses','Search by wording or select a topic. For partial answer labels, check the original prompt at the worksheet row shown.')}
+ ${evComparePicker(list,s)}
  ${tableFilters(topics,filter,'Search questions and answers')}<div id="results"></div></section>`;
 }
 function evidenceSurveyRows(){
  const s=db.surveys[selected]?.[report];if(!s)return;
- const results=s.rows.filter(r=>(!filter||r[0]===filter)&&has(r.slice(0,3).join(' '),term));
- rowsExport=[['Site','Published','Survey','Questionnaires','Topic','Prompt','Question or option','Percent','Valid responses','Worksheet row','Sheet','File','Source URL'],...results.map(r=>[full(selected),s.published,s.header,s.questionnaires,...r,s.sheet,F[s.source][0],F[s.source][5]])];
+ const value=$('evBase')?.value,prior=value?db.surveys[selected][+value]:null;
+ const pairs=evPairs(s,prior),shared=$('evShared');
+ if(shared){
+  shared.disabled=!prior;
+  if(!prior)shared.checked=false;
+  $('evCompareNote').innerHTML=prior?evCount(pairs.size,'matching item')+' with the same topic, prompt and wording. Change is in percentage points (pp). Respondents can differ between surveys. A dash means no comparable answer.<br>'+evSourceLink(sourceUrl(prior.source),'Earlier workbook')+' · '+evCount(prior.questionnaires,'completed questionnaire'):'Choose an earlier publication to compare responses.';
+ }
+ const results=s.rows.filter(r=>(!shared?.checked||pairs.has(r))&&(!filter||r[0]===filter)&&has(r.slice(0,3).join(' '),term));
+ const cols=prior?['Earlier publication','Earlier survey','Earlier percent','Earlier valid responses','Earlier row','Change (pp)','Earlier source URL']:[];
+ rowsExport=[['Site','Published','Survey','Questionnaires','Topic','Prompt','Question or option','Percent','Valid responses','Worksheet row','Sheet','File','Source URL',...cols],...results.map(r=>{
+  const p=pairs.get(r);
+  const extra=p?[prior.published,prior.header,p[3],p[4],p[5],+(r[3]-p[3]).toFixed(2),F[prior.source][5]]:cols.map(()=>'');
+  return [full(selected),s.published,s.header,s.questionnaires,...r,s.sheet,F[s.source][0],F[s.source][5],...extra];
+ })];
  $('results').innerHTML=paginate(results,list=>{
   if(!list.length)return noData('No matching answers','Try another topic or a shorter search.');
   let html='<div class="evMeta" role="status">'+evCount(results.length,'result')+' · '+dateText(s.published)+'</div>',topic=null,prompt=null;
   for(const r of list){
    if(topic!==r[0]){
     html+='<h3 class="evTopic">'+esc(r[0]||'Additional questions')+'</h3>';topic=r[0];prompt=null;
+    if(prior)html+=`<div class="evPair evPairHead"><span>Question or option</span><span>${dateText(s.published)}</span><span>${dateText(prior.published)}</span><span>Change</span></div>`;
    }
    if(r[1]&&r[1]!==prompt)html+='<p class="evPrompt">'+esc(r[1])+'</p>';
    prompt=r[1];
-   html+=`<div class="evAnswer"><span>${esc(r[2])}</span><small>Row ${r[5]}</small><strong>${evPercent(r)}${r[4]?proportionBar(r[3]):''}</strong><small>${r[4]?evCount(r[4],'valid response'):'No valid responses'}</small></div>`;
+   if(prior){
+    const p=pairs.get(r);
+    const value=(row,survey)=>`<div class="evValue"><small class="evColumn">${dateText(survey.published)}</small><b>${row?evPercent(row):'—'}</b>${row?.[4]?proportionBar(row[3]):''}<small>${row?number(row[4])+' valid · row '+row[5]:'No match'}</small></div>`;
+    html+=`<div class="evPair"><span>${evHighlight(r[2])}</span>${value(r,s)}${value(p,prior)}<strong><small class="evColumn">Change</small>${p?evChange(r,p):'—'}</strong></div>`;
+   }else html+=`<div class="evAnswer"><span>${evHighlight(r[2])}</span><small>Row ${r[5]}</small><strong>${evPercent(r)}${r[4]?proportionBar(r[3]):''}</strong><small>${r[4]?evCount(r[4],'valid response'):'No valid responses'}</small></div>`;
   }
   return html;
  });
 }
 
+function evReportType(r){
+ const text=r.intro+' '+r.label;
+ if(/review of progress/i.test(text))return 'Progress review';
+ if(/scrutiny visit/i.test(text))return 'Scrutiny visit';
+ if(/inspection of/i.test(text))return 'Inspection';
+ if(/survey/i.test(text))return 'Survey';
+ return 'Publication';
+}
+const evClinical=/health|medicines|dental|care quality commission|pharmacy|primary care|inpatient|clinical governance|social care/i;
+function evJudgement(h,t){
+ if(!/^(HMI Prisons|Priority|Key) concerns?$/.test(h))return '';
+ return t.match(/(Not addressed|Partially addressed|Addressed|Reasonable progress|No meaningful progress|Insufficient progress|Good progress|No longer relevant|Not achieved|Achieved)$/)?.[1]||'';
+}
+const evThemes=[
+ ['evConcerns','What needs to improve',h=>h==='What needs to improve'],
+ ['evProgress','Previous concerns',(h,t)=>!!evJudgement(h,t)],
+ ['evGood','Notable practice',h=>h==='Notable positive practice'],
+ ['evCare','Health and care',h=>evClinical.test(h)],
+ ['evFindings','Findings',h=>/^What we found/.test(h)]
+];
 function evidenceReports(){
  const items=db.reports[selected]||[];
  const opts=[['','All publications'],...items.map((r,i)=>[String(i),dateText(r.day)+' · '+r.label])];
  const head=miniHead('Inspection reports','HM Inspectorate of Prisons',btn('go','Inspection scores','ClipboardCheck','btn','inspections'));
  if(!items.length)return chooseSite()+jointNote()+'<section class="panel ev">'+head+noData('No publications linked','Look in Site sources or check a joint reporting unit.')+'</section>';
  const sections=[...new Set(items.flatMap(r=>r.sections.map(s=>s[0])).filter(Boolean))];
- const sectionPicker=sections.length>1?'<select id="evSection" aria-label="Report section">'+options([['','All sections'],...sections.sort((a,b)=>a.localeCompare(b)).map(h=>[h,h])],'')+'</select>':'';
+ const themes=evThemes.filter(([,label,match])=>items.some(r=>r.sections.some(p=>match(...p))));
+ const sectionPicker=sections.length?'<select id="evSection" aria-label="Report section">'+options([['','All sections']],'')+'<optgroup label="Focus">'+options(themes,'')+'</optgroup><optgroup label="Report sections">'+options(sections.sort((a,b)=>a.localeCompare(b)).map(h=>[h,h]),'')+'</optgroup></select>':'';
+ const timeline=items.length>1?`<div class="evTimeline" role="group" aria-label="Filter publications by date">${items.map((r,i)=>`<button type="button" data-ev-date="${i}" aria-pressed="false"><small>${dateText(r.day)}</small><strong>${evReportType(r)}</strong><small>${r.sections.length?evCount(r.sections.length,'extract'):'Original link'}</small></button>`).join('')}</div>`:'';
  return chooseSite()+jointNote()+`<section class="panel ev">${head}
  <p class="evExplain">Search the saved text or expand a section. Dates show publication. For the full inspection, including figures, attachments and footnotes, use the original report.</p>
- <div class="filters">${field('query','Search findings or topics',term)}<select id="filter" aria-label="Publication">${options(opts,filter)}</select>${sectionPicker}</div><div id="results"></div></section>`;
+ ${timeline}
+ <div class="filters">${field('query','Search findings or topics',term)}<select id="filter" aria-label="Publication">${options(opts,filter)}</select>${sectionPicker}<button type="button" class="btn" data-ev-reset>Reset</button></div><div id="results"></div></section>`;
 }
 function evHighlight(text){
  if(!term.trim())return esc(text);
@@ -67,7 +140,9 @@ function evHighlight(text){
  if(!words.length)return esc(text);
  return text.split(new RegExp('('+words.join('|')+')','ig')).map((s,i)=>i%2?'<mark>'+esc(s)+'</mark>':esc(s)).join('');
 }
-function evPassage(t){
+function evPassage(t,h){
+ const status=evJudgement(h,t);
+ if(status)return `<div class="evReview"><span>${evHighlight(t.slice(0,-status.length).trim())}</span><b>${evHighlight(status)}</b></div>`;
  const concern=t.match(/^(\d+\.)\s*\|\s*(.+)$/);
  if(concern)return '<p class="evItem"><b>'+esc(concern[1])+'</b><span>'+evHighlight(concern[2])+'</span></p>';
  if(t==='Key concerns'||t==='Priority concerns')return '<h4>'+esc(t)+'</h4>';
@@ -76,11 +151,13 @@ function evPassage(t){
 }
 function evidenceReportRows(){
  const items=db.reports[selected]||[],matches=[],section=$('evSection')?.value||'';
+ const match=evThemes.find(([key])=>key===section)?.[2];
+ document.querySelectorAll('[data-ev-date]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.evDate===filter)));
  rowsExport=[['Site','Release','Published','Introduction','Section','Extract','Page URL','Saved web page']];
  items.forEach((r,i)=>{
   if(filter!==''&&i!==+filter)return;
   const matchAll=!term||has(r.intro+' '+r.label+' '+r.day+' '+dateText(r.day),term);
-  const parts=r.sections.filter(([h,t])=>(!section||h===section)&&(matchAll||has(h+' '+t,term)));
+  const parts=r.sections.filter(([h,t])=>(match?match(h,t):!section||h===section)&&(matchAll||has(h+' '+t,term)));
   if((section||!matchAll)&&!parts.length)return;
   matches.push([r,parts]);
   for(const [h,t] of parts.length?parts:[['','']])rowsExport.push([full(selected),r.label,r.day,r.intro,h,t,r.url,r.path]);
@@ -96,16 +173,67 @@ function evidenceReportRows(){
   const preferred=groups.find(g=>['What we found','What needs to improve'].includes(g.heading))||groups[0];
   let body=groups.map(g=>{
    const opened=section||!!term.trim()||(!i&&preferred===g);
-   return `<details class="evExcerpt" ${opened?'open':''}><summary><span>${evHighlight(g.heading||'Report')}</span><small>${evCount(g.text.length,'extract')}</small>${ico('ChevronDown')}</summary><div class="evReading">${g.text.map(evPassage).join('')}</div></details>`;
+   return `<details class="evExcerpt" ${opened?'open':''}><summary><span>${evHighlight(g.heading||'Report')}</span><small>${evCount(g.text.length,'extract')}</small>${ico('ChevronDown')}</summary><div class="evReading">${g.text.map(t=>evPassage(t,g.heading)).join('')}</div></details>`;
   }).join('');
   if(!parts.length)body='<small class="evOnly">Only the publication details are saved. Use the original report to read the findings.</small>';
-  return `<article class="evPublication"><div class="row between"><h3>${dateText(r.day)} <span>${evHighlight(r.label)}</span></h3>${evSourceLink(r.url,'Original report')}</div>${r.intro?'<p class="evIntro">'+evHighlight(r.intro)+'</p>':''}${body}</article>`;
+  const labels=parts.map(p=>evJudgement(...p)).filter(Boolean);
+  const outcomes=labels.length?`<div class="evOutcomes"><small>Review judgements in these extracts</small>${[...new Set(labels)].map(v=>`<span><b>${labels.filter(l=>l===v).length}</b> ${esc(v)}</span>`).join('')}</div>`:'';
+  const focus=!section&&!term?evThemes.filter(([key,label,match])=>key!=='evFindings'&&parts.some(p=>match(...p))).map(([key,label])=>`<button type="button" class="btn" data-ev-focus="${key}" data-ev-index="${items.indexOf(r)}">${label} ${ico('ChevronRight')}</button>`).join(''):'';
+  return `<article class="evPublication"><div class="row between"><h3>${dateText(r.day)} <span>${evHighlight(r.label)}</span></h3>${evSourceLink(r.url,'Original report')}</div>${r.intro?'<p class="evIntro">'+evHighlight(r.intro)+'</p>':''}${outcomes}${focus?'<div class="row evFocus">'+focus+'</div>':''}${body}</article>`;
  }).join('');
 }
 document.addEventListener('change',e=>{
  if(e.target.id==='evSection'&&view==='reports'){evidenceReportRows();syncButton()}
+ if(['evBase','evShared'].includes(e.target.id)&&view==='survey'){page=0;evidenceSurveyRows();syncButton()}
+});
+document.addEventListener('click',e=>{
+ const action=e.target.closest('[data-ev-date],[data-ev-reset],[data-ev-focus]');
+ if(!action)return;
+ const {evFocus,evIndex,evDate}=action.dataset;
+ if(view==='health')go('reports');
+ if(view!=='reports')return;
+ filter=evIndex??(filter===evDate?'':evDate??'');
+ $('filter').value=filter;
+ if($('evSection'))$('evSection').value=evFocus||'';
+ $('query').value=term='';
+ evidenceReportRows();syncButton();
+ if(evFocus){$('evSection')?.focus({preventScroll:true});$('results').scrollIntoView({block:'start'})}
 });
 
+function evHealthAccess(s){
+ const groups=new Map();
+ for(const row of s.rows){
+  if(!['Health care','Health and well-being'].includes(row[0])||!row[1]||!row[4])continue;
+  if(!/^(Is it .*easy to see|Do you think the quality of the health service|Since arriving .*delays)/i.test(row[1]))continue;
+  if(!groups.has(row[1]))groups.set(row[1],[]);
+  groups.get(row[1]).push(row);
+ }
+ if(!groups.size)return '';
+ return `<div class="evCareGrid">${[...groups].map(([prompt,answers])=>`<div class="evCareSet"><h3>${esc(prompt)}</h3>
+ ${answers.map(r=>`<div class="evCareRow"><div>${esc(r[2])}<small>${evCount(r[4],'valid response')} · Row ${r[5]}</small></div><div><strong>${evPercent(r)}</strong>${proportionBar(r[3])}</div></div>`).join('')}</div>`).join('')}</div>`;
+}
+function evPatientExport(index){
+ const s=db.surveys[selected]?.[index];if(!s)return;
+ const questions=s.rows.filter(r=>['Health care','Health and well-being'].includes(r[0])||[evSurveyQuestions[3],'Did you see someone from health care in reception?','Have you been helped with your mental health problems in this prison?'].includes(r[2]));
+ exportCSV([['Site','Survey','Published','Topic','Prompt','Question or option','Percent','Valid responses','Worksheet row','Source URL'],...questions.map(r=>[full(selected),s.header,s.published,...r,F[s.source][5]])],selected+'-patient-experience-'+s.published);
+}
+function evPatientView(index){
+ const list=db.surveys[selected]||[],s=list[index];
+ const choice=list.length>1?`<label class="evChooser"><span>Published</span><select id="evPatient">${options(list.map((x,i)=>[i,dateText(x.published)+' · '+x.header]),index)}</select></label>`:'';
+ const heading=miniHead('Patient experience',s?'HM Inspectorate of Prisons · '+s.header+' · Published '+dateText(s.published):'No prisoner survey linked for this site.',choice);
+ const hasCare=(db.reports[selected]||[]).some(x=>x.sections.some(([h])=>evClinical.test(h)));
+ const link=hasCare?'<button type="button" class="btn" data-ev-focus="evCare">'+ico('FileText')+'Healthcare findings</button>':btn('go','Inspection reports','FileText','btn','reports');
+ const controls='<div class="row seam">'+btn('go','Prisoner surveys','MessageSquareText','btn','survey')+link+(s&&s.rows.some(r=>['Health care','Health and well-being'].includes(r[0]))?btn('evPatientExport','Health survey CSV','Download','btn',index):'')+'</div>';
+ if(!s)return heading+controls;
+ const answers=evSurveyHeadlines(s,[evSurveyQuestions[3],'Did you see someone from health care in reception?','Have you been helped with your mental health problems in this prison?'])+evHealthAccess(s);
+ return heading+(answers?'<p class="evExplain">Percentages use valid responses to each question. They describe the survey sample and cannot be attributed to an individual provider.</p>'+answers:'<p class="evExplain">No matching healthcare questions in this summary. Check the published workbook for other wording.</p>')+'<div class="evWorkbook">'+fileLink(s.source,s.sheet)+'</div>'+controls;
+}
+document.addEventListener('change',e=>{
+ if(view==='health'&&e.target.id==='evPatient'){
+  $('evExperience').innerHTML=evPatientView(+e.target.value);
+  $('evPatient').focus({preventScroll:true});
+ }
+});
 function evidenceHealth(){
  const records=db.health[selected]||[],providers=new Map();
  for(const r of records){
@@ -117,8 +245,7 @@ function evidenceHealth(){
  const no=A[selected].country==='Wales'?'The Care Quality Commission covers England. For this Welsh establishment, use the prisoner survey and inspection reports.':'Check any joint reporting unit or the inspection reports. A missing registration does not establish whether a service is available.';
  const info=`<div class="evTop"><strong>${evCount(providers.size,'provider')}</strong><span>${evCount(records.length,'service registration')}</span></div><p class="evExplain">Each entry is a registered service. This directory does not measure care quality or how many people received treatment.</p>`;
  const services=[...providers].map(([provider,list])=>`<article class="evProvider"><h3>${esc(provider)}</h3>${list.map(r=>`<div class="evService"><div><strong>${esc(r.type)}</strong><small>${esc(r.name)} · ${esc(r.postcode)}</small></div><div><small>How the site was matched</small><span>${esc(r.match)}</span></div>${evSourceLink(r.url,'Registration')}</div>`).join('')}</article>`).join('');
- const survey=(db.surveys[selected]||[])[0];
- const questions=survey?evSurveyHeadlines(survey,[evSurveyQuestions[3],'Did you see someone from health care in reception?','Have you been helped with your mental health problems in this prison?']):'';
- const evidence=questions?miniHead('Patient experience','HM Inspectorate of Prisons · '+survey.header+' · Published '+dateText(survey.published))+questions+'<p class="evExplain">Results describe the people who answered each question. They cannot be attributed to an individual provider.</p>':miniHead('Related evidence','Look for patient experience in surveys and healthcare findings in inspection reports.');
- return chooseSite()+jointNote()+'<section class="panel ev">'+head+(records.length?info+services:noData('No CQC registrations linked',no))+'</section><section class="panel ev">'+evidence+'<div class="row seam">'+btn('go','Prisoner surveys','MessageSquareText','btn','survey')+btn('go','Inspection reports','FileText','btn','reports')+'</div></section>';
+ const directory='<section class="panel ev">'+head+(records.length?info+services:noData('No CQC registrations linked',no))+'</section>';
+ const experience='<section class="panel ev" id="evExperience">'+evPatientView(0)+'</section>';
+ return chooseSite()+jointNote()+((db.surveys[selected]||[]).length?experience+directory:directory+experience);
 }

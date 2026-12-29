@@ -58,6 +58,59 @@
 .evService strong{font-weight:600;color:var(--ink2)}
 .evService+.evService{border-top:1px solid var(--line);padding-top:12px}
 .ev #results{scroll-margin-top:96px}
+.evCompare,.evToggle,.evOutcomes{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.evCompare{margin-top:20px;gap:12px 24px}
+.evToggle{font-size:14px;cursor:pointer;color:var(--ink2);gap:7px}
+.evToggle input{accent-color:var(--accent);height:17px;width:17px;margin:0}
+.ev #evCompareNote{font-size:14px;margin-top:10px}
+.evPair{display:grid;grid-template-columns:minmax(0,1fr) repeat(2,minmax(128px,16%)) 85px;gap:10px 18px;align-items:center;color:var(--ink2);padding:12px 14px;border-bottom:1px solid var(--line);font-size:15px}
+.evPair:hover{background:var(--soft)}
+.evPair>:not(:first-child){text-align:right}
+.evPair>.evValue{display:grid}
+.evPair b,.evPair strong{color:var(--ink)}
+.evPair small{font-size:12px}
+.evValue .surveyScale{margin:5px 0}
+.evPair>.evValue:nth-child(3) .surveyScale i{background:var(--muted)}
+.evPairHead{font-size:14px;font-weight:600;color:var(--muted)}
+.ev .evColumn{display:none}
+.ev .evPair mark,.ev .evAnswer mark{background:color-mix(in srgb,var(--amber) 30%,transparent);color:inherit}
+.evTimeline{display:grid;gap:9px;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));margin:18px 0}
+.evTimeline button{display:grid;justify-content:stretch;gap:4px;border:1px solid var(--line);padding:11px 14px;text-align:left;position:relative;border-radius:var(--r);color:var(--ink2);font-size:15px}
+.evTimeline small{font-size:13px}
+.evTimeline button:hover,.evTimeline button[aria-pressed=true]{background:var(--evTone);border-color:var(--accent);color:var(--hi)}
+.evTimeline button[aria-pressed=true]{box-shadow:inset 0 -3px var(--accent)}
+.evOutcomes{margin:16px 0;padding:13px 16px;border-radius:var(--r);background:var(--evTone);font-size:14px;gap:8px 20px;color:var(--ink2)}
+.evOutcomes small{flex:0 0 100%}
+.evOutcomes span{display:flex;align-items:center;gap:8px}
+.evOutcomes b{font-size:20px;color:var(--hi)}
+.evFocus{margin:14px 0}
+.ev .evFocus .btn{font-size:14px}
+.evReview{display:grid;align-items:baseline;grid-template-columns:1fr minmax(120px,auto);gap:8px 18px}
+.evReview b{color:var(--hi);font-size:14px}
+.evReview+.evReview{border-top:1px solid var(--line);padding-top:12px}
+.evCareGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px;margin-bottom:16px;align-items:start}
+.evCareSet{border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.evCareSet h3{padding:12px 14px;line-height:1.45;min-height:68px;background:var(--soft);font-size:15px;color:var(--ink)}
+.evCareRow{padding:11px 14px;display:grid;grid-template-columns:1fr 25%;gap:12px;font-size:15px;align-items:center;color:var(--ink2)}
+.evCareRow small{font-size:12px;margin-top:2px}
+.evCareRow>div+div{text-align:right;color:var(--hi);font-size:17px}
+.evCareRow+.evCareRow{border-top:1px solid var(--line)}
+.evCareRow .surveyScale{margin:6px 0 2px}
+@media(max-width:1040px){
+.evPair{grid-template-columns:1fr 1fr .65fr;gap:8px 18px;padding:14px 7px}
+.evPair>span:first-child{grid-column:1/-1}
+.evPair>:not(:first-child){text-align:left}
+.evPairHead{display:none}
+.ev .evColumn{display:block;font-weight:500;margin-bottom:3px}
+.evPair>strong{align-self:start}
+}
+@media(max-width:680px){
+.evPair{font-size:14px;gap:10px}
+.evTimeline{grid-template-columns:repeat(2,minmax(0,1fr))}
+.evTimeline button{font-size:14px;padding:9px}
+.evReview{grid-template-columns:1fr}
+.evCareSet h3{min-height:0}
+}
 @media(max-width:1000px){
 .evAnswer{grid-template-columns:1fr 78px 142px;gap:2px 10px}
 .evAnswer small:first-of-type{grid-column:1;grid-row:2;text-align:left}

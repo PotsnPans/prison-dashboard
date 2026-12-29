@@ -59,15 +59,18 @@ function header(){
  $('nav').querySelector('.active')?.setAttribute('aria-current','page');
  $('bottom').innerHTML=btn('about','<span>About the data</span>','CircleHelp','navitem','','About the data')+'<div class="stamp">'+checkLabel()+'</div>';
  let dark=document.documentElement.dataset.theme==='dark';
- $('header').innerHTML=`<div class="flex crumb">${iconbtn('mobile','Menu','Open menu')}<span>Prison data</span>${ico('ChevronRight')}<strong>${pages[view][1]}</strong></div><div class="tools">${btn('find','<span>Find an establishment</span><kbd>/</kbd>','Search','find','','Find an establishment')}${iconbtn('theme',dark?'Sun':'Moon',dark?'Use light theme':'Use dark theme')}${btn('export','<span>Export CSV</span>','Download','btn','','Export this view as CSV')}</div>`;
+ $('header').innerHTML=`<div class="flex crumb">${iconbtn('mobile','Menu','Open menu')}<b class="navWord">Debriefed</b><span>Prison data</span>${ico('ChevronRight')}<strong>${pages[view][1]}</strong></div><div class="tools">${btn('find','<span>Find an establishment</span><kbd>/</kbd>','Search','find','','Find an establishment')}${iconbtn('theme',dark?'Sun':'Moon',dark?'Use light theme':'Use dark theme')}${btn('export','<span>Export CSV</span>','Download','btn','','Export this view as CSV')}</div>`;
  $('header').querySelector('[data-act=mobile]').classList.add('mobile');
  updateCollapse();
 }
+let navPinned=get('pinNav')==='yes';
 function updateCollapse(){
- let small=matchMedia('(max-width:1080px)').matches;
- let closed=$('layout').classList.contains('compact')!==small;
- $('collapse').innerHTML=ico(closed?'PanelLeftOpen':'PanelLeftClose');
- $('collapse').title=closed?'Expand sidebar':'Collapse sidebar';$('collapse').setAttribute('aria-label',$('collapse').title);
+ const pinned=navPinned,layout=$('layout'),toggle=$('collapse');
+ layout.classList.toggle('compact',!pinned);
+ toggle.innerHTML=ico(pinned?'PanelLeftClose':'PanelLeftOpen');
+ toggle.title=pinned?'Unpin navigation':'Pin navigation';
+ toggle.setAttribute('aria-label',toggle.title);
+ toggle.setAttribute('aria-pressed',String(pinned));
 }
 function chart(id,names,selection,modal=false){
  let i=graphDefs.push({id,names,selection,modal})-1;
@@ -248,7 +251,7 @@ function render(){
 function go(v='overview'){
  if(!Object.hasOwn(pages,v))return; if(v==='national'&&!db.national)v='overview';
  if($('dialog').open)$('dialog').close();
- overviewSet='core';page=0;scope='Current';order='';term='';filter='';report=0;view=v;range='3Y';$('layout').classList.remove('open');
+ overviewSet='core';costBasis='overall';page=0;scope='Current';order='';term='';filter='';report=0;view=v;range='3Y';$('layout').classList.remove('open');
  if(compare===selected)compare=selected==='brixton'?'wandsworth':'brixton';
  set('site',selected);set('compare',compare);
  render();window.scrollTo(0,0);
@@ -257,10 +260,14 @@ function go(v='overview'){
 }
 function click(act,v){
  switch(act){
+ case 'evPatientExport':evPatientExport(+v);break;
+ case 'costBasis':costBasis=v;$('costHistory').innerHTML=costLedger();$('costHistory').querySelector('[aria-pressed=true]')?.focus({preventScroll:true});break;
+ case 'visualMode':measureMode=v;set('measureMode',v);filtered();syncButton();updateMeasureSwitch();break;
+ case 'jumpMeasures':$('measureBrowser')?.scrollIntoView();$('query')?.focus({preventScroll:true});break;
  case 'star':toggleStar(v);break;
  case 'copy':copyHighlights();break;
  case 'showSet':overviewSet=v;render();break;
- case 'collapse':$('layout').classList.toggle('compact');updateCollapse();break;
+ case 'collapse':navPinned=!navPinned;set('pinNav',navPinned?'yes':'no');updateCollapse();break;
  case 'mobile':$('layout').classList.add('open');break;
  case 'close-menu':$('layout').classList.remove('open');break;
  case 'theme':{let h=document.documentElement;h.dataset.theme=h.dataset.theme==='dark'?'light':'dark';set('theme',h.dataset.theme);header();updateStars();break}
@@ -301,7 +308,10 @@ async function init(){
  if(view==='compare'&&id==='sort'){range='All';render()}else{filtered();syncButton()}
  });
  document.addEventListener('keydown',e=>{
- if(e.key==='Escape'){$('layout').classList.remove('open');hideTip()}
+ if(e.key==='Escape'){
+  $('layout').classList.remove('open');hideTip();
+  if($('sidebar').contains(document.activeElement))$('header').querySelector('[data-act=find]')?.focus({preventScroll:true})
+ }
  if($('dialog').open&&$('siteQuery')){
  if(e.key==='Enter'&&e.target.id==='siteQuery'){$('siteList').querySelector('button')?.click();e.preventDefault()}
  if(['ArrowDown','ArrowUp'].includes(e.key)&&e.target.id!=='siteScope'){
