@@ -65,8 +65,8 @@ function editComparisonSites(){
   if(!group)toggleFilter(false);
   similar.title=group?'Same function as '+full(first):'Select a reference prison with a recorded function';
   $('cpHint').textContent=group?full(first)+' · '+A[first].cohort:first?'No comparable function recorded for this reference.':'Select a reference prison to find similar sites.';
-  const official=(cmOfficial.get(first)||[]).filter(k=>!chosen.includes(k));
-  $('cpMoJ').hidden=!cmOfficial.has(first);
+  const official=(cmPickerGroups().get(first)||[]).filter(k=>!chosen.includes(k));
+  $('cpMoJ').hidden=!cmPickerGroups().has(first);
   $('cpMoJ').disabled=!official.length;
   $('cpMoJ').textContent=official.length?'Add '+official.length+' MoJ comparator'+(official.length===1?'':'s'):'All MoJ comparators selected';
   add.hidden=!group;
@@ -90,7 +90,7 @@ function editComparisonSites(){
  similar.onclick=()=>{toggleFilter(!matching());scope.value='';results()};
  $('cpReset').onclick=()=>{scope.value='';query.value='';toggleFilter(false);results();query.focus()};
  $('cpClear').onclick=()=>{update([]);query.focus()};
- $('cpMoJ').onclick=()=>{update(chosen.concat(cmOfficial.get(reference())||[]));apply.focus()};
+ $('cpMoJ').onclick=()=>{update(chosen.concat(cmPickerGroups().get(reference())||[]));apply.focus()};
  add.onclick=()=>{update(chosen.concat(remainingPeers()));apply.focus()};
  apply.onclick=()=>{if(chosen.length)cmSaveSites([...chosen])};
  list.addEventListener('change',e=>{

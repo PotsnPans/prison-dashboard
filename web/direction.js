@@ -118,7 +118,7 @@ function cmSnapshot(id,row,detail=false){
   return `<span class="cmQuickLine"><span>vs ${esc(label)}${detail?' · '+cmStatsCaption(stats):''}</span><b>${shown}</b>${state!=='neutral'&&state!=='missing'?cmTag(state):''}</span>`
  };
  const available=[r.peer,item.national].some(s=>s.grades||num(s.value));
- const facts=available?`<span class="cmQuick">${line(detail?cmBenchmarkLabel():cmPeerMode==='official'?'MoJ peers':'Same function',r.peer)}${line(detail?'England & Wales':'national',item.national)}</span>`:'';
+ const facts=available?`<span class="cmQuick">${line(detail?cmBenchmarkLabel(id,row[0]):cmPeerMode==='function'?'Same function':'MoJ '+cmGroupYear(id,row[0]),r.peer)}${line(detail?'England & Wales':'national',item.national)}</span>`:'';
  if(!detail)return facts;
  return `<section class="cmQuickDetail"><div class="cmSpotActions">${btn('compareResult','Compare this measure','GitCompareArrows','btn',id)}${cmNote(id)}</div>${facts}
  <small>${available?(M[id].unit==='rating'?'Middle grades':'Unweighted averages')+' · '+labelPeriod(id,row):'Choose sites to see their published results for this period.'}</small></section>`

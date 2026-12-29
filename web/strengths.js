@@ -33,7 +33,7 @@ function stEarlier(id,row,years){
  const stamp=slot(id,row)[0],month=stMonth(stamp)-12*years;
  const old=rows(id).findLast(q=>stMonth(slot(id,q)[0])===month);
  if(!old)return {reason:'No matching year'};
- if(!comparable(id,row,old))return {reason:'Method changed'};
+ if(!comparable(id,row,old))return {reason:id==='perf_attendance'?'Reporting window changed':'Method changed'};
  // Do not join returns across different establishment boundaries.
  if(id==='saf_crowding'&&['felthama','felthamb','parcadult','parcypu'].includes(selected)&&stamp>='2026-03-31'&&slot(id,old)[0]<'2026-03-31')return {reason:'Reporting unit changed'};
  if(!num(old[1])||handover(id,old,selected))return {reason:'No comparable value'};
@@ -69,12 +69,16 @@ function stResults(){
   const spread=Math.sqrt(variance);
   const gaps=(stScope==='both'?[peer,national]:[stScope==='peer'?peer:national]).filter(s=>num(s.value)).map(s=>Math.abs(value-s.value));
   const score=spread>1e-9&&gaps.length?(side==='mixed'?Math.max(...gaps):Math.min(...gaps))/spread:0;
-  results.push({id,t,row,value,peer,national,p,n,side,score,trend,old,reason})
+  results.push({id,t,row,value,peer,national,p,n,side,score,spread,trend,old,reason})
  }
- return results.sort((a,b)=>b.score-a.score||stLabel(a.id).localeCompare(stLabel(b.id)))
+ const ranks={};
+ return results.sort((a,b)=>b.score-a.score||stLabel(a.id).localeCompare(stLabel(b.id))).map(x=>{
+  ranks[x.side]=(ranks[x.side]||0)+1;
+  return {...x,rank:ranks[x.side]}
+ })
 }
 function stVisibility(items){
- const filter=x=>stFilter==='all'||x.trend===stFilter;
+ const filter=x=>stFilter==='all'||x.trend===stFilter||stQuadrant(x)===stFilter;
  return Object.keys(stLabels).map(key=>{
   const rows=items.filter(x=>x.side===key&&filter(x));
   const limit=['strength','improve'].includes(key)?3:2;
@@ -93,7 +97,7 @@ function stCompare(x,key,title){
  const stats=x[key],state=key==='peer'?x.p:x.n;
  const name=`<span class="stMini">${title}</span>`,label=key==='peer'?'Peers':'National';
  if(!num(stats.value))return `<span class="stBench">${name}<small>No peer average</small></span>`;
- return `<span class="stBench">${name}<span class="stGap" data-verdict="${state}">${cmWords[state]}${state!=='equal'?' · '+cmGap(x.id,x.value,stats.value):''}</span><small><span class="stBenchLabel">${label}</span> ${fmt(x.id,stats.value,true)} · ${stats.n} sites</small></span>`
+ return `<span class="stBench">${name}<span class="stGap" data-verdict="${state}">${cmWords[state]}${state!=='equal'?' · '+cmGap(x.id,x.value,stats.value):''}</span><small><span class="stBenchLabel">${label}</span> ${fmt(x.id,stats.value,true)} · ${stats.n} sites</small><small>Median ${fmt(x.id,stats.median,true)}</small></span>`
 }
 function stMovement(x){
  const {id,trend,old,value,reason}=x;
@@ -105,10 +109,12 @@ function stMovement(x){
 function stLine(x){
  const {id,t,value,side,trend}=x;
  const period=cmLabel(id,t);
- return `<button class="stCard" type="button" data-act="compareResult" data-v="${id}" data-t="${t}" data-side="${side}" data-trend="${trend}">
- <span class="stWhat"><b>${esc(stLabel(id))}</b><small>${period} · ${cmRuleText(id)}</small></span>
+ return `<div class="stFinding"><button class="stCard" type="button" data-act="compareResult" data-v="${id}" data-t="${t}" data-side="${side}" data-trend="${trend}">
+ <span class="stWhat"><b>${esc(stLabel(id))}</b><small>${period} · ${cmRuleText(id)}</small><small>${esc(cmBenchmarkLabel(id,t))}</small></span>
  <span class="stNow"><span class="stMini">Site result</span><b>${fmt(id,value)}</b></span>
- ${stCompare(x,'peer','vs peers')}${stCompare(x,'national','vs national')}${stMovement(x)}${ico('ChevronRight')}</button>`
+ ${stCompare(x,'peer','vs peers')}${stCompare(x,'national','vs national')}${stMovement(x)}${ico('ChevronRight')}</button>
+ <div class="stEvidence"><span>${cmContextCount(id,value,x.national)} nationally${x.n==='better'&&cmPosition(id,value,x.national)?.better>x.national.n/2?' · Most sites did better despite the favourable average':''}</span>
+ ${btn('stCopy','Copy finding','ClipboardList','textlink',id,'Copy finding for '+stLabel(id))}</div></div>`
 }
 function stGroup(group){
  const {key,rows,shown}=group;
@@ -122,7 +128,8 @@ function stGroup(group){
 function stMethods(young){
  return `<details class="stMethods"><summary>How the results are selected</summary>
  <p>Each row compares the same measure in the same reporting period. The peer average excludes this site. The national average counts every reporting prison or young offender institution on the current England and Wales register once, including this site. At least two numerical results are required for an average. Missing or withheld results never count as zero.</p>
- <p>${cmPeerMode==='official'?'Peers are the Ministry of Justice comparators for '+esc(cmYear)+'.':'Peers are other sites with the same combination of functions in the October 2026 register.'} ${young?'Youth results use youth custody measures. Small groups can make averages sensitive to a single site.':''}</p>
+ <p>${cmPeerMode==='historical'?'Each measure uses the MoJ group for the financial year when its reporting period ended. A missing year has no peer comparison.':cmPeerMode==='official'?'Peers are the fixed Ministry of Justice comparators for '+esc(cmFixedYear||cmYear)+'.':'Peers are other sites with the same combination of functions in the October 2026 register.'} ${young?'Youth results use youth custody measures. Small groups can make averages sensitive to a single site.':''}</p>
+ <p>Averages describe a reporting prison. A pooled population rate would require compatible denominators. A few extreme values can shift a mean. Check the median and count of more favourable results before interpreting a strength. The trajectory groups use the current benchmark position and the change in the site’s own result. They do not imply a continuous trend or a previous benchmark position.</p>
  <p>With both benchmarks selected, a strength beats both averages and an area for improvement trails both. The smaller of the two gaps determines the order. With one benchmark selected, only that gap counts. Each gap is divided by the national standard deviation for that measure so different units can be compared. Mixed results are ordered by their larger gap.</p>
  <p>Only selected measures with a clear direction are included. The latest period must have a numerical result and end within 18 months of the most recent measure in this set. Sickness uses the workforce return where available, otherwise the annual performance return. Grades, costs, raw incident counts and overall scores are excluded. These comparisons are descriptive. They do not establish statistical significance or explain why results differ.</p>
  <p>Change compares this site's own result with the same reporting month one or three years earlier, where the definition is comparable. A change between two dates can include reversals in between. Percentage differences use percentage points (pp). Select a row for the full comparison and publication.</p></details>`
@@ -141,13 +148,14 @@ function strengthPanel(){
  if(!items.length)return stUnavailable();
  const groups=stVisibility(items),shown=groups.flatMap(g=>g.shown),matched=groups.flatMap(g=>g.rows);
  const young=A[selected].cohort==='Children';
- const prefs=cmOfficial.has(selected)?`<select id="stPeers" aria-label="Similar prisons for overview">${options([['official','MoJ peers · '+cmYear],['function','Same function']],cmPeerMode)}</select>`:'<span class="stFixed">Same function</span>';
+ const prefs=`<select id="stPeers" aria-label="Similar prisons for overview">${options(cmPeerOptions(),cmPeerMode)}</select>`;
  const filters=[['all','All'],...Object.entries(stTrendText)].map(([key,word])=>{
   const count=items.filter(x=>key==='all'||x.trend===key).length;
   return `<button type="button" data-act="stFilter" data-v="${key}" aria-pressed="${stFilter===key}" ${count?'':'disabled'}><span>${word}</span> <b>${count}</b></button>`
  }).join('');
  const note=young?'Only a small number of young offender institutions report these measures. One site can materially affect the average.':
-  !cmOfficial.has(selected)?'There is no named MoJ group for this site. The peer average uses prisons with the same registered function.':'';
+  cmPeerMode==='historical'?'Peer lists follow the financial year each period ends in. Missing lists leave gaps.':
+  !cmOfficial.has(selected)&&cmPeerMode==='function'?'There is no current named MoJ group for this site. The peer average uses prisons with the same registered function.':'';
  const gaps=stFilter!=='all'?'':!items.some(x=>x.side==='strength'||x.side==='improve')?'No measures meet the criteria for a strength or an area for improvement with the selected benchmarks.':
   !items.some(x=>x.side==='strength')?'No measures meet the strength criteria for the selected benchmarks.':
   !items.some(x=>x.side==='improve')?'No measures meet the criteria for an area for improvement with the selected benchmarks.':'';
@@ -158,6 +166,7 @@ function strengthPanel(){
  <div class="stControls"><label>Rank against<select id="stScope">${options(Object.entries(stScopes),stScope)}</select></label><label>Similar prisons${prefs}</label></div></div>
  <div class="stFilters"><label>Change over<select id="stYears">${options([[1,'1 year'],[3,'3 years']],stYears)}</select></label><div role="group" aria-label="Filter by change">${filters}</div></div>
  ${note?`<p class="stNotice">${note}</p>`:''}
+ ${stTrajectory(items)}<span id="stCopied" role="status"></span>
  ${gaps?`<p class="stNotice">${gaps}</p>`:''}
  <div class="stColumns" aria-hidden="true"><span>Measure and period</span><span>Site result</span><span>vs similar prisons</span><span>vs national average</span><span>${stYears===1?'Year-on-year':'Over 3 years'}</span><span></span></div>
  ${groups.map(stGroup).join('')||'<p class="stNotice">No measures match this filter. Select All to see the other results.</p>'}
@@ -165,13 +174,17 @@ function strengthPanel(){
  ${stMethods(young)}</section>`
 }
 function stExport(){
- const data=[['Establishment','Measure ID','Measure','Period','Unit','Site value','Direction','Ranked against','Group','Peer method','Peer mean','Peers reporting','Site minus peers','vs peers','National site mean','National sites reporting','Site minus national','vs national','Years back','Earlier period','Earlier value','Site change','Gap unit','Movement','Publication','Earlier publication','Peer source']];
+ const data=[['Establishment','Measure ID','Measure','Period','Unit','Site value','Direction','Ranked against','Group','Peer method','Peer mean','Peers reporting','Site minus peers','vs peers','National site mean','National sites reporting','Site minus national','vs national','Years back','Earlier period','Earlier value','Site change','Gap unit','Movement','Publication','Earlier publication','Peer source','Rank in group','National standard deviation','Scaled gap','Peer group year','Peer group size','Peer contributors','Peer median','National median','Peers more favourable','National more favourable','Peer percentile','National percentile','Reason for missing trend','Workbook','Worksheet','Earlier workbook','Earlier worksheet','Trajectory','Peer or role change','Benchmark workbooks']];
  const diff=(x,b)=>num(b)?+(x.value-b).toFixed(5):'';
  for(const {rows} of stVisibility(stResults()))for(const x of rows){
   const {id,t,old,peer,national}=x;
-  data.push([full(selected),id,stLabel(id),readable(cmLabel(id,t)),M[id].unit,x.value,cmRuleText(id),stScopes[stScope],stLabels[x.side],cmBenchmarkLabel(),
+  const source=readingSource(id,x.row),prior=old?readingSource(id,old):null;
+  const pp=cmPosition(id,x.value,peer),np=cmPosition(id,x.value,national);
+  data.push([full(selected),id,stLabel(id),readable(cmLabel(id,t)),M[id].unit,x.value,cmRuleText(id),stScopes[stScope],stLabels[x.side],cmBenchmarkLabel(id,t),
    peer.value,peer.n,diff(x,peer.value),cmWords[x.p],national.value,national.n,diff(x,national.value),cmWords[x.n],stYears,
-   old?readable(labelPeriod(id,old)):'',old?.[1],diff(x,old?.[1]),M[id].unit==='%'?'pp':M[id].unit,stTrendText[x.trend],F[M[id].slots[t][2]][5],old?F[slot(id,old)[2]][5]:'',cmPeerMode==='official'?F[cmPeerSlot[2]][5]:'October 2026 register'])
+   old?readable(labelPeriod(id,old)):'',old?.[1],diff(x,old?.[1]),M[id].unit==='%'?'pp':M[id].unit,stTrendText[x.trend],source.publication,prior?.publication,cmPeerSource(id,t),
+   x.rank,x.spread,x.score,cmGroupYear(id,t),peer.possible,peer.contributors.map(full).join(' | '),peer.median,national.median,pp?.better,np?.better,pp?.percentile,np?.percentile,x.reason,
+   source.url,source.sheet,prior?.url,prior?.sheet,stQuadrants[stQuadrant(x)]?.[0],cmChanges(selected,id,t),readingEditions(id,t).map(s=>s.url+' · '+s.sheet).join(' | ')])
  }
  exportCSV(data,selected+'-strengths-and-improvements')
 }
@@ -181,6 +194,7 @@ function stRefresh(selector){
  document.querySelector(selector)?.focus({preventScroll:true})
 }
 function stAction(action,v){
+ if(action==='stCopy'){stCopy(v);return}
  if(action==='stExport'){stExport();return}
  if(action==='stMore'){
   const current=new Set(Array.from(document.querySelectorAll('#strengths .stCard'),b=>b.dataset.v));
@@ -191,13 +205,13 @@ function stAction(action,v){
   }else stJump();
   return
  }
- if(action==='stFilter'){stFilter=v;stExpanded=false;stRefresh('#strengths [data-act=stFilter][aria-pressed=true]')}
+ if(action==='stFilter'){stFilter=stFilter===v?'all':v;stExpanded=false;stRefresh('#strengths [data-act=stFilter][aria-pressed=true]')}
 }
 document.addEventListener('change',e=>{
  const {id,value}=e.target;
  if(view!=='overview'||!['stPeers','stYears','stScope'].includes(id))return;
  if(id==='stPeers'){
-  cmUserMode=cmPeerMode=value;set('cmPeers',value);
+  cmFixedYear='';cmUserMode=cmPeerMode=value;set('cmPeers',value);
   const facts=document.querySelector('.overviewFacts');
   if(facts)facts.outerHTML=overviewFacts(A[selected].cohort==='Children')
  }

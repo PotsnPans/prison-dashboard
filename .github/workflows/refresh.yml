@@ -45,6 +45,10 @@ jobs:
           python -B refresh/test_site.py
           node --check web/app.js
           for module in web/*.js; do node --check "$module"; done
+      - name: Exercise the candidate dashboard in Chrome
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts --no-audit --no-fund playwright-core@1.56.1
+          node tests/browser.cjs
       - name: Save validated snapshot
         id: publish
         env:

@@ -2,6 +2,11 @@
 // All comparisons use a published slot, never the last figure independently for each site.
 let cmSelection=[],cmActive='',cmPeriodIndex=null,cmRule='shared',cmDisplay='values',cmSort='chosen',cmPeerMode='',cmTable=[];
 const cmData=new Map(),cmGroups=new Map();
+const cmYears=new Map();
+let cmFixedYear='',cmAutomatic=true;
+function cmStarters(k){
+ return cmUnique([k,...(cmOfficial.get(k)||cmGroups.get(cmCohort(k))||[])]).slice(0,3)
+}
 let cmCurrent=[],cmOfficial=new Map(),cmPeerSlot,cmYear;
 const cmUnique=keys=>[...new Set(keys.filter(k=>typeof k==='string'&&Object.hasOwn(A,k)))];
 function cmSites(){return [...cmSelection]}
@@ -11,8 +16,7 @@ function cmCohort(k){
 }
 function cmSetup(){
  if(cmCurrent.length){
-  if(view==='overview')cmPeerMode=cmOfficial.has(selected)?cmUserMode||'official':'function';
-  else if(!cmUserMode)cmPeerMode=cmOfficial.has(selected)?'official':'function';
+  cmPeerMode=cmUserMode||(cmOfficial.has(selected)?'official':'function');
   return
  }
  cmCurrent=Object.keys(A).filter(k=>A[k].kind==='Current');
@@ -20,8 +24,10 @@ function cmSetup(){
   const key=cmCohort(k);
   if(key){if(!cmGroups.has(key))cmGroups.set(key,[]);cmGroups.get(key).push(k)}
  }
- const slots=M.perf_peers.slots,t=slots.length-1;
- cmPeerSlot=slots[t];cmYear=cmPeerSlot[1];
+ const slots=M.perf_peers.slots;
+ for(const [t,s] of slots.entries()){
+ const groups=new Map();
+ cmYears.set(s[1],{groups,t,year:s[1]});
  const entries=cmCurrent.map(k=>[k,rows('perf_peers',k).find(q=>q[0]===t)]).filter(([,q])=>q);
  const lookup=new Map();
  for(const [k,row] of entries){
@@ -32,43 +38,61 @@ function cmSetup(){
   if(typeof row[1]!=='string'||emptySymbols[row[1]])continue;
   const mapped=row[1].split(',').map(n=>lookup.get(norm(n)));
   // A changed label requires review. Never quietly drop an unrecognised comparator.
-  if(mapped.every(Boolean)&&!mapped.includes(k))cmOfficial.set(k,cmUnique(mapped))
+  if(mapped.every(Boolean)&&!mapped.includes(k))groups.set(k,cmUnique(mapped))
  }
+ }
+ cmPeerSlot=slots.at(-1);cmYear=cmPeerSlot[1];cmOfficial=cmYears.get(cmYear).groups;
  let saved=[];
  try{const list=JSON.parse(get('cmSites'));if(Array.isArray(list))saved=cmUnique(list)}catch{}
- const defaults=[selected,compare,...(cmOfficial.get(selected)||[]),'pentonville','leeds'];
- cmSelection=saved.length?saved:cmUnique(defaults).slice(0,3);
- cmPeerMode=view==='overview'&&!cmOfficial.has(selected)?'function':cmUserMode||(cmOfficial.has(selected)?'official':'function');
+ cmAutomatic=!saved.length;
+ cmSelection=cmAutomatic?cmStarters(selected):saved;
+ cmPeerMode=cmUserMode||(cmOfficial.has(selected)?'official':'function');
 }
-let cmUserMode=['official','function'].includes(get('cmPeers'))?get('cmPeers'):'';
+let cmUserMode=['official','function','historical'].includes(get('cmPeers'))?get('cmPeers'):'';
 function cmOpenResult(id,other){
  cmSetup();
  cmActive=id;
+ if(cmAutomatic)cmSelection=cmStarters(selected);
+ if(other)cmAutomatic=false;
  cmSelection=cmUnique([selected,other,...cmSelection]);
  go('compare',last(id)?.[0])
 }
 function cmSync(){
  cmSetup();
+ if(cmAutomatic&&cmSelection[0]!==selected)cmSelection=cmStarters(selected);
  if(cmSelection[0]!==selected){
   const rest=cmSelection.includes(selected)?cmSelection:cmSelection.slice(1);
   cmSelection=cmUnique([selected,...rest]);
   cmPeriodIndex=null
  }
- set('cmSites',JSON.stringify(cmSelection))
+ if(!cmAutomatic)set('cmSites',JSON.stringify(cmSelection))
 }
 function cmSaveSites(keys){
  cmSetup();
  const list=cmUnique(keys);
  if(!list.length)return;
  if($('dialog').open)$('dialog').close();
- cmSelection=list;selected=list[0];compare=list[1]||compare;
+ cmAutomatic=false;cmSelection=list;selected=list[0];compare=list[1]||compare;
  set('site',selected);set('compare',compare);set('cmSites',JSON.stringify(list));
  if(view!=='compare')cmPeriodIndex=null;
  page=0;filter='';term='';
  if(view!=='compare')go('compare');else render()
 }
-function cmPeerKeys(k){
- if(cmPeerMode==='official')return cmOfficial.get(k)||[];
+function cmGroupYear(id,t){
+ if(cmPeerMode==='function')return 'October 2026';
+ if(cmPeerMode!=='historical'||!M[id]?.slots[t])return cmFixedYear||cmYear;
+ return cmHistoricalYear(id,t)
+}
+function cmPeerSource(id,t){
+ if(cmPeerMode==='function')return 'October 2026 register';
+ const info=cmYears.get(cmGroupYear(id,t));
+ return info?readingSource('perf_peers',[info.t]).url:'Group unavailable'
+}
+function cmPeerOptions(){
+ return [['official','Fixed peer group · '+(cmFixedYear||cmYear)],['historical','Peers at the time'],['function','Same function · register']]
+}
+function cmPeerKeys(k,id,t){
+ if(cmPeerMode!=='function')return cmYears.get(cmGroupYear(id,t))?.groups.get(k)||[];
  return (cmGroups.get(cmCohort(k))||[]).filter(p=>p!==k)
 }
 function cmCategory(id){return ['rating','rank'].includes(M[id].unit)}
@@ -85,26 +109,28 @@ function cmDataFor(id){
 }
 function cmEventLog(id){return /event log may omit|only prisons with recorded deaths/i.test(M[id].note)}
 function cmGroupStats(id,map,units){
- const contributors=[],bins=[0,0,0,0];
+ const contributors=[],values=[],bins=[0,0,0,0];
  let sum=0;
  for(const k of units){
   const v=map.get(k)?.[1];if(!num(v))continue;
-  contributors.push(k);sum+=v;
+  contributors.push(k);values.push(v);sum+=v;
   if(Number.isInteger(v)&&v>=1&&v<=4)bins[v-1]++
  }
  const n=contributors.length;
  // Where an event log omits sites without a record, averaging just listed sites is misleading.
- const incomplete=cmEventLog(id)&&n<units.length;
- const usable=n>=2&&!incomplete;
+ const reason=id.startsWith('op_')?'Operational counts':/^wf_(survey|hmip)_/.test(id)?'Separate visits':cmEventLog(id)&&n<units.length?'Incomplete log':'';
+ const incomplete=!!reason,usable=n>=2&&!incomplete;
+ values.sort((a,b)=>a-b);
+ const median=usable&&!cmCategory(id)?(values[Math.floor((n-1)/2)]+values[Math.floor(n/2)])/2:null;
  const grades=usable&&M[id].unit==='rating'&&bins.reduce((a,b)=>a+b,0)===n;
- return {n,possible:units.length,contributors,incomplete,bins,value:usable&&!cmCategory(id)?sum/n:null,
+ return {n,possible:units.length,contributors,incomplete,reason,bins,values,median,value:usable&&!cmCategory(id)?sum/n:null,
    grades,band:grades?cmMiddle(bins,n):null}
 }
 function cmPeriod(id,t,keys){
  const map=cmDataFor(id)[t],national=cmGroupStats(id,map,cmCurrent);
  const records=keys.map(k=>{
   const row=map.get(k)||null;
-  return {k,row,value:num(row?.[1])?row[1]:null,peer:cmGroupStats(id,map,cmPeerKeys(k))}
+  return {k,row,value:num(row?.[1])?row[1]:null,peer:cmGroupStats(id,map,cmPeerKeys(k,id,t))}
  });
  return {id,t,records,national,reported:records.filter(r=>num(r.value)).length}
 }

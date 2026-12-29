@@ -376,6 +376,12 @@ Establishment,Outcomes,reoff_legacy_long_cohort,"Release cohort · adults, 12 mo
 Establishment,Outcomes,reoff_legacy_long_people,"People who reoffended · adults, 12 months or more",count,Period table,11,https://www.gov.uk/government/statistics/proven-reoffending-statistics-january-to-march-2020
 Establishment,Outcomes,reoff_legacy_long_offences,"Proven reoffences · adults, 12 months or more",count,Period table,11,https://www.gov.uk/government/statistics/proven-reoffending-statistics-january-to-march-2020
 Establishment,Outcomes,reoff_legacy_long_frequency,"Reoffences per reoffender · adults, 12 months or more",per person,Period table,11,https://www.gov.uk/government/statistics/proven-reoffending-statistics-january-to-march-2020
+Establishment,Population,op_nat_total,Population by nationality · total,count,Snapshot counts and shares,11,https://www.gov.uk/government/statistics/offender-management-statistics-quarterly-april-to-june-2026
+Establishment,Population,op_nat_british,British nationals,count,Snapshot counts and shares,11,https://www.gov.uk/government/statistics/offender-management-statistics-quarterly-april-to-june-2026
+Establishment,Population,op_nat_foreign,Foreign nationals,count,Snapshot counts and shares,11,https://www.gov.uk/government/statistics/offender-management-statistics-quarterly-april-to-june-2026
+Establishment,Population,op_nat_unknown,Nationality not recorded,count,Snapshot counts and shares,11,https://www.gov.uk/government/statistics/offender-management-statistics-quarterly-april-to-june-2026
+Establishment,Outcomes,op_releases,Prison releases · quarterly,count,Same quarter a year earlier,15,https://www.gov.uk/government/statistics/offender-management-statistics-quarterly-april-to-june-2026
+Establishment,Outcomes,op_sds40,SDS40 releases · monthly,count,Monthly release calendar,22,https://www.gov.uk/government/publications/standard-determinate-sentence-sds40-release-data-april-2025-to-june-2026
 National,offender-management,population,Prison population,Series,Dated table with break notes,25,https://data.justice.gov.uk/api/prisons/offender-management/chartdata
 National,offender-management,population-ipp,Prison population - IPP,Series,Dated table with break notes,22,https://data.justice.gov.uk/api/prisons/offender-management/chartdata
 National,offender-management,population-life,Prison population - life sentence,Series,Dated table with break notes,25,https://data.justice.gov.uk/api/prisons/offender-management/chartdata

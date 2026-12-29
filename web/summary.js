@@ -141,7 +141,7 @@ function summaryAligned(a,b){
  return num(last(a)?.[1])&&num(last(b)?.[1])&&x[0]===y[0]&&x[1]===y[1]&&x[2]===y[2];
 }
 function overviewFacts(young){
- const cards=[],value=id=>last(id)?.[1],usable=id=>num(value(id))&&!handover(id,last(id),selected);
+ const cards=[],value=id=>last(id)?.[1],usable=id=>!pastReturn(id)&&num(value(id))&&!handover(id,last(id),selected);
  function add(id,icon,label,context,unit=''){
   if(!usable(id))return;
   const r=last(id),v=value(id);
@@ -265,17 +265,20 @@ function overview(){
  rowsExport=exportMeasures(ids);
  const groups=Object.entries(readingSets).map(([key,list])=>[key,available(list).filter(i=>!i.startsWith('saf_')||!A[selected].cohort||i.startsWith('saf_youth_')===young)]).filter(([key,a])=>a.length>0);
  const active=groups.find(([k])=>k===overviewSet)||groups[0];
- const keys=active?(active[0]==='core'?active[1].slice(0,7):active[1]):ids.slice(0,7);
+ const keys=active?(active[0]==='core'?active[1].filter(id=>!pastReturn(id)).slice(0,7):active[1]):ids.slice(0,7);
  const tabs=groups.length>1?'<div class="segment">'+groups.map(([k])=>btn('showSet',({core:'Key figures',safety:'Safety',security:'Security',people:'Staff',release:'Release &amp; learning'})[k],'',active[0]===k?'on':'',k)).join('')+'</div>':'';
  const summary=keys.length?`<section class="panel quickRead">${miniHead(keys.some(i=>num(previous(i,last(i))?.[1]))?'Year-on-year changes':'Reported measures','Select a measure for its definition, history and source.',tabs)}${measureTable(keys)}<div class="row seam">${btn('go','All '+ids.length+' measures','Table2','btn','all')}${btn('go','Site sources','Database','btn','sources')}</div></section>`:`<section class="panel">${miniHead('Available publications','This unit has no separate numerical series.')}<div class="row">${btn('go','Inspection reports','FileText','btn','reports')}${btn('go','Prisoner surveys','MessageSquareText','btn','survey')}</div></section>`;
  const timeline=points('population').filter(p=>num(p[1])).length>=4?trend('population'):'';
  const showInspect=cap&&!rating&&!crowd;
- return chooseSite()+jointNote()+pair(cap,rating||crowd||(showInspect?inspect:''))+facts+strengthPanel()+pair(incidents,outcomes,'overviewMiddle')+summary+pair(timeline,showInspect?'':inspect,'historyGrid');
+ return chooseSite()+freshnessWarning()+jointNote()+pair(cap,rating||crowd||(showInspect?inspect:''))+facts+costCaution('perf_cost_prisoner',last('perf_cost_prisoner')?.[0])+returnHistory(['perf_cost_prisoner','wf_sickness'])+strengthPanel()+pair(incidents,outcomes,'overviewMiddle')+summary+pair(timeline,showInspect?'':inspect,'historyGrid');
 }
 function topic(){
  const ids=getIds(),groups=[...new Set(ids.map(id=>M[id].group))].sort();
  let insight=view==='population'?pair(capacityPanel(),crowdPanel())+(points('population').filter(p=>num(p[1])).length>=4?trend('population'):''):view==='all'?'':topicInsight(view,ids);
  if(view==='inspections')insight+=inspectionAnalysis(ids);
+ insight+=operationalPanel(view);
+ if(view==='cost')insight=returnHistory(['perf_cost_prisoner'])+costCaution('perf_cost_prisoner',last('perf_cost_prisoner')?.[0])+insight;
+ if(view==='workforce')insight=returnHistory(['wf_sickness'])+insight;
  if(['population','safety','workforce'].includes(view))insight+=operationsAnalysis(view,ids);
  if(['performance','outcomes'].includes(view))insight+=outcomesAnalysis(view,ids);
  insight+=supportingPanels(ids,insight);
@@ -312,7 +315,7 @@ function detail(id){
  const target=M[id+'_target']?.unit===m.unit?rows(id+'_target').findLast(q=>slot(id+'_target',q)[0]===current[0]&&slot(id+'_target',q)[1]===current[1]):null;
  const targetInfo=num(target?.[1])&&num(r[1])?'<button class="targetReading" data-act="detail" data-v="'+id+'_target">Published target for '+labelPeriod(id,r)+' <b>'+fmt(id,target[1])+'</b> · Actual minus target '+changeLabel(id,r[1],target[1])+'</button>':'';
  let body=`<div class="detailHero"><h2>${esc(m.label)}</h2>${starButton(id)}</div><p class="note">${esc(m.note)}${interval?' Separate part-year returns appear below and are excluded from comparisons.':''}</p>
- <div class="detailMetrics">${item('Latest · '+labelPeriod(id,r),now)}${prior}</div>${targetInfo}${cmSnapshot(id,r,true)}${peerContext(id,r)}
+ ${costCaution(id,r[0])}<div class="detailMetrics">${item((pastReturn(id)?'Historical · ':'Latest · ')+labelPeriod(id,r),now)}${prior}</div>${targetInfo}${cmSnapshot(id,r,true)}${peerContext(id,r)}
  ${graph?'<div class="between"><small>'+esc(m.unit)+'</small>'+segment(modalRange,'detailRange')+'</div>'+chart(id,[[id,m.label]],modalRange,true):periodDisplay(id,mode)}
  <div class="sourceHead">${fileLink(current[2],current[3])}</div>
  <div class="between row seriesHead"><h3>${number(data.length)} ${data.length===1?'record':'records'}</h3>${btn('exportDetail','Export series','Download','btn')}</div>

@@ -131,8 +131,7 @@ def refresh_topic(topic, data, log, fetch, ingest):
     period = safety_tables.month(year, month)[1].isoformat()
     current = data['metrics'][PRIMARY[topic]]['slots'][-1][0]
     if period < current:
-        log(f'{topic}: collection ends at {period}, retained newer extract ({current})')
-        return
+        raise ValueError(f'Collection ends at {period}, retained newer extract ({current})')
     assets = attachments(fetch, url, section, patterns)
     stamp = signature(assets)
     prefix = f'01_raw/{folder}/{period}/{stamp}/'
@@ -163,17 +162,8 @@ def refresh_topic(topic, data, log, fetch, ingest):
         if topic == 'Workforce':
             assert m['series'][-1]['date'] == period, m['id']
     assert any(m['id'] == PRIMARY[topic] for m in measures)
-    # ingest can discover an ambiguity deep in a workbook. Copy the touched
-    # lists before merging, so a rejected release cannot leave a partial update.
-    touched = {m['id'] for m in measures}
-    metrics = data['metrics'].copy()
-    for key in touched:
-        metrics[key] = metrics[key] | {'slots': list(metrics[key]['slots'])}
-    series = {site: {key: list(items) if key in touched else items for key,items in fields.items()}
-              for site,fields in data['series'].items()}
-    staged = data | dict(files=list(data['files']), metrics=metrics, series=series)
-    ingest(staged, measures, sources)
-    data.update(staged)
+    # ingest commits only after every row in this release has passed validation.
+    ingest(data, measures, sources)
     log(f'{topic}: validated {len(measures)} measures for release to {period}')
 
 

@@ -1,0 +1,152 @@
+// Run against the self-contained candidate before it reaches Pages, or pass a deployed URL.
+const assert=require('node:assert/strict');
+const {chromium}=require('playwright-core');
+const {readFileSync}=require('node:fs');
+const {pathToFileURL}=require('node:url');
+const path=require('node:path');
+const base=new URL(process.argv[2]||pathToFileURL(path.resolve(__dirname,'../index.html')));
+(async()=>{
+ const browser=await chromium.launch({channel:'chrome',headless:true});
+ const errors=[];
+ try{
+  const page=await browser.newPage({viewport:{width:1380,height:960}});
+  page.setDefaultTimeout(12000);
+  page.on('pageerror',e=>{errors.push(e.message);console.error(e)});
+  const run=(fn,arg)=>page.evaluate(fn,arg);
+  const load=async(site,section='overview',fragment='')=>{
+   const url=new URL(base);
+   url.searchParams.set('page',section);url.searchParams.set('site',site);url.hash=fragment;
+   await page.goto(url.href,{timeout:60000});
+   await page.waitForFunction(name=>typeof view!=='undefined'&&view===name&&document.querySelector('#main h1'),section);
+  };
+  const download=async selector=>{
+   const wait=page.waitForEvent('download');
+   await page.locator(selector).click();
+   return readFileSync(await (await wait).path(),'utf8');
+  };
+  // Fixed examples guard the audited population. Intentional corrections should pass the
+  // same alignment checks without stopping publication on an obsolete expected value.
+  const revised=(metric,day)=>run(([id,date])=>(db.revisions||[]).some(r=>r.metric===id&&r.day===date),[metric,day]);
+  const comparison=(sites,id,day,period,peers='official')=>load(sites[0],'compare',
+   new URLSearchParams({sites:sites.join(','),measure:id,day,period,peers,groupYear:'2025–26'}).toString());
+  const current=()=>run(()=>{
+   const x=cmTable.find(x=>x.id===cmActive),r=x.records[0],csv=cmCSV([x]);
+   const exportRow=Object.fromEntries(csv[0].map((label,i)=>[label,csv[1][i]]));
+   return {day:M[x.id].slots[x.t][0],value:r.value,mean:x.national.value,n:x.national.n,
+    peer:r.peer.value,peers:r.peer.n,median:x.national.median,verdict:cmStatus(x.id,r.value,r.peer),
+    more:cmPosition(x.id,r.value,x.national)?.better,link:cmLink(),exportRow}
+  });
+  await load('felthama','compare');
+  assert(await run(()=>cmSites().length>1&&cmSites().every(k=>A[k].cohort==='Children')));
+  await comparison(['hollesleythebay','hollesleywarrenhill','wandsworth'],'wf_sickness','2026-03-31','Mar 2026');
+  const march=await current();
+  assert.equal(march.day,'2026-03-31');assert(march.n>=100);
+  if(!await revised('wf_sickness',march.day)){
+   assert.equal(march.n,102);assert.equal(march.value,7);assert.equal(march.mean.toFixed(2),'11.88');
+   assert.equal(march.exportRow.Worksheet,'Table_21');
+   assert.match(march.exportRow['File URL'],/accessibility_tables__final/);
+  }
+  assert.equal(await run(()=>['wf_sickness','wf_lost','wf_average_staff'].every(id=>{
+   const days=M[id].slots.map(s=>s[0]);return days.length===new Set(days).size
+  })),true);
+  await page.reload();await page.waitForSelector('#cmFocus');
+  assert.deepEqual(await current(),march);
+  await comparison(['wandsworth','brixton','pentonville'],'saf_assault_rate','2026-05-31','May 2026');
+  const may=await current();
+  assert.equal(may.day,'2026-05-31');
+  const row=page.locator('button[data-act=cmMeasure][data-v=saf_assault_rate]');
+  await row.click();
+  const picked=await current();
+  assert.equal(picked.day,may.day);assert.equal(picked.value,may.value);
+  const published=await run(()=>rows('saf_assault_rate','wandsworth').find(r=>slot('saf_assault_rate',r)[0]==='2026-05-31')[1]);
+  assert.equal(picked.value,published);
+  assert.equal(picked.exportRow.Value,published);assert.equal(picked.exportRow['Period date'],may.day);
+  assert.match(await page.locator('.cmTitle').innerText(),/May 2026/);
+  assert((await page.locator('.cmBenchmarks').innerText()).includes(String(+published.toFixed(2))));
+  assert.match(await page.locator('.cmhPanel summary').innerText(),/May 2026/);
+  assert.match(await download('[data-act=cmExport]'),/2026-05-31/);
+  await page.selectOption('#cmCoverage','performance');
+  await page.locator('[data-act=cmDisplay][data-v=national]').click();
+  await page.fill('#query','assault');
+  const before=await current();
+  assert.equal(new URLSearchParams(new URL(before.link).hash.slice(1)).get('day'),may.day);
+  await page.reload();await page.waitForSelector('#cmFocus');
+  assert.deepEqual(await current(),before);
+  assert.equal(await page.inputValue('#query'),'assault');
+  assert.equal(await page.inputValue('#cmCoverage'),'performance');
+  assert.equal(await run(()=>cmDisplay),'national');
+  console.log('Aligned periods, workbook provenance, shared state and downloaded figures passed.',may.day,may.value);
+  await comparison(['ryehill'],'perf_harm','2025-03-31','2024–25');
+  const fixed=await current();assert.equal(fixed.exportRow['Group year'],'2025–26');
+  await page.selectOption('#cmPeerMode','historical');
+  const then=await current();
+  if(!await revised('perf_harm',then.day)&&!await revised('perf_peers',then.day)&&!await revised('perf_peers','2026-03-31')){
+   assert.equal(fixed.peers,8);assert.equal(fixed.verdict,'worse');
+   assert.equal(then.peers,3);assert.equal(then.verdict,'better');
+  }
+  assert.equal(then.exportRow['Group year'],'2024–25');
+  await comparison(['leicester'],'perf_harm','2026-03-31','2025–26');
+  const leicester=await current();
+  assert.equal(leicester.more,await run(()=>cmTable.find(x=>x.id===cmActive).national.values.filter(n=>n<cmTable.find(x=>x.id===cmActive).records[0].value).length));
+  if(!await revised('perf_harm',leicester.day)){
+   assert.equal(leicester.more,88);assert.equal(leicester.median.toFixed(2),'574.65');
+   assert.match(await page.locator('.distPanel').innerText(),/88 of 120/);
+  }
+  assert.equal(await run(()=>{
+   const id='perf_attendance',s=M[id].slots;
+   const first=s.push(['2030-03-31','Jan–Mar 2030'])-1;
+   const second=s.push(['2031-03-31','2030–31'])-1;
+   const ok=comparable(id,[first],[second]);s.splice(first);return ok
+  }),false);
+  for(const site of ['usk','grendon']){
+   await load(site);
+   assert.equal(await page.locator('.overviewFacts [data-v=perf_cost_prisoner]').count(),0);
+   assert.match(await page.locator('.reportHistory').innerText(),/Historical/);
+   if(site==='usk'){
+    assert.match(await page.locator('.reportHistory').innerText(),/Usk.*Prescoed/i);
+    await page.locator('[data-act=jointDetail][data-v*="perf_cost_prisoner"]').click();
+    assert.equal(await run(()=>selected),'uskprescoed');
+    await page.keyboard.press('Escape');
+   }
+  }
+  await load('wandsworth');
+  assert.equal(await page.locator('.stTrajectory button').count(),4);
+  await page.locator('.stTrajectory button:enabled').first().click();
+  assert(await run(()=>[...document.querySelectorAll('.stCard')].every(b=>stQuadrant(stResults().find(x=>x.id===b.dataset.v))===stFilter)));
+  const report=await download('[data-act=stExport]');
+  assert.match(report,/National standard deviation/);assert.match(report,/Worksheet/);
+  assert.match(await run(()=>stEvidence(stResults()[0])),/Source · .+https:\/\//);
+  console.log('Historical groups, medians, trend windows, historical costs and evidence passed.');
+  await load('cookhamwood','population');
+  await page.locator('[data-custody=op_nat_total]').selectOption('2026-09-30');
+  if(!await revised('op_nat_british','2026-09-30'))assert.match(await page.locator('.custodyBody').innerText(),/Withheld/);
+  await load('wandsworth','outcomes');
+  await page.locator('[data-custody=op_releases]').selectOption('2026-06-30');
+  if(!await revised('op_releases','2026-06-30')&&!await revised('op_releases','2025-06-30'))assert.match(await page.locator('.custodyBody').first().innerText(),/29\s+fewer/);
+  assert(await run(()=>['op_nat_total','op_sds40','op_releases'].every(id=>!cmDirection(id)&&cmPeriod(id,0,[selected]).national.value===null)));
+  await load('leicester','safety');
+  await page.locator('#nav [data-v=population]').click();
+  await page.goBack();await page.waitForSelector('#measureBrowser');
+  assert.deepEqual(await run(()=>[view,selected]),['safety','leicester']);
+  await page.goForward();await page.waitForSelector('[data-custody=op_nat_total]');
+  await page.reload();await page.waitForSelector('[data-custody=op_nat_total]');
+  assert.deepEqual(await run(()=>[view,selected]),['population','leicester']);
+  const chart=page.locator('#main [role=slider]').first();
+  await chart.focus();const reading=await chart.getAttribute('aria-valuetext');
+  await page.keyboard.press('ArrowLeft');
+  assert(reading&&reading!==await chart.getAttribute('aria-valuetext'));
+  await page.setViewportSize({width:390,height:850});
+  await load('wandsworth');
+  await page.keyboard.press('Tab');
+  assert(await run(()=>document.activeElement.matches('[data-act=mobile]')));
+  await page.keyboard.press('Enter');
+  assert.equal(await page.getAttribute('[data-act=mobile]','aria-expanded'),'true');
+  await page.keyboard.press('Escape');
+  assert(await run(()=>$('sidebar').inert&&document.activeElement.matches('[data-act=mobile]')));
+  assert(await run(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  await load('wandsworth','freshness');
+  assert(await run(()=>Object.keys(db.checks).length>=8));
+  assert.deepEqual(errors,[]);
+  console.log('Operational counts, suppression, browser history, keyboard controls and update status passed.');
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});

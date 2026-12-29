@@ -172,8 +172,7 @@ def refresh(data, log):
         raise ValueError('Unexpected or ambiguous CQC directory release date')
     latest = data.get('healthDate') or max(f[2] for f in data['files'] if f[5] == PAGE and f[6] == 'csv')
     if day.isoformat() < latest:
-        log('CQC lists an older release. Keeping the directory from ' + latest)
-        return
+        raise ValueError('CQC lists an older release. Keeping the directory from ' + latest)
     if day.isoformat() == data.get('healthDate') and any(f[7] == url for f in data['files']):
         log('CQC directory unchanged since ' + latest)
         return

@@ -10,19 +10,19 @@
 </head>
 <body>
 <div id="layout">
-<aside id="sidebar">
-<div class="brand"><button class="icon" id="collapse" data-act="collapse" aria-controls="nav" aria-label="Pin navigation"></button><strong>Debriefed</strong></div>
+<aside id="sidebar" aria-label="Dashboard navigation" inert>
+<div class="brand"><button class="icon" id="collapse" data-act="collapse" aria-controls="nav" aria-label="Pin navigation"></button><strong>Debriefed</strong><button class="icon" id="drawerClose" data-act="close-menu" aria-label="Close menu"></button></div>
 <nav id="nav" aria-label="Main"></nav>
 <div class="bottom" id="bottom"></div>
 </aside>
 <div id="shade" data-act="close-menu"></div>
 <div class="main">
 <header id="header"></header>
-<main id="main"><div class="loading">Opening the local prison data…</div></main>
+<main id="main" tabindex="-1"><div class="loading">Opening the local prison data…</div></main>
 </div>
 </div>
 <dialog id="dialog" aria-labelledby="modalTitle"><div id="modal"></div></dialog>
-<div id="toast" role="status"></div><div id="tip" hidden></div>
+<div id="toast" role="status"></div><div id="tip" aria-hidden="true" hidden></div>
 <script id="payload" type="application/octet-stream">@DATA@</script>
 <!-- @LICENSE@ -->
 <script>const icons=@ICONS@;

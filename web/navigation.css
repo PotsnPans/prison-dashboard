@@ -1,0 +1,14 @@
+#drawerClose{display:none}
+#sidebar button.stamp:hover{text-decoration:underline}
+#main:focus{outline:none}
+.chart[role=slider]:focus-visible{outline:2px solid var(--focus);outline-offset:4px;border-radius:6px}
+@media(max-width:760px){
+ body:has(#layout.open){overflow:hidden}
+ #drawerClose{display:inline-flex;margin-left:auto}
+ #sidebar .brand{padding:0 14px 0 20px}
+ #layout #sidebar[inert]{visibility:hidden;transition:transform .2s,visibility 0s .2s}
+ #sidebar #nav{overscroll-behavior:contain}
+}
+@media(prefers-reduced-motion:reduce){
+ #layout #sidebar,#layout #sidebar[inert],#layout .main{transition:none}
+}

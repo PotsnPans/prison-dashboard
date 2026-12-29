@@ -26,7 +26,15 @@ function peerScale(id,value,peers,med){
  <div class="between"><small>${fmt(id,low)}</small><small>${peers.length} peers · same function</small><small>${fmt(id,high)}</small></div></div>`;
 }
 // Method breaks apply to year comparisons and display periods. Keep the original rows in the source table.
-function comparable(id,a,b){
+function comparable(id,a,b,k=selected){
+ const [da,pa]=slot(id,a),[dbDate,pb]=slot(id,b);
+ if(id==='perf_attendance'){
+  // Annual financial years and short returns ending in March are different windows.
+  const window=p=>/^\d{4}[–-]\d{2}$/.test(p)?'April–March':p.replace(/\d{4}/g,'').trim().replaceAll('-','–');
+  if(window(pa)!==window(pb))return false
+ }
+ if(id.startsWith('perf_cost')&&Object.hasOwn(transitionCosts,k)&&da!==dbDate&&
+   Math.min(+da.slice(0,4),+dbDate.slice(0,4))<=2025&&Math.max(+da.slice(0,4),+dbDate.slice(0,4))>=2025)return false;
  const cutoff=/^saf_(double_)?crowd(ed|ing)$/.test(id)?'2025-03-31':
    /^(perf_keywork(_rating|_target)?|perf_force)$/.test(id)?'2026-03-31':'';
  if(!cutoff)return true;

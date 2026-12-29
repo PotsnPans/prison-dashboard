@@ -40,7 +40,7 @@ function costAnalysis(){
   const annual=num(q.old?.[1])&&q.old[1]>0&&q.amount>0?`<small>${changeLabel(q.total,q.amount,q.old[1])} since ${period(q.total,q.old)}</small>`:'';
   return `<div class="acUnit">${costFigure(q.total,q.r,`<span>${costIds[b][0]}</span><b>${q.count?.[1]===0?'No population base':fmt(q.total,q.amount)}</b>${annual}`,'acUnitValue')}${base}${q.sub?costFigure(q.direct,q.sub,'<span>Direct costs only</span><b>'+fmt(q.direct,q.part)+'</b>','acLine acDenom'):''}</div>`;
  }).join('');
- const cards=`<div class="acPair"><section class="panel">${miniHead('Annual expenditure',p)}
+ const cards=`<div class="acPair"><section class="panel">${miniHead(pastReturn(total)?'Historical expenditure':'Annual expenditure',p)}
  ${costFigure(total,r,`<strong>${fmt(total,amount)}</strong>${change}`,'acTotal')}${split}
  <p class="note">Allocated costs are the difference between overall and direct spending. All amounts are in cash terms.</p></section>
  ${unitCards?`<section class="panel">${miniHead('How unit costs are calculated',p)}${unitCards}<p class="note">The same spending is divided by people or by places. These figures use annual cost returns.</p></section>`:''}</div>`;

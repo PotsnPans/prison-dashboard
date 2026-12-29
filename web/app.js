@@ -6,8 +6,9 @@ const dateText=d=>d?new Date(d+'T12:00:00Z').toLocaleDateString('en-GB',{day:'nu
 const navGroups=[
 ['Workspace',['overview','Overview','LayoutDashboard'],['national','England & Wales','Scale'],['directory','Establishments','Building2'],['compare','Compare sites','GitCompareArrows'],['highlights','Highlights','Star']],
 ['Analysis',['population','Population','Users','Population'],['safety','Safety & security','ShieldCheck','Safety','Security'],['workforce','Workforce','BriefcaseBusiness','Workforce'],['performance','Performance','ChartNoAxesCombined','Performance','Measure ratings','Targets','Context','Prison life','Youth custody'],['outcomes','Learning & release','GraduationCap','Education','Outcomes','Programmes'],['cost','Costs','PoundSterling','Costs'],['inspections','Inspection scores','ClipboardCheck','Inspections'],['reports','Inspection reports','FileText'],['survey','Prisoner surveys','MessageSquareText'],['health','Healthcare','HeartPulse']],
-['Explore',['all','All measures','Table2'],['sources','Site sources','Database'],['library','Full catalogue','LibraryBig']]];
+['Explore',['all','All measures','Table2'],['sources','Site sources','Database'],['library','Full catalogue','LibraryBig'],['freshness','Data updates','History']]];
 const navs=navGroups.flatMap(a=>a.slice(1)), pages=Object.fromEntries(navs.map(n=>[n[0],n]));
+const estatePages=['directory','library','national','freshness'];
 const prettify=k=>A[k]?.name||k;
 function full(k){let s=A[k];if(!s)return '';if(s.kind!=='Current')return s.name;return (s.designation==='Young Offender Institution'?'HMYOI ':'HMP ')+s.name.replace(' (YCS)','').replace('Hollesley - The Bay','Hollesley Bay').replace('Hollesley - Warren Hill','Warren Hill')}
 function sector(s){return s.operator==='PSP'?'Public sector':s.operator?'Private · '+s.operator:s.kind+' reporting unit'}
@@ -31,13 +32,13 @@ function fmt(id,v,compact=false){
  return number(v,2)+(compact||['count','rank','text','score','number','date'].includes(u)||!u?'':' '+esc(u));
 }
 function code(id,v){if(v==null)return 'Missing';if(!num(v)&&emptySymbols[v])return emptySymbols[v]+' ('+esc(v)+')';return fmt(id,v)}
-const rows=(id,k=selected)=>B[k]?.[id]||[], slot=(id,r)=>r?M[id].slots[r[0]]:[],last=(id,k=selected)=>rows(id,k).at(-1);
+const rows=(id,k=selected)=>B[k]?.[id]||[], slot=(id,r)=>r?(r.sourceSlot||M[id].slots[r[0]]):[],last=(id,k=selected)=>rows(id,k).at(-1);
 // A management change can yield two part-year observations with the same date.
 function handover(id,r,k){
  return id.startsWith('perf_cost')&&['birmingham','northumberland'].includes(k)&&rows(id,k).some(q=>q!==r&&slot(id,q)[0]===slot(id,r)[0])
 }
 function points(id,k=selected){return rows(id,k).map(r=>[slot(id,r)[0],num(r[1])&&!handover(id,r,k)?r[1]:null,slot(id,r)[1]])}
-function previous(id,r,k=selected){if(!r||['date','text','rating','rank'].includes(M[id].unit))return;const d=slot(id,r)[0],prev=(+d.slice(0,4)-1)+d.slice(4,7);if(handover(id,r,k))return;return rows(id,k).findLast(q=>slot(id,q)[0].slice(0,7)===prev&&comparable(id,q,r)&&!handover(id,q,k))}
+function previous(id,r,k=selected){if(!r||['date','text','rating','rank'].includes(M[id].unit))return;const d=slot(id,r)[0],prev=(+d.slice(0,4)-1)+d.slice(4,7);if(handover(id,r,k))return;return rows(id,k).findLast(q=>slot(id,q)[0].slice(0,7)===prev&&comparable(id,q,r,k)&&!handover(id,q,k))}
 function delta(id,n,old,tone=false){if(!num(n)||!num(old))return '<span class="muted">—</span>';let v=+(n-old).toFixed(2),u=M[id].unit,sign=v>0?'+':v<0?'−':'',suffix=u==='%'?' pp':'';
 return `<span title="Change in published values" class="delta ${tone&&v?(v>0?'up':'down'):''}">${v?ico(v>0?'ArrowUpRight':'ArrowDownRight'):ico('Minus')}${v?sign+(u==='£'?'£':'')+number(Math.abs(v),2)+suffix:'No change'}</span>`}
 const pageSize=30;
@@ -58,7 +59,7 @@ function jointNote(){
 function header(){
  $('nav').innerHTML=navGroups.map(g=>'<div class="navhead">'+g[0]+'</div>'+g.slice(1).filter(n=>n[0]!=='national'||db.national).map(([k,n,i])=>btn('go','<span>'+n+'</span>',i,'navitem'+(view===k?' active':''),k,n)).join('')).join('');
  $('nav').querySelector('.active')?.setAttribute('aria-current','page');
- $('bottom').innerHTML=btn('about','<span>About the data</span>','CircleHelp','navitem','','About the data')+'<div class="stamp">'+checkLabel()+'</div>';
+ $('bottom').innerHTML=btn('about','<span>About the data</span>','CircleHelp','navitem','','About the data')+btn('go',checkLabel(),'','stamp','freshness');
  let dark=document.documentElement.dataset.theme==='dark';
  $('header').innerHTML=`<div class="flex crumb">${iconbtn('mobile','Menu','Open menu')}<b class="navWord">Debriefed</b><span>Prison data</span>${ico('ChevronRight')}<strong>${pages[view][1]}</strong></div><div class="tools">${btn('find','<span>Find an establishment</span><kbd>/</kbd>','Search','find','','Find an establishment')}${iconbtn('theme',dark?'Sun':'Moon',dark?'Use light theme':'Use dark theme')}${btn('export','<span>Export CSV</span>','Download','btn','','Export this view as CSV')}</div>`;
  $('header').querySelector('[data-act=mobile]').classList.add('mobile');
@@ -72,10 +73,11 @@ function updateCollapse(){
  toggle.title=pinned?'Unpin navigation':'Pin navigation';
  toggle.setAttribute('aria-label',toggle.title);
  toggle.setAttribute('aria-pressed',String(pinned));
+ syncDrawer();
 }
 function chart(id,names,selection,modal=false){
  let i=graphDefs.push({id,names,selection,modal})-1;
- return `<div class="chart" tabindex="0" role="img" aria-label="${esc(names.map(s=>s[1]).join(' and '))} over time. Use arrow keys to inspect points." data-graph="${i}"></div>`;
+ return `<div class="chart" tabindex="0" aria-label="${esc(names.map(s=>s[1]).join(' and '))} over time. Use arrow keys to inspect periods, Home for first or End for latest." data-graph="${i}"></div>`;
 }
 function segment(v,action='range'){return '<div class="segment">'+['1Y','3Y','5Y','All'].map(k=>btn(action,k,'',k===v?'on':'',k)).join('')+'</div>'}
 function legend(names){return '<div class="legend">'+names.map((s,i)=>'<span><i class="'+(i?'dash':'')+'"></i>'+esc(s[1])+'</span>').join('')+'</div>'}
@@ -91,7 +93,7 @@ function plot(el){
  if(since&&selection!=='All'){since.setUTCDate(1);since.setUTCMonth(since.getUTCMonth()-parseInt(selection)*12+1)}
  let ds=end?dates.filter(d=>selection==='All'||d>=since.toISOString().slice(0,10)):[],maps=sources.map(a=>new Map(a.map(p=>[p[0],p])));
  const vals=maps.flatMap(m=>ds.map(d=>m.get(d)?.[1]).filter(num));
- if(!vals.length){el.innerHTML=noData('No numeric observations for this period','Choose another period or check the source table.');el.onpointermove=null;el.onkeydown=null;return}
+ if(!vals.length){el.innerHTML=noData('No numeric observations for this period','Choose another period or check the source table.');el.removeAttribute('tabindex');el.removeAttribute('aria-label');return}
  let lo=Math.min(...vals),hi=Math.max(...vals),spread=(hi-lo)||Math.max(hi*.12,1),steps=4;
  const inc=(spread*1.08)/steps,pow=Math.pow(10,Math.floor(Math.log10(inc))),step=[1,1.5,2,2.5,3,4,5,6,8,10].map(u=>u*pow).find(v=>v>=inc)||inc;
  let min=Math.floor((lo-spread*.06)/step)*step,max=Math.ceil((hi+spread*.06)/step)*step;
@@ -122,8 +124,19 @@ function plot(el){
  for(const [ix,p] of c.entries())if(ds.length<16||ix===c.length-1)out+=`<circle cx="${p[0]}" cy="${p[1]}" r="${ix===c.length-1?4:2.9}" fill="${colors[j]}" stroke="var(--surface)" stroke-width="1.5"/>`}
  });
  el.innerHTML=out+'<g class="cursor"></g></svg>';
- let pos=ds.length-1;
- function focus(i){pos=i;const d=ds[i],tip=$('tip'),box=el.getBoundingClientRect();
+ // Give keyboard and screen reader users the same period and values as the pointer tooltip.
+ let pos=cfg.position??ds.length-1;
+ el.setAttribute('role','slider');
+ el.setAttribute('aria-valuemin','1');el.setAttribute('aria-valuemax',String(ds.length));
+ function readout(i){
+  const d=ds[i],values=maps.map((m,j)=>{
+   const v=m.get(d)?.[1];
+   return names[j][1]+' '+(num(v)?readable(fmt(names[j][0],v)):'no reading')
+  });
+  el.setAttribute('aria-valuenow',String(i+1));
+  el.setAttribute('aria-valuetext',[dateText(d),...values].join(' · '))
+ }
+ function focus(i){cfg.position=pos=i;readout(i);const d=ds[i],tip=$('tip'),box=el.getBoundingClientRect();
  if(el.closest('dialog'))$('dialog').append(tip);else document.body.append(tip);
  let line=`<path d="M${xs[i]} ${T}V${Z}" stroke="var(--muted)" stroke-dasharray="3 3"/>`;
  let inner='<b>'+dateText(d)+'</b>';
@@ -133,8 +146,14 @@ function plot(el){
  tip.style.left=Math.max(8,tx)+'px';tip.style.top=Math.max(10,Math.min(innerHeight-tip.offsetHeight-8,box.top+10))+'px';
  }
  el.onpointermove=e=>{let xx=e.clientX-el.getBoundingClientRect().left;focus(xs.reduce((a,v,i)=>Math.abs(xx-v)<Math.abs(xx-xs[a])?i:a,0))};
- el.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();focus(Math.max(0,Math.min(ds.length-1,pos+(e.key==='ArrowRight'?1:-1))))}};
- el.onblur=el.onpointerleave=hideTip;
+ el.onkeydown=e=>{
+  const next={ArrowLeft:pos-1,ArrowDown:pos-1,ArrowRight:pos+1,ArrowUp:pos+1,Home:0,End:ds.length-1};
+  if(Object.hasOwn(next,e.key)){e.preventDefault();focus(Math.max(0,Math.min(ds.length-1,next[e.key])))}
+ };
+ el.onfocus=()=>focus(pos);
+ el.onblur=hideTip;
+ el.onpointerleave=()=>{if(!el.matches(':focus-visible'))hideTip()};
+ if(el.matches(':focus-visible'))focus(pos);else readout(pos);
 }
 function hideTip(){$('tip').hidden=true;document.querySelectorAll('.cursor').forEach(x=>x.innerHTML='')}
 
@@ -156,7 +175,7 @@ function paginate(arr,fn){
  return fn(arr.slice(page*pageSize,(page+1)*pageSize))+(pagesN<2?'':`<div class="pager">${number(page*pageSize+1)}–${number(Math.min((page+1)*pageSize,arr.length))} of ${number(arr.length)} <button class="icon" data-act="back" ${page===0?'disabled':''} aria-label="Previous page">${ico('ArrowLeft')}</button><button class="icon" data-act="more" ${page+1>=pagesN?'disabled':''} aria-label="Next page">${ico('ArrowRight')}</button></div>`)
 }
 function filtered(){
- const box=$('results');if(!box)return;
+ const box=$('results');if(!box||view==='freshness')return;
  if(view==='national'){nationalRows();return}
  if(view==='directory'){siteDirectoryRows();return}
  if(view==='survey'){evidenceSurveyRows();return}
@@ -188,7 +207,7 @@ function showModal(title,body,small=false){
 }
 function peerContext(id,r){
  const m=M[id],site=A[selected];
- if(!num(r?.[1])||site.kind!=='Current'||!site.cohort||id.startsWith('reoff_')||handover(id,r,selected)||['rating','rank','score','text','date'].includes(m.unit))return '';
+ if(!num(r?.[1])||site.kind!=='Current'||!site.cohort||id.startsWith('reoff_')||id.startsWith('op_')||/^wf_(survey|hmip)_/.test(id)||handover(id,r,selected)||['rating','rank','score','text','date'].includes(m.unit))return '';
  const group=k=>(A[k].cohort||'').toLowerCase().split(/, | & /).sort().join(' ');
  const peers=[];
  for(const k of Object.keys(A)){
@@ -234,27 +253,31 @@ function exportCSV(array,label){
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=label+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
 }
 function syncButton(){let b=$('header').querySelector('[data-act=export]');b.disabled=rowsExport.length<2;b.title=b.disabled?'No matching data to export':'Export '+number(rowsExport.length-1)+' rows as CSV'}
-function render(){
+function render(route){
  hideTip();graphDefs=[];header();rowsExport=[];
- document.title=(['directory','library','national'].includes(view)?pages[view][1]:full(selected)+' · '+pages[view][1])+' | Debriefed';
- $('main').innerHTML=({overview,national,highlights,directory:siteDirectory,compare:siteComparison,survey:evidenceSurvey,sources,library:sources,health:evidenceHealth,reports:evidenceReports}[view]||topic)();
+ document.title=(estatePages.includes(view)?pages[view][1]:full(selected)+' · '+pages[view][1])+' | Debriefed';
+ $('main').innerHTML=({overview,national,highlights,directory:siteDirectory,compare:siteComparison,survey:evidenceSurvey,sources,library:sources,freshness:freshnessPage,health:evidenceHealth,reports:evidenceReports}[view]||topic)();
+ if(route)navInputs(route);
  filtered();syncButton();updateStars();redraw();
 }
-function go(v='overview',comparisonPeriod=null){
+function go(v='overview',comparisonPeriod=null,route=null){
  if(!Object.hasOwn(pages,v))return;
- if(v==='compare'&&view!=='compare'){cmCoverage='all';cmDisplay='values';cmPeriodIndex=comparisonPeriod}
-  if(v==='national'&&!db.national)v='overview';
+ if(v==='compare'&&(view!=='compare'||route)){cmCoverage='all';cmDisplay='values';cmPeriodIndex=comparisonPeriod}
+ if(v==='national'&&!db.national)v='overview';
  if($('dialog').open)$('dialog').close();
  overviewSet='core';costBasis='overall';page=0;scope='Current';order='';term='';filter='';report=0;view=v;range='3Y';$('layout').classList.remove('open');
+ navSection='';
+ if(route)navOptions(route);
  if(compare===selected)compare=selected==='brixton'?'wandsworth':'brixton';
  set('site',selected);set('compare',compare);
- render();window.scrollTo(0,0);
+ render(route);window.scrollTo(0,0);
  const active=$('nav').querySelector('.active');
  if(active){const box=$('nav').getBoundingClientRect(),a=active.getBoundingClientRect();if(a.bottom>box.bottom)$('nav').scrollTop+=a.bottom-box.bottom+8;else if(a.top<box.top)$('nav').scrollTop-=box.top-a.top+24}
+ if(!route){$('main').focus({preventScroll:true});navRecord()}
 }
 function click(act,v){
  if(act.startsWith('cm')){cmAction(act,v);return}
- if(['stFilter','stMore','stExport'].includes(act)){stAction(act,v);return}
+ if(['stFilter','stMore','stExport','stCopy'].includes(act)){stAction(act,v);return}
  if(act==='stJump'){stJump();return}
  switch(act){
  case 'evPatientExport':evPatientExport(+v);break;
@@ -265,25 +288,30 @@ function click(act,v){
  case 'copy':copyHighlights();break;
  case 'showSet':overviewSet=v;render();break;
  case 'collapse':navPinned=!navPinned;set('pinNav',navPinned?'yes':'no');updateCollapse();break;
- case 'mobile':$('layout').classList.add('open');break;
- case 'close-menu':$('layout').classList.remove('open');break;
- case 'theme':{let h=document.documentElement;h.dataset.theme=h.dataset.theme==='dark'?'light':'dark';set('theme',h.dataset.theme);header();updateStars();break}
+ case 'mobile':toggleDrawer(true);break;
+ case 'close-menu':toggleDrawer(false);break;
+ case 'theme':{let h=document.documentElement;h.dataset.theme=h.dataset.theme==='dark'?'light':'dark';set('theme',h.dataset.theme);header();updateStars();syncButton();$('header').querySelector('[data-act=theme]').focus({preventScroll:true});break}
  case 'go':go(v);break;
  case 'close':$('dialog').close();break;
  case 'detail':modalRange='All';detail(v);break;
  case 'find':case 'findOther':if(view==='compare')editComparisonSites();else find(act);break;
- case 'pick':if(placeMode==='findOther'){compare=v;go('compare')}else{selected=v;go(['directory','library','national'].includes(view)?'overview':view)}break;
+ case 'pick':if(placeMode==='findOther'){compare=v;go('compare')}else{selected=v;go(estatePages.includes(view)?'overview':view)}break;
  case 'switch':selected=v;go();break;
+ case 'jointDetail':{
+  const [unit,id]=v.split('|');
+  if(!A[unit]||!last(id,unit))break;
+  selected=unit;go(id.startsWith('perf_cost')?'cost':'workforce');modalRange='All';detail(id);break
+ }
  case 'profile':profile();break;
  case 'peer':cmOpenResult(detailKey,v);break;
  case 'compareResult':cmOpenResult(v);break;
  case 'nationalItem':{const el=$('nat-'+v).querySelector('details');el.open=true;el.scrollIntoView({block:'start'});el.querySelector('summary').focus({preventScroll:true});break}
- case 'about':about();break;
- case 'range':range=v;render();break;
+ case 'about':if($('layout').classList.contains('open'))toggleDrawer(false);about();break;
+ case 'range':range=v;render(new URLSearchParams(location.hash.slice(1)));break;
  case 'detailRange':modalRange=v;detail(detailKey);break;
 
 
- case 'export':exportCSV(rowsExport,view==='national'?'england-and-wales':view==='directory'?'establishments':view==='library'?'prison-catalogue':selected+'-'+view+(view==='compare'?'-'+cmSelection.length+'-sites':''));break;
+ case 'export':exportCSV(rowsExport,view==='national'?'england-and-wales':view==='directory'?'establishments':view==='library'?'prison-catalogue':view==='freshness'?'prison-data-updates':selected+'-'+view+(view==='compare'?'-'+cmSelection.length+'-sites':''));break;
  case 'exportDetail':exportCSV(modalExport,selected+'-'+detailKey);break;
  case 'more':case 'back':page+=act==='more'?1:-1;filtered();$('results').scrollIntoView({block:'start'});break;
  }
@@ -294,8 +322,8 @@ async function init(){
  db=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
  if($('checks'))db.checks=JSON.parse($('checks').textContent);
  $('payload').remove(); A=db.sites;M=db.metrics;F=db.files;B=db.series;
- selected=A[get('site')]?get('site'):'wandsworth';compare=A[get('compare')]?get('compare'):'brixton';
- const start=new URLSearchParams(location.search);if(Object.hasOwn(A,start.get('site')))selected=start.get('site');
+ canonicalPeriods();
+ selected=Object.hasOwn(A,get('site'))?get('site'):'wandsworth';compare=Object.hasOwn(A,get('compare'))?get('compare'):'brixton';
  document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(t&&!t.disabled)click(t.dataset.act,t.dataset.v)});
  document.addEventListener('input',e=>{if(e.target.id==='siteQuery')showSites();else if(e.target.id==='query'){term=e.target.value;page=0;filtered();syncButton()}});
  document.addEventListener('change',e=>{let id=e.target.id,v=e.target.value;if(id==='siteScope'){showSites();return}
@@ -306,8 +334,9 @@ async function init(){
  if(view==='compare'&&id==='sort'){range='All';render()}else{filtered();syncButton()}
  });
  document.addEventListener('keydown',e=>{
+ if($('layout').classList.contains('open')){drawerKey(e);return}
  if(e.key==='Escape'){
-  $('layout').classList.remove('open');hideTip();
+  hideTip();
   if($('sidebar').contains(document.activeElement))$('header').querySelector('[data-act=find]')?.focus({preventScroll:true})
  }
  if($('dialog').open&&$('siteQuery')){
@@ -321,9 +350,7 @@ async function init(){
  $('dialog').addEventListener('click',e=>{if(e.target===$('dialog'))$('dialog').close()});
  $('dialog').addEventListener('close',()=>{if($('dialog').open)return;$('modal').replaceChildren();if(view==='highlights')render();hideTip();document.body.append($('tip'));modalExport=[];redraw()});
  window.addEventListener('scroll',hideTip,{passive:true});window.addEventListener('resize',updateCollapse);
- const pageName=Object.hasOwn(pages,start.get('page'))?start.get('page'):'overview';
- go(pageName,pageName==='compare'?cmOpenLink():null)
- if(pageName==='overview'&&location.hash==='#strengths')stJump()
+ navStart()
 }
 // MODULES
 init().catch(e=>{console.error(e);$('main').innerHTML='<div class="panel">Unable to open the data. Use a current version of Chrome, Edge or Firefox. Reload the file to try again.</div>'});

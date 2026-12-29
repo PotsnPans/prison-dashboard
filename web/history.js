@@ -3,7 +3,7 @@ function cmHistory(id,t,keys){
  const m=M[id];
  if(!m?.slots?.[t]||!keys.length||t<1||id.startsWith('reoff_')||id.startsWith('wf_survey_')||cmEventLog(id)||
     ['rating','rank','text','date','score'].includes(m.unit)||['perf_hours','perf_attendance_pef'].includes(id))return '';
- const hasHistory=keys.some(k=>rows(id,k).some(r=>r[0]<t&&num(r[1])&&comparable(id,r,[t])&&!handover(id,r,k)));
+ const hasHistory=keys.some(k=>rows(id,k).some(r=>r[0]<t&&num(r[1])&&comparable(id,r,[t],k)&&!handover(id,r,k)));
  if(!hasHistory)return '';
  const config=esc(JSON.stringify([id,t,keys]));
  return `<details class="cmhPanel" data-cmh="${config}"><summary>${ico('ChevronRight')}<span>Historical comparison</span><small>Through ${esc(m.slots[t][1])}</small></summary><div class="cmhBody"></div></details>`;
@@ -12,12 +12,12 @@ function cmhMount(panel){
  const [id,t,keys]=JSON.parse(panel.dataset.cmh),m=M[id],body=panel.querySelector('.cmhBody');
  const slots=[];
  for(let j=0;j<=t;j++){
-  if(!comparable(id,[j],[t]))continue;
+  if(!comparable(id,[j],[t],null))continue;
   const [stamp,periodName]=m.slots[j],point=cmPeriod(id,j,keys);
   const annual=id==='saf_assault_rate'||id==='wf_sickness'||id.startsWith('saf_youth_');
   const label=(annual?'Year to ':'')+periodName;
   slots.push({stamp,label,day:Date.parse(stamp)/86400000,n:point.national.n,
-   values:[point.national.value,...point.records.map(r=>r.value)]});
+   values:[point.national.value,...point.records.map(r=>comparable(id,[j],[t],r.k)?r.value:null)]});
  }
  // Start the history when at least one selected site first has a reading.
  const first=slots.findIndex(s=>s.values.slice(1).some(num));

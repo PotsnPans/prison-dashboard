@@ -96,8 +96,9 @@ FIELDS = {'IRS - Assaults checks': 'irs_assaults',
 
 def extract(files, year, metrics, log):
     result = []
+    unmapped = []
 
-    def record(key, values, sheet, file='performance'):
+    def record(key, values, sheet, file='performance', ending=year):
         key = 'perf_' + key
         meta = metrics[key]
         assert values and not any('total' in k.lower() for k in values)
@@ -107,8 +108,12 @@ def extract(files, year, metrics, log):
                     assert 0 <= v <= 100, (key, v)
                 if meta['unit'] == 'rating':
                     assert v in (1, 2, 3, 4), (key, v)
-        row = dict(date=f'{year}-03-31', period=f'{year-1}–{year%100:02d}', source=files[file].name,
+        row = dict(date=f'{ending}-03-31', period=f'{ending-1}–{ending%100:02d}', source=files[file].name,
                    sheet=sheet, values=values)
+        if result and result[-1]['id'] == key:
+            assert result[-1]['series'][-1]['date'] < row['date']
+            result[-1]['series'].append(row)
+            return
         result.append({k: meta[k] for k in ('group','label','unit','note')} | dict(id=key, series=[row]))
 
     if 'programmes' in files:
@@ -124,11 +129,15 @@ def extract(files, year, metrics, log):
                 group = groups[table[3][i].split(' [')[0]]
             if i < len(table[4]) and table[4][i]:
                 kind = {'Completions':'', 'Milestones':'_milestones'}[table[4][i]]
-            if date == year:
+            if isinstance(date, int):
+                assert 2000 < date <= year
                 values = column(rows,i)
-                assert sum(v for v in values.values() if isinstance(v,(int,float))) == table[7][i]
-                record('programme_' + group + kind, values, '5_3', 'programmes')
-        assert len(result) == 6
+                # The historical totals can include retired units and withheld
+                # cells. Retain the estate reconciliation for the latest year.
+                if date == year:
+                    assert sum(v for v in values.values() if isinstance(v,(int,float))) == table[7][i]
+                record('programme_' + group + kind, values, '5_3', 'programmes', date)
+        assert len(result) == 6 and all(m['series'][-1]['date'] == f'{year}-03-31' for m in result)
         return result
 
     if 'costs' in files:
@@ -162,14 +171,19 @@ def extract(files, year, metrics, log):
             history = book['Table_4']
             ratings = column([r for r in history[5:] if r], history[4].index(fy))
             assert {k:v for k,v in ratings.items() if isinstance(v,int)} == values
-            record(field, ratings, 'Table_4')
+            for j, heading in enumerate(history[4]):
+                if not re.fullmatch(r'\d{4}/\d\d', str(heading)):
+                    continue
+                ending = int(heading[:4])+1
+                assert ending <= year and int(heading[-2:]) == ending % 100
+                record(field, column([r for r in history[5:] if r], j), 'Table_4', ending=ending)
         else:
             record(field, values, 'Table_1')
     seen = set()
     records = [r for r in indicators[5:] if r]
     for title in dict.fromkeys(r[2] for r in records):
         if title not in FIELDS:
-            log('New performance indicator needs mapping: ' + title)
+            unmapped.append('Annual indicator ' + str(title))
             continue
         key = FIELDS[title]
         seen.add(key)
@@ -178,6 +192,11 @@ def extract(files, year, metrics, log):
         for i, mode in enumerate(('', '_target', '_rating'), 3):
             meta = metrics.get('perf_' + key + mode)
             if not meta:
+                # Some outturns are ratings, repeated verbatim in the last column.
+                values = column(block, i)
+                if not mode or (any(isinstance(v,(int,float)) for v in values.values())
+                                and values != column(block, 3)):
+                    unmapped.append('Annual ' + (mode[1:] or 'outturn') + ' for ' + title)
                 continue
             values = column(block, i, meta['unit'])
             if not mode or any(isinstance(v,(int,float)) for v in values.values()):
@@ -190,6 +209,8 @@ def extract(files, year, metrics, log):
         key = 'date_' + re.sub('[^a-z0-9]+','_',title.lower()).strip('_')
         if 'perf_' + key in metrics:
             record(key, column([r for r in rows if r[2]==title],4), 'Table_3')
+        else:
+            unmapped.append('Assessment date for ' + title)
     assert 'Comparator' in book['Table_5'][4][0]
     peers = {r[0]:', '.join(n for n in r[1:] if n and n not in ('z','x')) for r in book['Table_5'][5:] if r}
     record('peers', peers, 'Table_5')
@@ -205,5 +226,9 @@ def extract(files, year, metrics, log):
             if label in mapping:
                 record(mapping[label], column(rows,i),'Table_1','ycs')
             else:
-                log('Youth indicator needs mapping: ' + label)
+                unmapped.append('Youth indicator ' + label)
+    if unmapped:
+        for title in unmapped:
+            log('Unmapped indicator: ' + title)
+        raise ValueError(f'{len(unmapped)} unmapped indicators. ' + ' · '.join(unmapped))
     return result

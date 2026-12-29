@@ -63,15 +63,21 @@ def releases():
                 yield month,title,page,urljoin(page,anchor.get('href'))
 
 def refresh(data,log):
-    latest=data['metrics']['population']['slots'][-1][0][:7]
+    slots=data['metrics']['population']['slots']
+    latest=slots[-1][0][:7]
+    dates={row[0][:7]:row[0] for row in slots}
+    known={f[7] for f in data['files']}
     candidates=sorted(set(releases()))
     assert candidates and candidates[-1][0]>=latest, 'Check monthly bulletin publication layout'
+    assert len({r[0] for r in candidates}) == len(candidates), 'Ambiguous monthly bulletin'
     for month,title,page,url in candidates:
-        if month < latest:
+        if month < latest and month in dates and url in known:
             continue
         assert url.lower().endswith('.ods'), 'Review new monthly file format'
         day,units,totals=parse(fetch(url))
         assert day.isoformat()[:7]==month
+        if month in dates and day.isoformat() != dates[month]:
+            raise ValueError(f'Monthly bulletin reference date changed for {month}')
         path='monthly/'+month+'.ods'
         source=[path,title,'','Population, capacity and projections','Monthly prison figures',page,'ods',url]
         specs=[]
@@ -81,6 +87,7 @@ def refresh(data,log):
                         values={k:v[i] for k,v in units.items()})
             specs.append(dict(id=key,group=m['group'],unit=m['unit'],series=[record]))
         ingest(data,specs,{path:source})
-        data['estate']=dict(date=day.isoformat(),units=len(units),baseline=totals[0],uncrowded=totals[1],
-                            capacity=totals[2],population=totals[3],url=url)
+        if month >= latest:
+            data['estate']=dict(date=day.isoformat(),units=len(units),baseline=totals[0],uncrowded=totals[1],
+                                capacity=totals[2],population=totals[3],url=url)
         log(f'Monthly bulletin {day}: {len(units)} units, {totals[3]} people reconciled')

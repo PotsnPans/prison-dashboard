@@ -59,6 +59,9 @@ def resolve(n):
     return ALIASES.get(re.sub('[^a-z0-9]', '', s))
 
 def mapped(raw, key, group):
+    if key.startswith('op_') and raw == 'Grendon (Grendon/Spring Hill)':
+        # These tables also publish a distinct Spring Hill row.
+        return 'grendon'
     k = resolve(raw)
     if k in ('parc', 'feltham'):
         adult = key.startswith('perf_') and not key.startswith(('perf_youth', 'perf_cost'))
@@ -70,71 +73,161 @@ def mapped(raw, key, group):
             return 'parcadult' if k == 'parc' else 'felthamb'
     return k
 
+def match_slot(slots, at_day, rows, row, files, asset):
+    """Match a reporting window. Never use the last row as a proxy for edition."""
+    same = [i for i in at_day if slots[i][1] == row['period']]
+    if not same:
+        if at_day:
+            raise ValueError(f"Period definition changed on {row['date']}: {row['period']}")
+        return None
+    if len(same) == 1:
+        return same[0]
+    exact = [i for i in same if files[slots[i][2]][7] == asset and slots[i][3] == row['sheet']]
+    if len(exact) == 1:
+        return exact[0]
+    # Some workforce returns keep individual prisons in a separate edition.
+    # Only replace an edition if its reporting units match unambiguously.
+    incoming = set(row['values'])
+    matching = [i for i in same if {point[2] for point in rows[i].values()} == incoming]
+    if len(matching) != 1:
+        raise ValueError(f"Ambiguous source editions for {row['period']} in {row['sheet']}")
+    return matching[0]
+
+
+def map_values(data, key, group, row, prior):
+    # Some names (e.g. Feltham) referred to a joint unit in earlier periods.
+    # Keep the established mapping for this period rather than applying today's.
+    original = {record[2]: k for k, record in prior.items()}
+    values, unknown = {}, set()
+    for raw, value in row['values'].items():
+        k = original.get(raw) or mapped(raw, key, group)
+        if k not in data['sites']:
+            if value not in (None, 'z'):
+                unknown.add(raw)
+            continue
+        if k in values:
+            if value in (None, 'z'):
+                continue
+            if values[k][0] not in (None, 'z', value):
+                raise ValueError(f'Ambiguous rows for {k} in {key}')
+        values[k] = (value, raw)
+    if unknown:
+        raise ValueError(f'Unmapped units for {key}: {sorted(unknown)[:5]}')
+    # A blank cell (e.g. retired units in the rolling safety tables) has no
+    # result to withdraw. Zero and suppression markers are published cells.
+    missing = {k for k in prior.keys() - values.keys() if prior[k][1] is not None}
+    if missing:
+        names = [data['sites'][k].get('name', k) for k in sorted(missing)[:5]]
+        raise ValueError(f"Possible withdrawal in {key}, {row['period']}. Missing units: {', '.join(names)}")
+    return values
+
+
 def ingest(data, measures, sources):
-    """Accept new periods and latest-period revisions. Keep history and joint units intact."""
-    files, series = data['files'], data['series']
-    added = 0
+    """Reconcile new and overlapping periods atomically, retaining the source of each revision."""
+    files = list(data['files'])
+    indices = {f[7]: i for i, f in enumerate(files)}
+    series = {site: fields.copy() for site, fields in data['series'].items()}
+    metrics = data['metrics'].copy()
+    changes, redactions = [], set()
+    accepted = 0
     for spec in measures:
         key = spec['id']
-        m = data['metrics'][key]
+        m = metrics[key]
         if m['unit'] != spec['unit'] or m['group'] != spec['group']:
             raise ValueError(f'{key} changed definition')
-        slots = m['slots']
-        for row in sorted(spec['series'], key=lambda x:x['date']):
+        slots = list(m['slots'])
+        by_day = {}
+        for i, slot in enumerate(slots):
+            by_day.setdefault(slot[0], []).append(i)
+        rows = [{} for _ in slots]
+        duplicates = set()
+        for k, fields in series.items():
+            for point in fields.get(key, []):
+                i = point[0]
+                if k in rows[i]:
+                    duplicates.add(i)
+                rows[i][k] = point
+        updated = {}
+        for row in sorted(spec['series'], key=lambda x: x['date']):
             day = row['date']
-            if slots and day < slots[-1][0]:
-                continue
             if date.fromisoformat(day) > date.today():
                 raise ValueError(f'Future observation for {key}')
-            revision = bool(slots and day == slots[-1][0])
-            mapped_rows = {}
-            unknown = set()
-            for raw, value in row['values'].items():
-                k = mapped(raw, key, m['group'])
-                if k not in data['sites']:
-                    if value not in (None,'z'):
-                        unknown.add(raw)
-                    continue
-                if k in mapped_rows:
-                    if value in (None,'z'):
-                        continue
-                    if mapped_rows[k][0] not in (None,'z',value):
-                        raise ValueError(f'Ambiguous rows for {k} in {key}')
-                mapped_rows[k] = (value,raw)
-            if unknown:
-                raise ValueError(f'Unmapped units for {key}: {sorted(unknown)[:5]}')
-            if not mapped_rows:
-                continue
-            if revision and row['period'] != slots[-1][1]:
-                raise ValueError(f'Period definition changed for {key}')
-            slot = len(slots)-int(revision)
-            old = {k:records[key][-1][1:] for k,records in series.items()
-                   if key in records and records[key][-1][0] == slot}
-            if revision and old.keys() - mapped_rows.keys():
-                raise ValueError(f'Revision for {key} drops existing units')
             file = list(sources[row['source']])
-            if len(file)==7:
+            if len(file) == 7:
                 file.append(file[5])
             check_url(file[5])
             check_url(file[7])
-            idx = next((i for i,f in enumerate(files) if f[7]==file[7]),None)
-            if idx is None:
-                idx = len(files)
+            matches = by_day.get(day, [])
+            i = match_slot(slots, matches, rows, row, files, file[7])
+            if i in duplicates or i in updated:
+                raise ValueError(f'Ambiguous prior or incoming rows for {key} on {day}')
+            prior = rows[i] if i is not None else {}
+            values = map_values(data, key, m['group'], row, prior)
+            if prior:
+                # An extra blank row for a retired site conveys no new result.
+                values = {k: pair for k, pair in values.items() if k in prior or pair[0] is not None}
+            if not values:
+                continue
+            if file[7] not in indices:
+                indices[file[7]] = len(files)
                 files.append(file)
-            item = [day,row['period'],idx,row['sheet']]
-            if revision:
-                slots[-1] = item
-            else:
+            idx = indices[file[7]]
+            item = [day, row['period'], idx, row['sheet']]
+            if i is None:
+                i = len(slots)
+                by_day.setdefault(day, []).append(i)
                 slots.append(item)
-            for k,(value,raw) in mapped_rows.items():
-                records = series.setdefault(k,{}).setdefault(key,[])
-                point = [slot,value,raw]
-                if k in old:
-                    records[-1] = point
-                else:
-                    records.append(point)
-            added += 1
-    return added
+                rows.append({})
+            else:
+                old_idx, sheet = slots[i][2:]
+                if all(k in prior and v == prior[k][1] for k,(v,_) in values.items()):
+                    continue  # A reprinted period is not a correction.
+                if file[2] and files[old_idx][2] and file[2] < files[old_idx][2]:
+                    raise ValueError(f'Older release would replace {key} on {day}')
+                if any(values.keys() & rows[j].keys() for j in matches if j != i):
+                    raise ValueError(f'Overlapping reporting units for {key} on {day}')
+                for k, (_, before, _) in prior.items():
+                    if k not in values:
+                        continue
+                    after = values[k][0]
+                    if before == after:
+                        continue
+                    withdrawn = type(before) in (int, float) and type(after) not in (int, float)
+                    if withdrawn:
+                        redactions.add((key, k, day))
+                    changes.append(dict(checked=date.today().isoformat(), metric=key, site=k,
+                                        day=day, period=row['period'], before=None if withdrawn else before,
+                                        after=after, withdrawn=withdrawn, priorSource=old_idx, priorSheet=sheet,
+                                        source=idx, sheet=row['sheet']))
+                slots[i] = item
+            updated[i] = values
+            accepted += 1
+        if not updated:
+            continue
+        # Reindex on insertions into history, without mutating a prior snapshot.
+        order = sorted(range(len(slots)), key=lambda t: slots[t][0])
+        mapping = {t: i for i, t in enumerate(order)}
+        metrics[key] = m | {'slots': [slots[i] for i in order]}
+        points = {}
+        for k, fields in series.items():
+            if key in fields:
+                points[k] = [[mapping[t], v, raw] for t,v,raw in fields[key] if t not in updated]
+        for i, values in updated.items():
+            for k, (v, raw) in values.items():
+                points.setdefault(k, []).append([mapping[i], v, raw])
+        for k, records in points.items():
+            series.setdefault(k, {})[key] = sorted(records, key=lambda p: p[0])
+    data.update(files=files, series=series, metrics=metrics)
+    if changes:
+        revisions = data.get('revisions', []) + changes
+        # A now-withheld value must not be recoverable from the revision table.
+        if redactions:
+            revisions = [r | {'before': None, 'after': None, 'redacted': True}
+                         if (r['metric'], r['site'], r['day']) in redactions and not r['withdrawn'] else r
+                         for r in revisions]
+        data['revisions'] = revisions
+    return accepted
+
 
 CHECKS = re.compile(r'<script id="checks" type="application/json">([^<]*)</script>')
 
@@ -146,7 +239,7 @@ def decode(doc):
 
 def encode(doc,data):
     # Keep run dates separate so a routine check leaves the large compressed file block unchanged.
-    stamp = '<script id="checks" type="application/json">'+json.dumps(data['checks'])+'</script>'
+    stamp = '<script id="checks" type="application/json">'+json.dumps(data['checks']).replace('<','\\u003c')+'</script>'
     doc = CHECKS.sub('',doc)
     doc = doc.replace('<script id="payload"',stamp+'<script id="payload"')
     raw = json.dumps({k:v for k,v in data.items() if k!='checks'},ensure_ascii=False,allow_nan=False,separators=(',',':')).encode()
@@ -170,6 +263,53 @@ def validate(data):
         assert k in data['sites'] and all(0<=x['source']<len(data['files']) for x in items)
     for k in data['reports']:
         assert k in data['sites']
+    for row in data.get('revisions', []):
+        assert row['metric'] in data['metrics'] and row['site'] in data['sites']
+        assert all(0 <= row[key] < len(data['files']) for key in ('source', 'priorSource'))
+        assert not row['withdrawn'] or row['before'] is None
+        assert not row.get('redacted') or (row['before'] is None and row['after'] is None)
+
+def public_warning(message):
+    """Keep the review description useful, without publishing local paths or tracebacks."""
+    text = ' '.join(str(message).split())
+    if not text or re.search(r'[a-zA-Z]:[\\/]|(?:^|[\s\'"])/(?:home|tmp|Users|var)/', text):
+        return 'The source could not be validated. Check the refresh log.'
+    return text[:360]
+
+
+def record_check(previous, candidate, name, warnings, today):
+    """Record successful checks independently from the last actual data change."""
+    status = dict(previous.get('checks', {}).get(name, {}))
+    status.update(attempt=today, ok=not warnings, warnings=list(dict.fromkeys(map(public_warning, warnings))))
+    status.setdefault('date', None)
+    if not warnings:
+        status['date'] = today
+    if candidate is not previous:
+        changes = {}
+        files = list(range(len(previous['files']), len(candidate['files'])))
+        if files:
+            changes['files'] = files
+        rows = candidate.get('revisions', [])[len(previous.get('revisions', [])):]
+        if rows:
+            changes.update(revised=len(rows), withdrawn=sum(row['withdrawn'] for row in rows))
+        for label, field in [('national', 'national'), ('reports', 'reports'),
+                             ('surveys', 'surveys'), ('care', 'health')]:
+            old, new = previous.get(field, {}), candidate.get(field, {})
+            if old != new:
+                changes[label] = sum(old.get(k) != new.get(k) for k in old.keys() | new.keys())
+        if previous.get('healthDate') != candidate.get('healthDate'):
+            changes['directory'] = candidate['healthDate']
+        if previous['metrics'] != candidate['metrics'] or previous['series'] != candidate['series']:
+            def totals(data):
+                return (sum(len(m['slots']) for m in data['metrics'].values()),
+                        sum(len(r) for fields in data['series'].values() for r in fields.values()))
+            old_periods, old_records = totals(previous)
+            periods, records = totals(candidate)
+            changes.update(periods=periods - old_periods, records=records - old_records)
+        if changes:
+            status.update(changed=today, changes=changes)
+    candidate.setdefault('checks', {})[name] = status
+
 
 def main():
     if not __debug__:
@@ -181,23 +321,24 @@ def main():
     for name,module in [('Monthly population','monthly'),('National figures','national'),
                         ('HMPPS statistics','moj_stats'),('Inspection reports and surveys','inspections'),
                         ('Inspection scores, staff survey and attendance','extra'),
-                        ('Proven reoffending','reoffending'),('CQC care directory','care')]:
+                        ('Proven reoffending','reoffending'),('CQC care directory','care'),
+                        ('Population groups and releases','operational')]:
         if sys.argv[1:] and module not in sys.argv[1:]:
             continue
         print('Checking',name,flush=True)
         try:
             candidate = copy.deepcopy(data)
-            warnings = __import__(module).refresh(candidate,print)
+            warnings = __import__(module).refresh(candidate,print) or []
             validate(candidate)
-            candidate['checks'][name] = {'date':date.today().isoformat(),'ok':True}
+            record_check(data, candidate, name, warnings, date.today().isoformat())
             if warnings:
                 failures.append(name)
-                candidate['checks'][name] = {'date':data['checks'].get(name,{}).get('date'),'ok':False}
             data = candidate
-        except Exception:
+        except Exception as exc:
             traceback.print_exc()
             failures.append(name)
-            data['checks'][name] = {'date':data['checks'].get(name,{}).get('date'),'ok':False}
+            warning = str(exc) if isinstance(exc, ValueError) else f'{type(exc).__name__}. Check the refresh log.'
+            record_check(data, data, name, [warning], date.today().isoformat())
             print('::warning::Kept previously validated data for '+name)
     validate(data)
     new = encode(doc,data)
