@@ -63,6 +63,7 @@ function navURL(includeDetail=true){
  main.set('page',view);
  if(!comparing)main.set('site',selected);
  if(!comparing)navFilters(p);
+ if(view==='explore')dxSerialize(p);
  if(navSection)p.set('section',navSection);
  if(range!=='3Y')p.set('range',range);
  if($('measureBrowser'))p.set('layout',measureMode);
@@ -101,7 +102,7 @@ function navURL(includeDetail=true){
 // Restore values that affect the page structure before it renders.
 function navOptions(p){
  if(navRanges.includes(p.get('range')))range=p.get('range');
- if(['visual','table'].includes(p.get('layout')))measureMode=p.get('layout');
+ if(['visual','table','trends'].includes(p.get('layout')))measureMode=p.get('layout');
  if(view==='cost'&&Object.hasOwn(costIds,p.get('basis')))costBasis=p.get('basis');
  if(view==='survey')report=Math.max(0,navSurveyIndex(p.get('report')));
  if(view!=='compare'){
@@ -187,6 +188,8 @@ function navRestore(event){
   if(Object.hasOwn(A,site))selected=site;
   go(Object.hasOwn(pages,name)?name:'overview',name==='compare'?cmOpenLink():null,p);
   const section=p.has('strengths')?'strengths':p.get('section');
+  if(section?.startsWith('jump-'))dxJump(section);
+  if(view==='national'&&section?.startsWith('nat-')&&$(section)?.querySelector('details'))click('nationalItem',section.slice(4));
   if(['strengths','measureBrowser','cmMatrix','cmFocus','cmTrajectory'].includes(section)&&$(section)){
    navSection=section;
    if(section==='strengths')stJump();else $(section).scrollIntoView({block:'start'})
@@ -212,16 +215,24 @@ function navStart(){
   navTyping=false;
   if(['stJump','stFilter','stMore'].includes(act))navSection='strengths';
   if(act==='jumpMeasures')navSection='measureBrowser';
+  if(view==='national'&&['dxNational','nationalItem'].includes(act))navSection='nat-'+e.target.closest('[data-act]').dataset.v;
   if(act==='cmJump'||act==='cmDisplay')navSection='cmMatrix';
   if(['cmTop','cmMeasure','ctInspect','ctFocus'].includes(act))navSection='cmFocus';
   if(['ctView','ctBack','ctExpand','ctFold'].includes(act))navSection='cmTrajectory';
   if(['showSet','range','costBasis'].includes(act))navSection='';
   if(act!=='close')navRecord()
  });
+ document.addEventListener('toggle',e=>{
+  if(view!=='national'||!e.target.matches('.natItem')||!e.target.isConnected)return;
+  const key=e.target.parentElement.id;
+  if(e.target.open)navSection=key;else if(key===navSection)navSection='';
+  navRecord(true)
+ },true);
  window.addEventListener('change',e=>{
   const id=e.target.id;
   if(e.target.matches('select[data-custody]')){navSection=e.target.dataset.custody;navRecord();return}
   if(!id||id==='query'||$('dialog').open)return;
+  if(view==='national')navSection='';
   navTyping=false;
   if(['stScope','stYears','stPeers'].includes(id))navSection='strengths';
   if(view==='compare')navSection=['ctRank','ctYears','ctPeerMode'].includes(id)?'cmTrajectory':['cmCoverage','cmRule','filter'].includes(id)?'cmMatrix':'cmFocus';
@@ -230,6 +241,7 @@ function navStart(){
  });
  window.addEventListener('input',e=>{
   if(e.target.id!=='query')return;
+  if(view==='national')navSection='';
   if(view==='compare')navSection='cmMatrix';
   if($('measureBrowser'))navSection='measureBrowser';
   navRecord(navTyping);navTyping=true

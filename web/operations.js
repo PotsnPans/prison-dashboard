@@ -52,27 +52,32 @@ function operationsAnalysis(view,ids){
  }
  // Adjacent columns are individual source periods. The reference series supplies
  // the dates, with other series matched by date rather than row position.
- function matrix(spec,cols,title,icon,note){
+ function matrix(spec,cols,title,icon,note,eventLog=false){
   const base=spec[0][0];
+  // Sparse event logs omit empty cells. Use the release calendar so that
+  // adjacent columns are consecutive years, even for sites with gaps.
+  if(eventLog&&!spec.some(([id])=>rows(id).length))return '';
   const ref=rows(base);
   let end=ref.length-1;
   while(end>=0&&ref[end][1]==null)end--;
-  if(end<0)return '';
-  const range=ref.slice(Math.max(0,end+1-cols),end+1);
+  const range=eventLog?(M[base]?.slots||[]).map((s,i)=>[i]).slice(-cols):ref.slice(Math.max(0,end+1-cols),end+1);
+  if(!range.length)return '';
   const dates=range.map(r=>slot(base,r)[0]);
   const entries=spec.map(([id,label])=>{
    const data=new Map(rows(id).map(r=>[slot(id,r)[0],r[1]]));
    return [id,label,dates.map(day=>data.get(day))];
-  }).filter(([,label,vs])=>vs.some(v=>v!=null));
+  }).filter(([id,label,vs])=>vs.some(v=>v!=null)||(eventLog&&rows(id).length));
   if(!entries.some(([,label,vs])=>vs.some(num)))return '';
   const headings=range.map(r=>`<th scope="col">${period(base,r)}</th>`).join('');
   const lines=entries.map(([id,label,vs])=>{
    const peak=Math.max(1,...vs.filter(num));
-   const cells=vs.map(v=>`<td${num(v)&&v>=0?' style="--opIntensity:'+Math.round(3+33*v/peak)+'%"':''}>${num(v)?fmt(id,v):'<span title="Unavailable or withheld">—</span>'}</td>`).join('');
+   const empty=eventLog?'No published count':'Unavailable or withheld';
+   const cells=vs.map(v=>`<td${num(v)&&v>=0?' style="--opIntensity:'+Math.round(3+33*v/peak)+'%"':''}>${num(v)?fmt(id,v):'<span title="'+empty+'">—</span>'}</td>`).join('');
    return `<tr data-act="detail" data-v="${id}"><th scope="row">${drill(id,esc(label),'opName')}</th>${cells}</tr>`;
   }).join('');
   const table=`<div class="opScroll" tabindex="0" role="region" aria-label="${esc(title)}"><table class="opMatrix"><thead><tr><th scope="col">Measure</th>${headings}</tr></thead><tbody>${lines}</tbody></table></div>`;
-  return panel(title,icon,period(base,range[0])+(range.length>1?' – '+period(base,range.at(-1)):''),table,note+' Shading compares values within each row.'+(entries.some(([,label,vs])=>vs.some(v=>!num(v)))?' Dashes mean unavailable or withheld.':''));
+  const missing=eventLog?' A dash means no count was published. Zero cannot be assumed.':' Dashes mean unavailable or withheld.';
+  return panel(title,icon,period(base,range[0])+(range.length>1?' – '+period(base,range.at(-1)):''),table,note+' Shading compares values within each row.'+(entries.some(([,label,vs])=>vs.some(v=>!num(v)))?missing:''));
  }
  if(view==='population'){
   const base='baseline_cna',use='in_use_cna';
@@ -110,10 +115,31 @@ function operationsAnalysis(view,ids){
   const surveys=ids.filter(id=>id.startsWith('wf_survey_')&&M[id].unit==='%');
   const survey=latest(surveys);
   if(survey){
-   const repeats=!numeric(payroll)||(!plan&&!numeric(absence));
-   const responses=surveys.filter(id=>same(id,survey)&&(!repeats||!['wf_survey_morale','wf_survey_wellbeing','wf_survey_manager','wf_survey_priorities'].includes(id)));
-   const lines=responses.map(id=>drill(id,`<span>${esc(M[id].label)}</span><b>${shown(id)}</b><span class="opBar" aria-hidden="true"><i style="width:${value(id)}%"></i></span>`,'opRank'));
-   experience=panel('Staff experience','MessageSquareText','Published '+when(survey),extra(lines,5)+(same(survey,'wf_survey_morale_n')?line('wf_survey_morale_n','Responses to the morale question'):''),'HM Inspectorate of Prisons survey. Each bar uses the responses to that question.');
+   // Inspections are irregular. Match a single previous publication, never
+   // substitute an older survey for a missing question in that publication.
+   const current=slot(survey,last(survey));
+   const prior=rows(survey).findLast(r=>slot(survey,r)[0]<current[0]);
+   const before=slot(survey,prior);
+   const match=(id,s)=>s.length&&rows(id).find(r=>slot(id,r)[0]===s[0]&&slot(id,r)[2]===s[2]);
+   const repeats=!(numeric(payroll)||numeric('perf_resignation')||numeric('perf_sickness'))||(!plan&&!numeric(absence));
+   const responses=surveys.filter(id=>match(id,current)&&numeric(id)).map(id=>{
+    const then=match(id,before),old=then?.[1];
+    const paired=num(old)&&slot(id,then)[3]===slot(id,last(id))[3]&&comparable(id,then,last(id));
+    return {id,old,diff:paired?+(value(id)-old).toFixed(1):null};
+   });
+   const paired=responses.some(r=>num(r.diff));
+   const lines=responses.filter(({id})=>paired||!repeats||!['wf_survey_morale','wf_survey_wellbeing','wf_survey_manager','wf_survey_priorities'].includes(id))
+    .sort((a,b)=>(num(b.diff)?Math.abs(b.diff):-1)-(num(a.diff)?Math.abs(a.diff):-1))
+    .map(({id,old,diff})=>{
+     const marker=num(diff)?`<i class="opTick" style="left:clamp(0px,${old}%,100% - 2px)"></i>`:'';
+     const comparison=num(diff)?`Earlier ${fmt(id,old)} · ${diff?signed(diff)+' pp':'Unchanged'}`:'No matching earlier answer';
+     return drill(id,`<span>${esc(M[id].label)}</span><b>${shown(id)}</b><span class="opBar" aria-hidden="true"><i style="width:${value(id)}%"></i>${marker}</span>${paired?'<small>'+comparison+'</small>':''}`,'opRank opSurvey');
+    });
+   const n='wf_survey_morale_n',oldCount=match(n,before)?.[1];
+   const count=match(n,current)&&numeric(n)?line(n,'Responses to the morale question'+(paired&&num(oldCount)?' (earlier '+number(oldCount)+')':'')):'';
+   const key=paired?`<p class="opKey">Bar · ${when(survey)} &nbsp; Tick · ${period(survey,prior)}</p>`:'';
+   const note=paired?'Largest changes first, in percentage points (pp). HM Inspectorate of Prisons publication dates are shown. Respondents can differ by question and survey.':'HM Inspectorate of Prisons survey. Each bar uses the responses to that question.';
+   experience=panel('Staff experience','MessageSquareText',paired?'Survey changes':'Published '+when(survey),key+extra(lines,5)+count,note);
   }
   if(plan&&numeric(absence)){
    const other=[['wf_lost','Total working days lost'],['wf_average_staff','Average staff in post']].filter(([id])=>same(absence,id)).map(([id,label])=>line(id,label)).join('');
@@ -137,6 +163,7 @@ function operationsAnalysis(view,ids){
  const substances=ranked(drugs,'Substances found','ShieldAlert','Incidents by substance, ranked within the year. A find may involve more than one substance.');
  const items=matrix([['saf_phones','Mobile phones'],['saf_sims','SIM cards']],4,'Items recovered','Rows3','Each month counts individual items. A single find can include several items.');
  const disorder=ranked(['saf_barricades','saf_indiscipline','saf_hostage','saf_at_height'],'Order and control','Shield','Recorded incidents in the year to March. An absent category does not establish a zero count.');
+ const releases=matrix([['saf_rotl','All failures'],['saf_rotl_late','Late return'],['saf_rotl_return','Failure to return'],['saf_rotl_other','Other'],['saf_rotl_unknown','Unclassified'],['saf_rotl_offence','Involving an offence']],3,'Temporary release failures','CalendarDays','Counts include breaches of licence conditions. Offences can overlap other failures. Release volumes are unknown here, so counts alone cannot show the likelihood of failure.',true);
  const sep='saf_deaths_sep';
  const mortality=matrix([['saf_deaths','All causes'],['saf_self_inflicted','Self-inflicted'],['saf_natural','Natural causes']],4,'Deaths in custody','CalendarDays','Calendar years and selected causes. Figures may change after inquests. Small counts can vary sharply.');
  // Show this separately, and only for the latest published September period.
@@ -167,7 +194,7 @@ function operationsAnalysis(view,ids){
    'Levels describe the highest restraint technique used. The total also includes exceptional measures.');
   youth=group(use,harm)+group(time,restraint);
  }
- return adult+youth+group(security,substances)+group(disorder,items)+group(mortality,recent)||
+ return adult+youth+group(security,substances)+group(disorder,items)+group(mortality,recent,releases)||
   ranked(['saf_absconds','saf_rotl','saf_release_error','saf_escape_site'],'Custody and release incidents','Shield','Counts in the latest year with an entry. A gap does not establish a zero count.');
 }
 

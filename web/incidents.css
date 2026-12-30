@@ -1,0 +1,23 @@
+.incPanel .incPair{display:grid;justify-content:stretch;gap:5px;padding:10px 0}
+.incPanel .incPair:first-child,.incSeverity:first-child{padding-top:0}
+.incPair+.incPair,.incSeverity+.incSeverity{border-top:1px solid var(--line)}
+.incName,.incBase{display:flex;gap:4px 8px;flex-wrap:wrap;align-items:baseline}
+.incName{justify-content:space-between;font-size:15px;font-weight:620;line-height:1.45}
+.incName strong{font-size:14px;font-weight:650;color:var(--hi);font-variant-numeric:tabular-nums}
+.incReading{display:grid;grid-template-columns:9em minmax(0,1fr) minmax(6ch,auto);gap:10px;align-items:center;font-size:13px}
+.incReading small,.incBase{color:var(--quiet);font-size:13px}
+.incReading b{text-align:right;font-size:14px;font-weight:620;font-variant-numeric:tabular-nums}
+.incReading>i,.incShare{height:7px;border-radius:6px;background:var(--border);overflow:hidden}
+.incReading i i,.incShare i{display:block;height:100%;border-radius:inherit;background:var(--hi)}
+.incReading:last-child i i{background:var(--muted)}
+.incSeverity{display:grid;gap:11px;padding:17px 0}
+.incSeverity .incName{display:grid;grid-template-columns:minmax(0,1fr) max-content;align-items:baseline}
+.incSeverity .incName strong{font-size:18px}
+.incPanel .incBase .incSource{font-size:14px;display:inline;width:auto;color:var(--ink2);font-weight:560;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.incPanel .incBase .incSource:hover{color:var(--hi)}
+@container(max-width:365px){
+ .incReading{gap:5px;grid-template-columns:8.5em minmax(0,1fr) minmax(5ch,auto);font-size:12px}
+ .incReading small,.incReading b{font-size:12px}
+ .incSeverity .incName strong{font-size:15px}
+ .incName{font-size:14px}
+}

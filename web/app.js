@@ -4,7 +4,7 @@ const $=id=>document.getElementById(id),ico=n=>icons[n]||'', esc=v=>String(v??''
 const get=k=>{try{return localStorage.getItem('prisons.v1.'+k)}catch{return null}}, set=(k,v)=>{try{localStorage.setItem('prisons.v1.'+k,v)}catch{}};
 const dateText=d=>d?new Date(d+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}):'Date unavailable';
 const navGroups=[
-['Workspace',['overview','Overview','LayoutDashboard'],['national','England & Wales','Scale'],['directory','Establishments','Building2'],['compare','Compare sites','GitCompareArrows'],['highlights','Highlights','Star']],
+['Workspace',['overview','Overview','LayoutDashboard'],['explore','Find data','FileSearch'],['national','England & Wales','Scale'],['directory','Establishments','Building2'],['compare','Compare sites','GitCompareArrows'],['highlights','Highlights','Star']],
 ['Analysis',['population','Population','Users','Population'],['safety','Safety & security','ShieldCheck','Safety','Security'],['workforce','Workforce','BriefcaseBusiness','Workforce'],['performance','Performance','ChartNoAxesCombined','Performance','Measure ratings','Targets','Context','Prison life','Youth custody'],['outcomes','Learning & release','GraduationCap','Education','Outcomes','Programmes'],['cost','Costs','PoundSterling','Costs'],['inspections','Inspection scores','ClipboardCheck','Inspections'],['reports','Inspection reports','FileText'],['survey','Prisoner surveys','MessageSquareText'],['health','Healthcare','HeartPulse']],
 ['Explore',['all','All measures','Table2'],['sources','Site sources','Database'],['library','Full catalogue','LibraryBig'],['freshness','Data updates','History']]];
 const navs=navGroups.flatMap(a=>a.slice(1)), pages=Object.fromEntries(navs.map(n=>[n[0],n]));
@@ -20,18 +20,25 @@ const iconbtn=(a,i,title,v='')=>btn(a,'',i,'icon',v,title);
 const field=(id,placeholder,v='')=>`<label class="field">${ico('Search')}<input type="search" id="${id}" placeholder="${esc(placeholder)}" value="${esc(v)}" aria-label="${esc(placeholder)}" autocomplete="off"></label>`;
 function noData(title='No matching records',note='Try a different search or topic.'){return `<div class="empty"><strong>${esc(title)}</strong>${esc(note)}</div>`}
 const emptySymbols={'x':'Unavailable','z':'Not applicable','c':'Withheld','-':'Not reported','~':'Not reported','..':'Not available','. .':'Withheld','*':'Withheld','[c]':'Withheld','[x]':'Unavailable','[z]':'Not applicable','[u]':'Unreliable estimate'};
+function symbolLabel(id,v){
+ if(id.startsWith('perf_youth_')&&v==='-')return 'Not applicable';
+ if(id.startsWith('saf_youth_')&&['[x]','~','[u]','[z]'].includes(v))return {'[x]':'Withheld','~':'Withheld','[u]':'Small base','[z]':'Unavailable'}[v];
+ if(v==='. .'&&/\. \. (?:means|marks) unavailable/i.test(M[id]?.note))return 'Unavailable';
+ if(M[id]?.group==='Programmes'&&Object.hasOwn({'-':1,'..':1,'~':1},v))return {'-':'Not applicable','..':'Unavailable','~':'Withheld'}[v];
+ return Object.hasOwn(emptySymbols,v)?emptySymbols[v]:''
+}
 function fmt(id,v,compact=false){
  if(v==null||v==='')return '—';
  if(M[id].unit==='date'&&/^\d{4}-\d{2}-\d{2}$/.test(v))return dateText(v);
- if(id==='perf_moderation'&&['Y','N'].includes(v))return v==='Y'?'Yes':'No';
- if(!num(v))return esc(emptySymbols[v]||v);
+ if(['perf_moderation','perf_youth_amended'].includes(id)&&['Y','N'].includes(v))return v==='Y'?'Yes':'No';
+ if(!num(v))return esc(symbolLabel(id,v)||v);
  let u=M[id].unit;
  if(u==='£')return '£'+number(v,0);
  if(u==='%')return number(v,2)+'%';
  if(u==='rating')return number(v,2)+' / 4';
  return number(v,2)+(compact||['count','rank','text','score','number','date'].includes(u)||!u?'':' '+esc(u));
 }
-function code(id,v){if(v==null)return 'Missing';if(!num(v)&&emptySymbols[v])return emptySymbols[v]+' ('+esc(v)+')';return fmt(id,v)}
+function code(id,v){if(v==null)return 'Missing';if(!num(v)&&symbolLabel(id,v))return symbolLabel(id,v)+' ('+esc(v)+')';return fmt(id,v)}
 const rows=(id,k=selected)=>B[k]?.[id]||[], slot=(id,r)=>r?(r.sourceSlot||M[id].slots[r[0]]):[],last=(id,k=selected)=>rows(id,k).at(-1);
 // A management change can yield two part-year observations with the same date.
 function handover(id,r,k){
@@ -61,7 +68,7 @@ function header(){
  $('nav').querySelector('.active')?.setAttribute('aria-current','page');
  $('bottom').innerHTML=btn('about','<span>About the data</span>','CircleHelp','navitem','','About the data')+btn('go',checkLabel(),'','stamp','freshness');
  let dark=document.documentElement.dataset.theme==='dark';
- $('header').innerHTML=`<div class="flex crumb">${iconbtn('mobile','Menu','Open menu')}<b class="navWord">Debriefed</b><span>Prison data</span>${ico('ChevronRight')}<strong>${pages[view][1]}</strong></div><div class="tools">${btn('find','<span>Find an establishment</span><kbd>/</kbd>','Search','find','','Find an establishment')}${iconbtn('theme',dark?'Sun':'Moon',dark?'Use light theme':'Use dark theme')}${btn('export','<span>Export CSV</span>','Download','btn','','Export this view as CSV')}</div>`;
+ $('header').innerHTML=`<div class="flex crumb">${iconbtn('mobile','Menu','Open menu')}<b class="navWord">Debriefed</b><span>Prison data</span>${ico('ChevronRight')}<strong>${pages[view][1]}</strong></div><div class="tools">${btn('go','<span>Find data</span>','FileSearch','btn dxLaunch','explore','Find measures and evidence')}${btn('find','<span>Find an establishment</span><kbd>/</kbd>','Search','find','','Find an establishment')}${iconbtn('theme',dark?'Sun':'Moon',dark?'Use light theme':'Use dark theme')}${btn('export','<span>Export CSV</span>','Download','btn','','Export this view as CSV')}</div>`;
  $('header').querySelector('[data-act=mobile]').classList.add('mobile');
  updateCollapse();
 }
@@ -176,6 +183,7 @@ function paginate(arr,fn){
 }
 function filtered(){
  const box=$('results');if(!box||view==='freshness')return;
+ if(view==='explore'){dxRows();return}
  if(view==='national'){nationalRows();return}
  if(view==='directory'){siteDirectoryRows();return}
  if(view==='survey'){evidenceSurveyRows();return}
@@ -256,9 +264,9 @@ function syncButton(){let b=$('header').querySelector('[data-act=export]');b.dis
 function render(route){
  hideTip();graphDefs=[];header();rowsExport=[];
  document.title=(estatePages.includes(view)?pages[view][1]:full(selected)+' · '+pages[view][1])+' | Debriefed';
- $('main').innerHTML=({overview,national,highlights,directory:siteDirectory,compare:siteComparison,survey:evidenceSurvey,sources,library:sources,freshness:freshnessPage,health:evidenceHealth,reports:evidenceReports}[view]||topic)();
+ $('main').innerHTML=({overview,explore:dxPage,national,highlights,directory:siteDirectory,compare:siteComparison,survey:evidenceSurvey,sources,library:sources,freshness:freshnessPage,health:evidenceHealth,reports:evidenceReports}[view]||topic)();
  if(route)navInputs(route);
- ctWatch();
+ ctWatch();dxIndexSections();
  filtered();syncButton();updateStars();redraw();
 }
 function go(v='overview',comparisonPeriod=null,route=null){
@@ -272,6 +280,7 @@ function go(v='overview',comparisonPeriod=null,route=null){
  if($('dialog').open)$('dialog').close();
  overviewSet='core';costBasis='overall';page=0;scope='Current';order='';term='';filter='';report=0;view=v;range='3Y';$('layout').classList.remove('open');
  navSection='';
+ if(view==='explore')dxRestore(route||new URLSearchParams());
  if(route)navOptions(route);
  if(compare===selected)compare=selected==='brixton'?'wandsworth':'brixton';
  set('site',selected);set('compare',compare);
@@ -281,6 +290,7 @@ function go(v='overview',comparisonPeriod=null,route=null){
  if(!route){$('main').focus({preventScroll:true});navRecord()}
 }
 function click(act,v){
+ if(act.startsWith('dx')){dxAction(act,v);return}
  if(act.startsWith('ct')){ctAction(act,v);return}
  if(act.startsWith('cm')){cmAction(act,v);return}
  if(['stFilter','stMore','stExport','stCopy'].includes(act)){stAction(act,v);return}
@@ -296,12 +306,12 @@ function click(act,v){
  case 'collapse':navPinned=!navPinned;set('pinNav',navPinned?'yes':'no');updateCollapse();break;
  case 'mobile':toggleDrawer(true);break;
  case 'close-menu':toggleDrawer(false);break;
- case 'theme':{let h=document.documentElement;h.dataset.theme=h.dataset.theme==='dark'?'light':'dark';set('theme',h.dataset.theme);header();updateStars();syncButton();$('header').querySelector('[data-act=theme]').focus({preventScroll:true});break}
+ case 'theme':{let h=document.documentElement;h.dataset.theme=h.dataset.theme==='dark'?'light':'dark';set('theme',h.dataset.theme);header();dxIndexSections();updateStars();syncButton();$('header').querySelector('[data-act=theme]').focus({preventScroll:true});break}
  case 'go':go(v);break;
  case 'close':$('dialog').close();break;
  case 'detail':modalRange='All';detail(v);break;
  case 'find':case 'findOther':if(view==='compare')editComparisonSites();else find(act);break;
- case 'pick':if(placeMode==='findOther'){compare=v;go('compare')}else{selected=v;go(estatePages.includes(view)?'overview':view)}break;
+ case 'pick':if(placeMode==='findOther'){compare=v;go('compare')}else{selected=v;go(estatePages.includes(view)?'overview':view,null,view==='explore'?new URLSearchParams(location.hash.slice(1)):null)}break;
  case 'switch':selected=v;go();break;
  case 'jointDetail':{
   const [unit,id]=v.split('|');

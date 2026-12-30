@@ -83,6 +83,16 @@
 .evOutcomes small{flex:0 0 100%}
 .evOutcomes span{display:flex;align-items:center;gap:8px}
 .evOutcomes b{font-size:20px;color:var(--hi)}
+.evDigest{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin:8px 0}
+.evDigest>div{display:flex;flex-direction:column;align-items:flex-start;padding:16px;border:1px solid var(--line);border-radius:var(--r);background:var(--evTone)}
+.evDigest .evOutcomes{padding:0;flex:1;gap:5px 15px;background:none}
+.evDigest+small{margin-bottom:18px}
+.evDigest h3,.evHealthChange h3{font-size:16px;margin:5px 0 0;color:var(--ink)}
+.evHealthChange{margin:18px 0 22px}
+.evHealthChange .evExplain{font-size:14px;margin-bottom:6px}
+.evHealthChange .evPair>span small{font-size:14px}
+.evDigest .btn,.ev a.btn{text-decoration:none;font-size:14px}
+.ev .row{flex-wrap:wrap}
 .evFocus{margin:14px 0}
 .ev .evFocus .btn{font-size:14px}
 .evReview{display:grid;align-items:baseline;grid-template-columns:1fr minmax(120px,auto);gap:8px 18px}

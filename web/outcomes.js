@@ -6,7 +6,7 @@ function outcomesAnalysis(view,ids){
    latest=list=>list.filter(i=>date(i)).sort((a,b)=>date(b).localeCompare(date(a)))[0],
    named=i=>value(i)!=null&&value(i)!==''&&!Object.hasOwn(emptySymbols,value(i)),
    show=i=>fmt(i,value(i)),label=i=>esc(M[i].label.replace(/ · (rating|target|date)$/,'')),
-   detail=(i,html,css='oaLine')=>`<button type="button" class="${css}" data-act="detail" data-v="${i}" title="${esc(M[i].label)} · ${when(i)}">${html}</button>`,
+   detail=(i,html,css='oaLine',stamp=when(i))=>`<button type="button" class="${css}" data-act="detail" data-v="${i}" title="${esc(M[i].label)} · ${stamp}">${html}</button>`,
    line=(i,title=label(i),result=show(i),sub='')=>detail(i,`<span>${title}${sub?`<small>${sub}</small>`:''}</span><b>${result}</b>`),
    panel=(title,stamp,body,note,icon='ClipboardList')=>body?`<section class="oaPanel panel"><div class="oaTitle"><h2>${ico(icon)}${title}</h2><span>${stamp}</span></div>${body}${note?`<p class="oaNote">${note}</p>`:''}</section>`:'',
    pair=(...items)=>items.some(Boolean)?`<div class="oaPair">${items.join('')}</div>`:'',
@@ -103,26 +103,58 @@ function outcomesAnalysis(view,ids){
   const keys=ids.filter(i=>i.startsWith('perf_programme_')),anchor=latest(keys);
   if(!anchor)return '';
   const groups=[['behaviour','Offender behaviour'],['treatment','Sexual offending treatment'],['substance','Substance misuse'],['next','Next Generation']];
-  const available=groups.map(([key,title])=>{
-   const id='perf_programme_'+key,m=id+'_milestones';
-   const observed=i=>same(anchor,i)&&numeric(i);
-   const measure=i=>observed(i)?detail(i,show(i),'oaNumber'):'<span aria-label="No published number">—</span>';
-   if(!observed(id)&&!observed(m))return '';
-   return `<div class="oaCompletion"><span>${title}</span>${measure(id)}${measure(m)}</div>`;
-  }).join('');
-  if(!available)return '';
-  return `<div class="oaSub"><h3>Accredited programmes <span>${when(anchor)}</span></h3><div class="oaCompletion oaHeader"><span>Programme</span><span>Completions</span><span>Milestones</span></div>${available}
-   <p>One person may complete several programmes. Milestones record progress separately. A dash means there is no published number here.</p></div>`;
+  // Keep the same annual windows for every row, including years without a figure.
+  const periods=M[anchor].slots.slice(0,last(anchor)[0]+1).slice(-2);
+  const grid=(title,suffix='')=>{
+   const lines=groups.map(([key,caption])=>{
+    const id='perf_programme_'+key+suffix;
+    if(!keys.includes(id))return '';
+    const pair=periods.map(([date,label])=>rows(id).find(r=>slot(id,r)[0]===date&&slot(id,r)[1]===label));
+    if(pair.every(r=>!r||r[1]==='-'))return '';
+    const cells=pair.map((r,j)=>{
+     const text=r?.[1]==null?'No return':fmt(id,r[1]);
+     return `<span${num(r?.[1])?'':' class="oaMissing"'}><span class="oaYear">${esc(periods[j][1])} </span>${text}</span>`;
+    }).join('');
+    return detail(id,`<span>${caption}</span>${cells}`,'oaCompletion',periods.map(s=>esc(s[1])).join(' and '));
+   }).join('');
+   return lines?`<div class="oaMatrix" style="--oaYears:${periods.length}"><div class="oaCompletion oaHeader"><span>${title}</span>${periods.map(s=>'<span>'+esc(s[1])+'</span>').join('')}</div>${lines}</div>`:'';
+  };
+  const counts=grid('Programme'),milestones=grid('Programme','_milestones');
+  if(!keys.some(i=>rows(i).some(r=>num(r[1])))&&A[selected].kind==='Historical')return '';
+  if(!counts&&!milestones){
+   if(A[selected].kind!=='Current'||!keys.every(i=>same(anchor,i)&&value(i)==='-'))return '';
+   const earlier=keys.filter(i=>!i.endsWith('_milestones')).map(i=>{
+    const r=rows(i).findLast(q=>num(q[1]));
+    return r?detail(i,`<span>${label(i)}<small>Last figure · ${period(i,r)}</small></span><b>${fmt(i,r[1])}</b>`,'oaLine',period(i,r)):'';
+   }).join('');
+   return fold('Accredited programmes · '+when(anchor),'<p>The latest return marks all listed programme types as not applicable.</p>'+(earlier||detail(anchor,'View history and source')));
+  }
+  const note='One person can complete several programmes. Building Choices has replaced many earlier courses. Read changes by programme type.';
+  return `<div class="oaSub"><h3>Programme completions</h3>${counts||'<p>No completion figures published for these periods.</p>'}
+   ${fold('Milestones reached',milestones?'<p>Milestones record progress separately from completions.</p>'+milestones:'')}
+   <p>${note}</p></div>`;
+ }
+ function plans(){
+  const id='perf_hours';
+  if(!numeric(id))return '';
+  const history=rows(id).slice(-3),[a,b,c]=history;
+  const breakdown=list=>list.map(r=>detail(id,`<span>${period(id,r)}</span><b>${fmt(id,r[1])}</b>`,'oaLine',period(id,r))).join('');
+  const note='<p class="oaCaption">Plans show teaching hours. Attendance measures the share of expected sessions attended. Delivered hours are unavailable here.</p>';
+  // Only combine the two contiguous half-year plans for the same unit and publication.
+  const year=Number(date(id).slice(0,4))-2,short=y=>String(y).slice(-2);
+  const matches=(r,end,stamp)=>slot(id,r)[0]===end&&slot(id,r)[1].replaceAll('-','–')===stamp;
+  if(!c||!history.every(r=>num(r[1])&&r[1]>=0&&slot(id,r)[2]===slot(id,c)[2]&&r[2]===c[2])||
+     !matches(a,year+'-09-30','Apr–Sep '+year)||!matches(b,(year+1)+'-03-31','Oct '+year+'–Mar '+(year+1))||
+     !matches(c,(year+2)+'-03-31',(year+1)+'–'+short(year+2)))return breakdown(history.reverse())+note;
+  const total=+(a[1]+b[1]).toFixed(2),peak=Math.max(1,total,c[1]);
+  const older=year+'–'+short(year+1);
+  const bar=(stamp,hours)=>`<span class="oaPlanRow"><span>${stamp}</span><span aria-hidden="true"><i style="width:${100*hours/peak}%"></i></span><b>${fmt(id,hours)}</b></span>`;
+  return detail(id,bar(older,total)+bar(when(id),c[1]),'oaPlans','View history and source')+
+   `<div class="oaPlanGap">${changeLabel(id,c[1],total)} in the annual plan</div>`+
+   fold('How the '+older+' plan adds up',breakdown([a,b]))+note;
  }
  function learning(){
-  let school='';
-  const id='perf_hours';
-  if(numeric(id)){
-   const history=rows(id).filter(r=>num(r[1])).slice(-3).reverse();
-   school=detail(id,`<strong>${show(id)}</strong><span>planned for ${when(id)}</span>`,'oaHeadline')+
-    history.slice(1).map(r=>detail(id,`<span>${period(id,r)}</span><b>${fmt(id,r[1])}</b>`)).join('')+
-    '<p class="oaCaption">These are planned teaching hours. The two earlier plans each cover six months, while 2026–27 covers a full year.</p>';
-  }
+  const school=plans();
   const programmesBlock=programmes();
   const links=[['saf_cas2','CAS-2 referrals','Referrals to Community Accommodation Service Tier 2. A referral does not guarantee a placement.'],['perf_rotl_work','Paid work on temporary release','For eligible open prisons.'],['perf_family','Family support score','Self-assessment of services for family relationships.']]
    .filter(([i])=>numeric(i)).map(([i,t,s])=>line(i,t,show(i),when(i)+' · '+s)).join('');

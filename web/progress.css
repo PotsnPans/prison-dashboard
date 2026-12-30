@@ -1,0 +1,39 @@
+.prPanel{container-type:inline-size}
+.prPanel .panelhead{margin-bottom:12px}
+.prPanel button:focus-visible{outline-offset:1px}
+.prPanel button:hover{color:var(--hi);background:color-mix(in srgb,var(--accent) 9%,transparent)}
+.prPanel small,.prNote{font-size:13px;color:var(--muted);line-height:1.5;display:block}
+.prNote{margin:12px 0 0}
+.prSummary{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:12px}
+.prSummary button{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:14px;padding:5px 0}
+.prSummary b{font-size:17px}
+.prGrades,.prTargets,.prCosts{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr));font-variant-numeric:tabular-nums}
+.prGrades{grid-template-columns:repeat(4,minmax(0,1fr));align-items:start}
+.prGrades details,.prAbsent{border-radius:9px;background:var(--soft);overflow:hidden}
+.prGrades [data-move=up]{--pr-color:var(--cmGood)}
+.prGrades [data-move=down]{--pr-color:var(--cmBad)}
+.prGrades summary,.prAbsent,.prGrade{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px 12px;font-size:14px;color:var(--pr-color,var(--ink2));line-height:1.35}
+.prGrades summary{cursor:pointer;font-weight:630}
+.prGrades summary b{margin-left:auto}
+.prGrades summary svg{width:15px;height:15px}
+.prGrades details[open] summary svg{transform:rotate(180deg)}
+.prGrade{width:100%;text-align:left;flex-wrap:wrap;font-size:13px;background:var(--surface);border-bottom:1px solid var(--line);color:var(--ink);padding:9px}
+.prGrade>span:first-child{flex:1 1 110px}
+.prGrade small{font-size:12px}
+.prSteps{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.prSteps b.grade{font-size:13px;padding:3px 7px}
+.prTargets>div,.prCost{background:var(--soft);padding:14px 16px;border-radius:10px;min-width:0;text-align:left}
+.prTargets h3,.prCost>span:first-child{font-size:15px;font-weight:650;margin:0 0 5px}
+.prTargets strong{color:var(--signal,var(--ink));font-size:14px}
+.prPair{display:grid;width:100%;gap:5px;grid-template-columns:1fr 1.2fr 1.2fr;text-align:right;font-size:14px;line-height:1.4;padding:5px 0}
+.prPair span:first-child{text-align:left}
+.prDates{color:var(--muted);font-size:12px;margin-top:6px}
+.prGap{border-block:1px solid var(--line);margin:4px 0 8px}
+.prCost{display:grid;justify-content:stretch;gap:5px;background:var(--soft)}
+.prCost strong{font-size:23px;letter-spacing:-.4px}
+.prAxis{display:block;height:8px;margin:7px 0;position:relative;background:var(--border);border-radius:4px}
+.prAxis:before{content:"";position:absolute;left:50%;top:-4px;height:16px;border-left:1px solid var(--ink2)}
+.prAxis i{position:absolute;height:100%;background:var(--hi);border-radius:4px}
+@container(max-width:1020px){.prGrades{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container(max-width:865px){.prTargets,.prCosts{grid-template-columns:minmax(0,1fr)}.prCost{grid-template-columns:minmax(0,1fr) auto;align-items:center}.prCost small,.prCost .prAxis{grid-column:1/-1}.prCost strong{font-size:18px}}
+@container(max-width:480px){.prGrades{grid-template-columns:minmax(0,1fr)}.prSummary{display:grid}.prSummary button{justify-content:space-between}.prSummary b{font-size:15px}.prPair{font-size:13px}.prTargets>div,.prCost{padding:11px}.prPanel small,.prNote{font-size:12px}}

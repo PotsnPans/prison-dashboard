@@ -270,12 +270,14 @@ function overview(){
  const summary=keys.length?`<section class="panel quickRead">${miniHead(keys.some(i=>num(previous(i,last(i))?.[1]))?'Year-on-year changes':'Reported measures','Select a measure for its definition, history and source.',tabs)}${measureTable(keys)}<div class="row seam">${btn('go','All '+ids.length+' measures','Table2','btn','all')}${btn('go','Site sources','Database','btn','sources')}</div></section>`:`<section class="panel">${miniHead('Available publications','This unit has no separate numerical series.')}<div class="row">${btn('go','Inspection reports','FileText','btn','reports')}${btn('go','Prisoner surveys','MessageSquareText','btn','survey')}</div></section>`;
  const timeline=points('population').filter(p=>num(p[1])).length>=4?trend('population'):'';
  const showInspect=cap&&!rating&&!crowd;
- return chooseSite()+freshnessWarning()+jointNote()+pair(cap,rating||crowd||(showInspect?inspect:''))+facts+costCaution('perf_cost_prisoner',last('perf_cost_prisoner')?.[0])+returnHistory(['perf_cost_prisoner','wf_sickness'])+strengthPanel()+pair(incidents,outcomes,'overviewMiddle')+summary+pair(timeline,showInspect?'':inspect,'historyGrid');
+ return chooseSite()+freshnessWarning()+jointNote()+pair(cap,rating||crowd||(showInspect?inspect:''))+facts+costCaution('perf_cost_prisoner',last('perf_cost_prisoner')?.[0])+returnHistory(['perf_cost_prisoner','wf_sickness'])+strengthPanel()+dxOverviewLinks(ids)+pair(incidents,outcomes,'overviewMiddle')+summary+pair(timeline,showInspect?'':inspect,'historyGrid');
 }
 function topic(){
  const ids=getIds(),groups=[...new Set(ids.map(id=>M[id].group))].sort();
  let insight=view==='population'?pair(capacityPanel(),crowdPanel())+(points('population').filter(p=>num(p[1])).length>=4?trend('population'):''):view==='all'?'':topicInsight(view,ids);
  if(view==='inspections')insight+=inspectionAnalysis(ids);
+ if(view==='safety')insight=incidentsPanel()+insight;
+ insight=pressurePanel(view)+progressPanel(view)+insight;
  insight+=operationalPanel(view);
  if(view==='cost')insight=returnHistory(['perf_cost_prisoner'])+costCaution('perf_cost_prisoner',last('perf_cost_prisoner')?.[0])+insight;
  if(view==='workforce')insight=returnHistory(['wf_sickness'])+insight;
@@ -292,7 +294,7 @@ function listMeasures(box){
  return (!filter||m.group===filter)&&(!order||(order==='record'&&isRecord(id))||(order==='numeric'&&n)||(order==='change'&&n&&num(previous(id,r)?.[1]))||(order==='missing'&&(r[1]==null||emptySymbols[r[1]])))&&has([m.label,m.group,m.note,id].join(' '),term);
  });
  rowsExport=exportMeasures(ids);
- box.innerHTML=all.length?((order||term||filter)?'<div class="filterCount">'+ids.length+' matching measures</div>':'')+paginate(ids,b=>measureMode==='visual'?visualMeasures(b):measureTable(b)):noData('No site-level series in this topic','Check any joint reporting units for the site, or browse the source files.');
+ box.innerHTML=all.length?((order||term||filter)?'<div class="filterCount">'+ids.length+' matching measures</div>':'')+paginate(ids,b=>measureMode==='visual'?visualMeasures(b):measureMode==='trends'?trendsMeasures(b):measureTable(b)):noData('No site-level series in this topic','Check any joint reporting units for the site, or browse the source files.');
 }
 
 function detail(id){
@@ -318,6 +320,7 @@ function detail(id){
  ${costCaution(id,r[0])}<div class="detailMetrics">${item((pastReturn(id)?'Historical · ':'Latest · ')+labelPeriod(id,r),now)}${prior}</div>${targetInfo}${cmSnapshot(id,r,true)}${peerContext(id,r)}
  ${graph?'<div class="between"><small>'+esc(m.unit)+'</small>'+segment(modalRange,'detailRange')+'</div>'+chart(id,[[id,m.label]],modalRange,true):periodDisplay(id,mode)}
  <div class="sourceHead">${fileLink(current[2],current[3])}</div>
+ <div class="row dxRelated">${btn('dxMetric','Explore across sites','Columns2','btn',id)}${btn('dxRelated','Find related data','FileSearch','btn',id)}</div>
  <div class="between row seriesHead"><h3>${number(data.length)} ${data.length===1?'record':'records'}</h3>${btn('exportDetail','Export series','Download','btn')}</div>
  <div class="scroll seriesTable"><table><thead><tr><th>Period</th><th>Reported as</th><th class="end">Value</th><th>Source table</th></tr></thead><tbody>${history}</tbody></table></div><p class="note seam">Missing figures are left blank. Exports preserve the original publication codes.</p>`;
  showModal(title,body);

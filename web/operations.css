@@ -17,6 +17,11 @@
 .opBar,.opSplit{display:block;grid-column:1/-1;background:var(--border);border-radius:5px;overflow:hidden;height:6px}
 .opBar i,.opSplit i{display:block;background:var(--violet);height:100%;border-radius:inherit}
 .opGroup>.opPanel:nth-child(2) .opBar i{background:var(--positive)}
+.opPanel .opSurvey .opBar{position:relative;height:8px}
+.opPanel .opSurvey .opBar i{background:var(--accent)}
+.opPanel .opSurvey .opBar .opTick{position:absolute;top:0;width:2px;border-radius:0;background:var(--ink);box-shadow:0 0 0 1px var(--surface)}
+.opSurvey small,.opKey{font-size:13px;line-height:1.4;color:var(--quiet);grid-column:1/-1}
+.opKey{padding-bottom:5px}
 .opSplit{height:12px;margin:12px 0}
 .opLead,.opHero{color:var(--ink2);font-size:15px}
 .opLead b,.opHero strong{color:var(--ink);font-size:clamp(23px,5cqi,31px);letter-spacing:-.65px;line-height:1.25}

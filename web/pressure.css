@@ -1,0 +1,29 @@
+.pressurePanel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(430px,100%),1fr));gap:12px var(--gap);font-variant-numeric:tabular-nums}
+.prBox{min-width:0;container-type:inline-size}
+.prHeader,.prPlan,.prBox .prLink{display:flex;justify-content:space-between;align-items:center;gap:5px 12px;flex-wrap:wrap}
+.prHeader{margin-bottom:11px}
+.prHeader h2{font-size:18px}
+.prHeader>span,.prBox p,.prBox .prLink small,.prLabels,.prPlan .prLink{font-size:13px;color:var(--muted);line-height:1.5}
+.prBox p{margin-top:10px}
+.prBox p b{color:var(--ink2)}
+.prBox .prLink{width:100%;font-size:14px;line-height:1.4;text-align:left;padding:7px 0;color:var(--ink2)}
+.prBox .prLink:hover{color:var(--hi);text-decoration:underline;text-underline-offset:3px}
+.prBox .prLink small{display:block}
+.prBox .prLink strong{color:var(--signal,var(--hi))}
+.prBox .prLabels,.prBox>.prLink:has(>span:nth-child(2)){display:grid;grid-template-columns:minmax(0,1.65fr) repeat(2,minmax(66px,1fr)) minmax(64px,.9fr);gap:6px;text-align:right;align-items:center}
+.prBox .prLabels :first-child,.prBox .prLink span:first-child{text-align:left}
+.prBox .prLabels{padding-bottom:5px}
+.prBox>.prLink:has(>span:nth-child(2)),.prOutcome+.prOutcome{border-top:1px solid var(--line)}
+.prBox>.prLink:last-child:only-of-type,.prBox p+.prLink{font-size:13px;color:var(--hi)}
+.prBox>.prLink>span:first-child strong{font-size:27px;font-weight:660;color:var(--ink)}
+.prPlan .prLink{width:auto;font-size:13px}
+.prTrack{height:9px;border-radius:7px;background:var(--soft);margin-block:7px}
+.prTrack i{display:block;height:100%;border-radius:inherit;background:var(--accent)}
+.prOutcome{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(115px,1fr);gap:10px 20px}
+.prOutcome .prLink:last-child{display:grid;gap:2px;justify-content:end;text-align:right;font-size:13px}
+.prOutcome .prLink:last-child span{text-align:right;color:var(--muted)}
+@container(max-width:390px){
+ .prBox .prLabels,.prBox>.prLink:has(>span:nth-child(2)){font-size:12px;grid-template-columns:minmax(0,1.35fr) repeat(3,minmax(0,1fr));gap:4px;overflow-wrap:anywhere}
+ .prOutcome .prLink:first-child{display:grid;gap:3px}
+ .prHeader h2{font-size:16px}
+}

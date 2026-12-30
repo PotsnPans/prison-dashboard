@@ -193,6 +193,70 @@ const base=new URL(process.argv[2]||pathToFileURL(path.resolve(__dirname,'../ind
   await page.keyboard.press('Escape');
   assert(await run(()=>$('sidebar').inert&&document.activeElement.matches('[data-act=mobile]')));
   assert(await run(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  // Stay at phone width. Find data includes measures beyond the selected prison.
+  await page.click('#header .dxLaunch');
+  await page.click('.dxTypes [data-v=metrics]');
+  assert(await run(()=>rowsExport.length-1===Object.keys(M).length&&Object.keys(M).length>metricList().length));
+  await page.fill('#query','assault rate');
+  assert(await run(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  await page.click('[data-act=dxMetric][data-v=saf_assault_rate]');
+  const mayIndex=await run(()=>M.saf_assault_rate.slots.findIndex(s=>s[0]==='2026-05-31'));
+  await page.selectOption('#dxWhen',String(mayIndex));
+  await page.fill('#query','Wandsworth');
+  await page.check('[data-dx-pick=wandsworth]');
+  const across=await download('#header [data-act=export]');
+  assert.match(across,/Wandsworth/);assert.doesNotMatch(across,/Brixton/);
+  assert.match(across,/2026-05-31/);assert(across.includes('"'+published+'"'));
+  await page.fill('#query','Brixton');
+  await page.check('[data-dx-pick=brixton]');
+  assert(await run(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  await page.click('[data-act=dxCompare]');
+  assert.deepEqual(await run(()=>[cmSites(),cmActive,cmPeriodIndex]),[['wandsworth','brixton'],'saf_assault_rate',mayIndex]);
+  await page.goBack();await page.waitForSelector('#dxWhen');
+  assert.equal(await page.inputValue('#dxWhen'),String(mayIndex));
+  assert.equal(await page.inputValue('#query'),'Brixton');
+  assert.deepEqual(await run(()=>[...dxChosen]),['wandsworth','brixton']);
+  await page.click('[data-act=dxClose]');
+  assert.equal(await page.inputValue('#query'),'assault rate');
+  await page.click('[data-act=mobile]');
+  await page.click('#nav [data-v=all]');
+  await page.fill('#query','saf_assault_rate');
+  await page.click('[data-act=visualMode][data-v=trends]');
+  const series=page.locator('.vmtRow:has([data-v=saf_assault_rate]) .vmtCell small');
+  assert.deepEqual(await series.allTextContents(),await run(()=>{
+   const id='saf_assault_rate',t=last(id)[0];
+   return [t-3,t-2,t-1,t].map(i=>readable(labelPeriod(id,[i])))
+  }));
+  assert.equal(new URLSearchParams(new URL(page.url()).hash.slice(1)).get('layout'),'trends');
+  assert(await run(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  assert.match(await download('#header [data-act=export]'),/2026-05-31/);
+  console.log('Find data, filtered downloads, cross-site comparison, history and dated mobile Trends passed.');
+  // Check the distinction between the average site and the national population.
+  await run(()=>go('explore',null,new URLSearchParams({metric:'saf_crowding'})));
+  if(await run(()=>!!cmOfficialFigure(dxMetric,dxPeriod))){
+   assert(await run(()=>document.querySelector('.dxOfficial').textContent.includes(fmt(dxMetric,cmOfficialFigure(dxMetric,dxPeriod).value))));
+  }
+  if(await page.locator('#filter option[value=lower]').count()){
+   await page.selectOption('#filter','lower');
+   assert(await run(()=>{
+    const v=cmDataFor(dxMetric)[dxPeriod].get(selected)[1];
+    return rowsExport.length>1&&rowsExport.slice(1).every(r=>r[1]==='Current'&&r[5]<v);
+   }));
+  }
+  await run(()=>go('explore',null,new URLSearchParams({metric:'perf_rating'})));
+  const categoryYear=await run(()=>M.perf_rating.slots.findIndex(s=>s[0]==='2022-03-31'));
+  await page.selectOption('#dxWhen',String(categoryYear));
+  assert.match(await page.locator('.dxGrades').innerText(),/Acceptable/);
+  assert.equal(await page.locator('#sort option[value=high]').count(),0);
+  await page.selectOption('#filter','missing');
+  assert(await run(()=>rowsExport.slice(1).every(r=>!['Acceptable','Concern'].includes(r[5]))));
+  await run(()=>go('explore',null,new URLSearchParams({metric:'wf_survey_morale'})));
+  assert(await run(()=>dxPeriod===rows(dxMetric).findLast(r=>r[1]!=null)[0]));
+  await run(()=>go('overview'));
+  await page.selectOption('#dxSections','jump-evidence-for-this-site');
+  assert(await run(()=>document.activeElement.dataset.jump==='jump-evidence-for-this-site'&&document.activeElement.getBoundingClientRect().top>=$('header').getBoundingClientRect().bottom));
+  assert(await run(()=>symbolLabel('saf_youth_assault_rate','[x]')==='Withheld'&&symbolLabel('saf_crowding','. .')==='Unavailable'&&symbolLabel('perf_youth_amended','-')==='Not applicable'));
+  console.log('Estate and site statistics, descriptive assessments, survey dates, section navigation and source codes passed.');
   await load('wandsworth','freshness');
   assert(await run(()=>Object.keys(db.checks).length>=8));
   assert.deepEqual(errors,[]);

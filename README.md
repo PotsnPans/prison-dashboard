@@ -4,6 +4,17 @@
 
 Press **/** to find an establishment. Select any figure for its reporting period, definition, publication and history. Stars save a selection in your browser under **Highlights**. CSV exports include the relevant source links. The separate England and Wales view covers national figures that cannot be assigned to one establishment.
 
+## Find a figure and check its context
+
+Open [Find data](https://potsnpans.github.io/prison-dashboard/?page=explore&site=wandsworth) from the header. Start with a question about the selected prison or try a word such as **crowding**, **staffing** or **employment**. The measures and source files cover the full collection. Survey answers, inspection extracts and healthcare registrations follow the selected prison. A file match identifies a publication in the catalogue. Search does not read every cell of every workbook.
+
+1. Choose **History** for the establishment’s series or **Across sites** to inspect one reporting period. The period menu lists earlier windows. Independent visits use their own dates.
+2. Use **Same function** to narrow the establishment list. The mean and median still use eligible current establishments reporting that measure. Each contributes once. A mean of site percentages can differ from an official national figure weighted by population.
+3. Tick two or more numerical results and choose **Compare selected**. The comparison opens on that measure and period. Use **Export CSV** on Across sites for all rows matching your filters, including rows on later pages.
+4. In a topic or **All measures**, choose **Trends** to scan up to four dated returns. Each row has its own scale. A yearly change needs a comparable return a year earlier. Open the measure for the original source and longer history.
+
+The header menu on long pages jumps to individual sections. **Evidence for this site** on Overview links to the available measures, surveys, reports and registered healthcare services. Inspection summaries count numbered items in saved extracts. A registration describes a service and does not assess its quality. In England and Wales, expand a national series for its timeline or a category breakdown for counts and shares.
+
 ## Strengths and areas for improvement
 
 Select **Strengths** on [Overview](https://potsnpans.github.io/prison-dashboard/?page=overview#strengths). The default view shows up to three strengths and three areas for improvement, with mixed or incomplete results kept separate. Select a row to see the same period in **Compare sites**, or use **Show all** to expand the list.
@@ -49,9 +60,11 @@ The **Performance trajectory** panel places the selected establishments in colum
 
 Hover over the left navigation rail or move keyboard focus into it to reveal labels. Select the top control to pin it open. On smaller touchscreens, open the menu in the header.
 
-Select **Browse measures** to jump to the visual index for a topic. Switch to **Table** to scan exact values in columns. Both layouts use the same filters, stars and source links. In **Further breakdowns**, expand a subject for additional figures grouped by their reporting period. Missing entries and withheld counts remain distinct from zero.
+Select **Browse measures** to jump to the visual index for a topic. Switch to **Table** for exact values or **Trends** for dated comparisons. All three layouts use the same filters, stars and source links. In **Further breakdowns**, expand a subject for additional figures grouped by their reporting period. Missing entries and withheld counts remain distinct from zero.
 
-- Population, safety and workforce show capacity gaps, incident calendars, categories of finds and staff changes. Compare shaded cells within a row only. Rolling youth returns overlap.
+- **Population** shows how the numbers of people and places change together. Annual crowding counts and percentages can move in opposite directions. **Safety** uses complete quarters for year-on-year comparisons and shows denominators for incident severity. Rolling youth returns overlap.
+- **Workforce** distinguishes rounded full-time equivalents from the published gap and pairs comparable survey questions. **Performance** shows which grades rose or fell, alongside unchanged grades and results that cannot be compared.
+- **Learning & release** shows each year’s target alongside its result. A narrower gap can reflect a lower target. Planned education hours and attendance are separate measures. Programme milestones are distinct from completions. **Costs** shows how spending and average population affect cost per prisoner.
 - **Population** shows nationality counts and shares, including unrecorded nationality. **Learning & release** compares quarterly releases with the same quarter one year earlier and shows monthly SDS40 releases separately. These series overlap and must never be added. Withheld cells keep their original codes.
 - **[Data updates](https://potsnpans.github.io/prison-dashboard/?page=freshness)** lists key periods, most recent successful checks, changes recorded since tracking began and indicators needing review. Overlapping periods are reconciled on supported new releases. Check the file link and worksheet for the specific figure you use.
 - Performance shows individual assessments, evidence dates and matched targets. Learning and release distinguishes course plans, programme outcomes and release cohorts.
