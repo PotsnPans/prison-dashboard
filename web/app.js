@@ -64,11 +64,11 @@ function jointNote(){
  return `<div class="callout">${t} ${list.map(k=>btn('switch',esc(prettify(k))+'','','',k)).join(' ')}</div>`
 }
 function header(){
- $('nav').innerHTML=navGroups.map(g=>'<div class="navhead">'+g[0]+'</div>'+g.slice(1).filter(n=>n[0]!=='national'||db.national).map(([k,n,i])=>btn('go','<span>'+n+'</span>',i,'navitem'+(view===k?' active':''),k,n)).join('')).join('');
+ $('nav').innerHTML=navGroups.map(g=>'<div class="navhead">'+g[0]+'</div>'+g.slice(1).filter(n=>n[0]!=='national'||db.national).map(([k,n,i])=>btn('go','<span>'+n+'</span>',({safety:'Shield',performance:'ChartColumn',inspections:'ClipboardList'})[k]||i,'navitem'+(view===k?' active':''),k,n)).join('')).join('');
  $('nav').querySelector('.active')?.setAttribute('aria-current','page');
  $('bottom').innerHTML=btn('about','<span>About the data</span>','CircleHelp','navitem','','About the data')+btn('go',checkLabel(),'','stamp','freshness');
  let dark=document.documentElement.dataset.theme==='dark';
- $('header').innerHTML=`<div class="flex crumb">${iconbtn('mobile','Menu','Open menu')}<b class="navWord">Debriefed</b><span>Prison data</span>${ico('ChevronRight')}<strong>${pages[view][1]}</strong></div><div class="tools">${btn('go','<span>Find data</span>','FileSearch','btn dxLaunch','explore','Find measures and evidence')}${btn('find','<span>Find an establishment</span><kbd>/</kbd>','Search','find','','Find an establishment')}${iconbtn('theme',dark?'Sun':'Moon',dark?'Use light theme':'Use dark theme')}${btn('export','<span>Export CSV</span>','Download','btn','','Export this view as CSV')}</div>`;
+ $('layout').dataset.page=view;$('header').innerHTML=obHeader(dark);
  $('header').querySelector('[data-act=mobile]').classList.add('mobile');
  updateCollapse();
 }
@@ -260,7 +260,7 @@ function exportCSV(array,label){
  const blob=new Blob(['\uFEFF'+array.map(r=>r.map(cell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=label+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
 }
-function syncButton(){let b=$('header').querySelector('[data-act=export]');b.disabled=rowsExport.length<2;b.title=b.disabled?'No matching data to export':'Export '+number(rowsExport.length-1)+' rows as CSV'}
+function syncButton(){let b=document.querySelector('#layout [data-act=export]');if(!b)return;b.disabled=rowsExport.length<2;b.title=b.disabled?'No matching data to export':'Export '+number(rowsExport.length-1)+' rows as CSV'}
 function render(route){
  hideTip();graphDefs=[];header();rowsExport=[];
  document.title=(estatePages.includes(view)?pages[view][1]:full(selected)+' · '+pages[view][1])+' | Debriefed';
@@ -290,6 +290,8 @@ function go(v='overview',comparisonPeriod=null,route=null){
  if(!route){$('main').focus({preventScroll:true});navRecord()}
 }
 function click(act,v){
+ if(act==='obGroup'){obGroup(v);return}
+ if(act==='obCalendar'){go('safety',null,new URLSearchParams());dxJump('jump-monthly-safety-incidents');return}
  if(act.startsWith('dx')){dxAction(act,v);return}
  if(act.startsWith('ct')){ctAction(act,v);return}
  if(act.startsWith('cm')){cmAction(act,v);return}
@@ -306,7 +308,7 @@ function click(act,v){
  case 'collapse':navPinned=!navPinned;set('pinNav',navPinned?'yes':'no');updateCollapse();break;
  case 'mobile':toggleDrawer(true);break;
  case 'close-menu':toggleDrawer(false);break;
- case 'theme':{let h=document.documentElement;h.dataset.theme=h.dataset.theme==='dark'?'light':'dark';set('theme',h.dataset.theme);header();dxIndexSections();updateStars();syncButton();$('header').querySelector('[data-act=theme]').focus({preventScroll:true});break}
+ case 'theme':{let h=document.documentElement;h.dataset.theme=h.dataset.theme==='dark'?'light':'dark';set('theme',h.dataset.theme);header();if(view!=='overview')dxIndexSections();updateStars();syncButton();$('header').querySelector('[data-act=theme]').focus({preventScroll:true});break}
  case 'go':go(v);break;
  case 'close':$('dialog').close();break;
  case 'detail':modalRange='All';detail(v);break;

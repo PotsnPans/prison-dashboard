@@ -213,7 +213,7 @@ function navStart(){
   const act=e.target.closest('[data-act]')?.dataset.act;
   if(!act&&!e.target.closest('[data-ev-date],[data-ev-reset],[data-ev-focus]'))return;
   navTyping=false;
-  if(['stJump','stFilter','stMore'].includes(act))navSection='strengths';
+  if(['stJump','stFilter','stMore','obGroup'].includes(act))navSection='strengths';
   if(act==='jumpMeasures')navSection='measureBrowser';
   if(view==='national'&&['dxNational','nationalItem'].includes(act))navSection='nat-'+e.target.closest('[data-act]').dataset.v;
   if(act==='cmJump'||act==='cmDisplay')navSection='cmMatrix';

@@ -1880,6 +1880,297 @@ html[data-theme=light]{--cmGood:#066045;--cmBad:#a01d38}
 @container(max-width:1020px){.prGrades{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @container(max-width:865px){.prTargets,.prCosts{grid-template-columns:minmax(0,1fr)}.prCost{grid-template-columns:minmax(0,1fr) auto;align-items:center}.prCost small,.prCost .prAxis{grid-column:1/-1}.prCost strong{font-size:18px}}
 @container(max-width:480px){.prGrades{grid-template-columns:minmax(0,1fr)}.prSummary{display:grid}.prSummary button{justify-content:space-between}.prSummary b{font-size:15px}.prPair{font-size:13px}.prTargets>div,.prCost{padding:11px}.prPanel small,.prNote{font-size:12px}}
+
+/* Operations workspace. Shared theme tokens also cover the existing analytics. */
+html{--shell:#101821;--brand:#58e6ca;--rail:226px;--pad:29px;--gap:16px;--r:6px;--card:11px;--shadow:none}
+html[data-theme=dark]{
+ --bg:#0a1017;--surface:#121b25;--raised:#131e28;--soft:#202f3e;--ink:#f4f7fc;--ink2:#d6deea;--muted:#9cabbc;
+ --line:#2b3946;--border:#354351;--hair:#2e3945;--menu:var(--shell);--column:#101923;
+ --hi:#58e6ca;--accent:#58e6ca;--mint:#58e6ca;--amber:#ffc575;--pink:#ff987d;--blue:#83baff;--purple:#b6a2ff;
+ --focus:#86c7ff;--primary:var(--mint);--positive:#58e6ca;--negative:#ff987d;--cmGood:#58e6ca;--cmBad:#ff987d;
+ --heat:#ffc575;--quiet:#9cabbc;--violet:#b6a2ff;--cs2r-chart-grid:#2b3945;--cr-lavender:#58e6ca;
+ --cr-surface:var(--surface);--cr-surface-raised:var(--raised);--cr-surface-muted:var(--soft);--cr-canvas:var(--bg);
+ --cr-blue-soft:#17354a;--cr-border:var(--border);--cr-ink:var(--ink);--cr-ink-secondary:var(--ink2);--cr-ink-muted:var(--muted)
+}
+html[data-theme=light]{--bg:#edf3f6;--surface:#fff;--raised:#f7fafb;--soft:#e3edf2;--ink:#101c27;--ink2:#2d4052;--muted:#506475;--line:#d6e1e9;--hair:var(--line);--border:#bbcdd7;--menu:#fff;--hi:#006d60;--accent:#098875;--mint:#007563;--amber:#92550b;--pink:#b5341e;--blue:#145eab;--purple:#6850bd;--column:#f4f7fa;--primary:#007563;--focus:#1574aa}
+body{font:15px "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+button,input,select{font-family:inherit}
+.btn.primary,.btn.primary:hover{color:white;background:var(--primary);box-shadow:none}
+html[data-theme=dark] .btn.primary,html[data-theme=dark] .btn.primary:hover{color:#051f1e}
+.panel{border-color:var(--line);box-shadow:none}
+#header,#header:has(#dxSections),html[data-theme=light] #header{height:68px;min-height:68px;padding:0 30px;gap:30px;background:var(--shell);color:#f4f7fc;border-color:#2e3945;position:sticky;top:0;z-index:7}
+html{scroll-padding-top:80px}
+#header .obLogo,.brand strong{color:white;font:italic 800 24px/1.1 Inter,"Segoe UI",sans-serif;letter-spacing:-1px;display:inline-block}
+#header .obLogo{position:relative;top:2px;margin-right:10px}
+#header .obLogo:after,.brand strong:after{content:"";display:block;width:28px;height:3px;margin-top:4px;background:#995aff;transform:skewX(-15deg)}
+.obTabs,.obTools,.obSearch{display:flex;align-items:center}
+.obTabs{gap:30px}.obTab{font-size:14px;font-weight:600;color:#b2bdca;height:68px;white-space:nowrap}
+.obTab.on{color:#fff;border-bottom:2px solid var(--brand)}
+.obTab:hover,#header button:hover{color:white}
+.obTools{gap:18px;margin-left:auto;flex-shrink:0}
+#header .icon{color:#f4f7fc;width:18px;height:34px}#header .obTools .icon,#header .obTools .icon svg{width:16px}
+#header .obTools .obSearch{margin-right:12px}
+#header .icon:hover{color:var(--brand);background:transparent}
+#header .obSearch{gap:11px;color:#a9bac9;background:#0b1219;border:1px solid #34424f;border-radius:6px;width:264px;padding:8px 12px;font-size:14px}
+.obSearch kbd{padding:1px 6px;border:1px solid #2e3945;border-radius:4px;font:13px Consolas}
+#header .obSearch .dxLaunch{font-size:14px;width:auto;flex:1;justify-content:start}
+.obTools .dxLaunch svg{display:none}
+#header .crumb strong,#header #dxSections{color:#d5e1eb;border-color:#34424f}
+#header [data-act=export]{background:#131e28;color:white;border-color:#354351}
+#header [data-act=export] span{display:none}
+#layout[data-page=overview] #main{padding-top:0}
+#sidebar .navitem.active{box-shadow:none;background:#133832;color:#58e6ca}
+#sidebar .navitem.active svg{color:#58e6ca}
+.navitem svg{width:20px;height:20px}
+#sidebar .brand{background:var(--shell);color:white}
+#sidebar .brand button{color:#d4dfed}
+@media(min-width:761px){
+ #layout .main{margin-left:0}
+ #layout #main{padding-left:calc(var(--pad) + var(--rail));max-width:calc(1700px + var(--rail))}
+ #layout #sidebar{top:68px;z-index:6;border-right-color:var(--hair)}
+ #layout #sidebar .brand{order:3;min-height:64px;border:0;justify-content:flex-start;padding:0 20px;flex-direction:row}
+ #layout #sidebar .brand strong{display:none}
+ #layout #sidebar #collapse:hover{background:#203044}
+ #layout #sidebar .brand #collapse svg{width:20px;height:20px}
+ #layout:not(.compact) #sidebar .brand #collapse:after,#layout #sidebar:is(:hover,:focus-within) .brand #collapse:after{content:'Pin menu';white-space:nowrap;font-size:14px}
+ #layout:not(.compact) #sidebar .brand #collapse:after{content:'Unpin menu'}
+ #layout #sidebar:is(:hover,:focus-within) .brand #collapse,#layout:not(.compact) #sidebar .brand #collapse{width:100%;justify-content:start}
+ #layout.compact #sidebar:focus-within{width:226px}
+ #layout.compact #sidebar:focus-within :is(.navitem span,.stamp){visibility:visible}
+ #layout.compact #sidebar:not(:hover,:focus-within) #nav{padding:22px 15px 0 15px;scrollbar-width:none}
+ #layout.compact #sidebar:not(:hover,:focus-within) .navitem{padding:0;justify-content:center;width:42px;height:42px;margin:0 0 9px;border-radius:8px}
+ #layout.compact #sidebar:not(:hover,:focus-within) .navitem span{display:none}
+ #layout.compact #sidebar:not(:hover,:focus-within) .navhead,#layout.compact #sidebar:not(:hover,:focus-within) .bottom,
+ #layout.compact #sidebar:not(:hover,:focus-within) .navitem:is([data-v=explore],[data-v=directory],[data-v=national],[data-v=compare],[data-v=highlights],[data-v=reports],[data-v=library],[data-v=freshness]){display:none}
+ #layout.compact #sidebar:not(:hover,:focus-within) .navitem[data-v=all]{margin-top:24px;position:relative}
+ #layout.compact #sidebar:not(:hover,:focus-within) .navitem[data-v=all]:before{content:'';position:absolute;top:-17px;width:32px;height:1px;background:var(--hair)}
+ #sidebar .navitem[data-v=overview]{margin-top:14px}
+ #layout.compact #sidebar:hover .navhead,#layout.compact #sidebar:focus-within .navhead{height:0;visibility:hidden;margin:0}
+ #layout.compact #sidebar:is(:hover,:focus-within) #nav{padding-top:8px}
+}
+@media(max-width:1340px){#header,#header:has(#dxSections),html[data-theme=light] #header{gap:16px;padding:0 20px}.obTabs{gap:17px}#header .obSearch{width:218px}.obTools{gap:14px}}
+@media(max-width:1190px){.obTabs{display:none}#layout.compact #sidebar:not(:hover,:focus-within) .navitem:is([data-v=directory],[data-v=national],[data-v=compare],[data-v=reports],[data-v=freshness]){display:flex}}
+@media(max-width:760px){
+ #header,#header:has(#dxSections),html[data-theme=light] #header{gap:10px;padding:0 14px;height:58px;min-height:58px}
+ #header .obLogo{font-size:20px;margin:0}
+ #header .obTools{gap:10px}
+ #header .obTools .obSearch{margin-right:0}#header .obSearch{width:auto;padding:0;border:none;gap:10px;background:none}
+ #header .obTools .dxLaunch svg{display:block;color:#f4f7fc}
+ #header .obTools :is(.obKey,[data-act=about]),#header .obSearch .dxLaunch span{display:none}
+ #header .icon,#header .obSearch button{min-width:26px;min-height:34px}
+ #header .crumb{display:none}
+ #header .obTools [data-act=export]{padding:0;width:32px}
+ #layout .main #main .obJump{flex-wrap:wrap}
+}
+@media(max-width:440px){#header .obTools [data-v=highlights]{display:none}}
+@media(max-width:365px){#header .obLogo{font-size:16px}#header .obTools,#header .obSearch{gap:5px}}
+.obJump{margin:26px 0 16px}.obJump select{max-width:min(100%,320px)}
+.ob{container-type:inline-size;--blue:#83baff}
+html[data-theme=light] .ob{--blue:#145eab}
+.ob .push{margin-left:auto}.ob .sm{font-size:13px}.ob .dots{border-radius:50%;display:inline-block;width:8px;height:8px;background:currentColor}
+.ob h2{line-height:normal;letter-spacing:normal}.ob h2 button{font:inherit;letter-spacing:inherit}
+.ob .btn{color:var(--ink);font-size:14px;font-weight:600;padding:0 17px;gap:9px;box-shadow:none}
+.ob .btn svg{width:17px;height:18px}
+.ob .pageTitle{height:107px}
+.ob .pageTitle h1{font-size:32px;letter-spacing:-1.1px;line-height:1.18}
+.ob .pageTitle h1 svg{margin-left:12px;color:var(--muted);width:22px;height:22px}
+.ob .meta{margin-top:7px;display:flex;align-items:center;color:var(--muted);font-size:14px;gap:9px}
+.ob .meta svg{height:15px;width:15px}
+.ob .btn{border:1px solid var(--border);background:var(--raised);border-radius:6px;height:39px}
+.ob .mint{color:var(--mint)}
+.ob .fill{background:var(--mint);border-color:var(--mint);color:#051f1e;font-weight:700}
+.ob .status{margin-right:12px;font-size:13px;gap:8px;color:#b0bfce}
+.ob .status .dots{box-shadow:0 0 0 4px #18382f}
+.ob .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.ob .card{border:1px solid var(--line);border-radius:11px;background:var(--surface);padding:21px 22px;min-width:0}
+.ob .tile{padding:18px 20px;height:139px;position:relative}
+.ob .tile .top{gap:8px;color:var(--ink2);font-size:14px;font-weight:600}
+.ob .tile .top svg{color:var(--color);width:17px}
+.ob .tile .top .push{color:var(--muted);font-size:12px;font-weight:400}
+.ob .tile strong{display:block;letter-spacing:-1px;font-size:34px;font-weight:600;margin:9px 0 4px;line-height:1.25}
+.ob .tile small{font-size:14px;font-weight:400;letter-spacing:0;color:var(--muted)}
+.ob .tile .trend{position:absolute;right:19px;bottom:28px}
+.ob .tile .sm{color:var(--color)}
+.ob .tile .sm svg{width:15px;margin-right:4px}
+.ob .cols{display:grid;grid-template-columns:1.85fr 1fr;gap:16px;margin-top:16px}
+.ob .left,.ob .right{display:grid;gap:16px;grid-template-rows:318px 272px}
+.ob .card h2{font-weight:600;font-size:18px;letter-spacing:-.3px}
+.ob .legend{gap:19px;min-height:41px;color:var(--ink2);font-size:13px}
+.ob .legend i{display:inline-block;width:18px;border-top:2px solid var(--mint);margin-right:7px;vertical-align:middle}
+.ob .tabs{display:flex;align-items:center;background:var(--bg);padding:3px;border-radius:6px;color:var(--muted);font-size:12px;font-weight:600}
+.ob .tabs button{padding:4px 12px}
+.ob .tabs .active{background:var(--soft);border-radius:4px;color:white}
+.ob .lineplot{width:100%;height:203px;display:block}
+.ob .sm svg{width:16px}
+.ob .space{margin-top:6px}
+.ob .heat{display:grid;grid-template-columns:131px repeat(12,1fr);align-items:center;gap:5px;font-size:13px;margin:16px 0 11px}
+.ob .heat .mo{color:var(--muted);text-align:center;font-size:12px}
+.ob .cell{height:29px;display:flex;align-items:center;justify-content:center;border-radius:4px;font-size:14px;font-weight:550}
+.ob .scale i{width:15px;height:10px;border-radius:1px;display:inline-block}
+.ob .legendend{font-size:12px;color:var(--muted)}
+.ob .right .card{padding:21px 22px}
+.ob .bench{display:grid;grid-template-columns:1.85fr .78fr .75fr .85fr;text-align:right;border-bottom:1px solid var(--hair);align-items:center;height:40px;font-size:14px}
+.ob .bench>*:first-child{text-align:left}
+.ob .bench b{font-weight:600}
+.ob .bench.head{font-size:12px;height:31px;margin-top:13px;color:var(--muted)}
+.ob .bench span{color:var(--ink2)}
+.ob .tagline{display:flex;gap:16px;color:var(--muted);font-size:12px;margin-top:15px}
+.ob .tagline i{margin-right:6px}
+.ob .right .trendrow{display:grid;grid-template-columns:32px auto 16px;gap:13px;align-items:center;margin-top:12px}
+.ob .box{font-size:16px;background:#1d302f;color:var(--mint);width:32px;height:32px;border-radius:6px;text-align:center;line-height:32px;font-weight:600}
+.ob .trendrow b{font-weight:600;font-size:14px}
+.ob .trendrow .sm{margin-top:2px;color:var(--muted)}
+.ob .right .more{margin-top:14px;padding-top:13px;border-top:1px solid var(--hair);font-size:13px}
+.ob .more svg{width:15px;margin-left:4px}
+.ob .right svg{color:#91a7bc}
+.ob .right h2+span{font-size:12px;color:var(--muted)}
+
+.ob .pageTitle{min-height:107px;height:auto;gap:14px;padding:14px 0}
+.ob .pageTitle h1{line-height:1.18;font-weight:700}
+.ob .pageTitle h1 button{display:inline-block;font:inherit;letter-spacing:inherit;gap:0;text-align:left}
+.ob .meta{font-weight:400;line-height:normal;text-align:left}
+.ob .status{font-weight:400}.ob .mint{color:var(--mint)}
+.ob .tiles{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.ob .tile{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;text-align:left;color:var(--ink);font-size:15px}
+.ob .tile .top{flex-wrap:nowrap}.ob .tile strong small{font-size:14px}
+.ob .tile .trend{width:min(36%,108px)}
+.ob .tile .sm{display:block;max-width:64%}
+.ob .cols{grid-template-columns:minmax(0,1.85fr) minmax(390px,1fr)}
+.ob .cols>div:only-child{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(470px,100%),1fr));grid-template-rows:auto}
+.ob .left,.ob .right{min-width:0;grid-template-rows:minmax(318px,auto) minmax(272px,auto)}
+.ob .left:has(>:only-child),.ob .right:has(>:only-child){grid-template-rows:auto}
+.ob .left:has(>:only-child) .obGraph{align-self:start}
+.ob .tabs button{font:inherit}.ob .tabs .active{color:var(--ink)}
+.ob .legend{display:flex;align-items:center;flex-wrap:wrap;gap:6px 19px;padding:0;margin:0}
+.ob .legend span{display:inline;font:inherit;white-space:nowrap}
+.ob .legend i{height:0;background:none;position:relative;top:1.5px}
+.ob .obHeat .cell{font-size:14px;padding:0;min-height:0;min-width:0;color:#f4f7fc;background:var(--soft)}
+.ob .obHeatScroll{overflow:auto}
+.ob .heat{min-width:640px}
+.ob .mo{font-weight:400}
+.ob .scale{display:inline-block;white-space:nowrap}
+.ob .bench,.ob .trendrow{width:100%;gap:0;justify-content:normal;font-size:14px}
+.ob .bench.head{font-size:12px}
+.ob button.bench{min-height:40px;height:auto;padding-block:5px}
+.ob .bench div{overflow-wrap:anywhere}
+.ob .right h2+.icon{height:18px;width:18px}
+.ob .right .trendrow{text-align:left;font-size:15px}.ob .right .card:first-child{padding-bottom:12px}
+.ob .trendrow .sm{display:block}
+.ob .right .more{flex-wrap:wrap}.ob .more button{font:inherit;gap:0;display:inline}
+.ob .more .mint svg{color:#91a7bc}
+.ob .priority .box{background:#382728;color:#ff987d}.ob .risk .box{background:#473527;color:#ffc575}
+.ob .recovery .box{background:#1b3046;color:#83baff}.ob .sustained .box{background:#133632;color:#58e6ca}
+.ob .obYears{display:block;font-size:12px;color:var(--muted);position:relative}
+.ob .obYears select{position:absolute;inset:0;opacity:0;width:100%;height:100%}
+.ob .obYears:focus-within{outline:2px solid var(--focus)}
+.ob .obHistory{position:relative;cursor:crosshair}
+.ob .obHistory output{position:absolute;top:2px;pointer-events:none;background:var(--raised);border:1px solid var(--border);border-radius:6px;padding:8px;color:var(--ink);white-space:nowrap;font-size:13px}
+.ob button:hover{color:var(--hi)}.ob .tile:hover{border-color:var(--accent)}
+.ob .btn.fill:hover,.ob button.cell:hover{filter:brightness(1.16);color:inherit}
+.ob .btn.fill:hover{background:var(--mint);color:var(--bg)}
+.obSr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+@container(max-width:1180px){
+ .ob .cols{grid-template-columns:minmax(0,1.6fr) minmax(365px,1fr)}
+ .ob .card,.ob .right .card{padding:18px 16px}
+ .ob .tile .top{flex-wrap:wrap;gap:5px}.ob .tile .trend{width:28%}
+ .ob .tile{height:155px}.ob .tile .sm{max-width:70%}
+ .ob .legend{gap:4px 10px;padding:8px 0}.ob .tagline{gap:8px;flex-wrap:wrap}
+ .ob .pageTitle{flex-wrap:wrap}
+ .ob .left,.ob .right{grid-template-rows:auto}
+ .ob .legendend{flex-wrap:wrap}
+}
+@container(max-width:1040px){
+ .ob .cols{display:flex;flex-direction:column}
+ .ob .right{grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));grid-template-rows:auto}
+ .ob .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ob .tile{height:139px}.ob .tile .trend{width:31%}
+ .ob .pageTitle .status{margin-right:0}
+}
+@container(max-width:720px){
+ .ob .pageTitle h1{font-size:26px}.ob .pageTitle{gap:10px;padding:18px 0}
+ .ob .tiles,.ob .cols,.ob .left,.ob .right{gap:10px}
+ .ob .tile{height:auto;padding:14px}.ob .tile .top{gap:6px}
+ .ob .tile strong{font-size:25px}.ob .tile strong small{font-size:12px}
+ .ob .tile .top .push{flex-basis:100%;font-size:12px}
+ .ob .tile .trend{display:none}.ob .tile .sm{max-width:100%;font-size:12px}
+ .ob .btn{padding:0 10px}.ob .card h2{font-size:16px}
+ .ob .legend .push{margin-left:0}.ob .legend{gap:6px 12px}
+ .ob .lineplot{height:auto;min-height:165px;font-size:18px}
+ .ob .obGraph>.between,.ob .obHeat>.between{flex-wrap:wrap}
+ .ob .heat>div:nth-child(13n+1){position:sticky;left:0;background:var(--surface);height:100%;display:flex;align-items:center}
+ .ob .legendend{gap:8px}
+}
+@container(max-width:490px){
+ .ob .card,.ob .right .card{padding:14px 12px}
+ .ob .tile .top{font-size:13px}.ob .tile .top svg{width:14px}.ob .tile strong{font-size:22px}
+ .ob .tile .sm svg{display:none}
+ .ob .bench{font-size:13px;grid-template-columns:1.52fr 1fr 1fr 1fr}
+ .ob .lineplot{font-size:26px;overflow:visible;min-height:125px}
+ .ob .lineplot :is(.obTick1,.obTick3,.obTick5){display:none}
+ .ob .lineplot text[x="0"]{transform:translateX(-18px)}
+ .ob .pageTitle .status{width:100%;justify-content:flex-start}
+ .ob .obYears{white-space:nowrap}
+ .ob .right .more button{font-size:12px}
+}
+@container(max-width:335px){
+ .ob .tile .top svg{display:none}.ob .btn svg{display:none}.ob .tile strong small{display:block}
+ .ob .right .trendrow{gap:7px}.ob .bench{font-size:12px}
+}
+
+/* Keep the reference palette on the dark canvas and use stronger contrast on paper. */
+html[data-theme=dark] #sidebar :is(.navitem:not(.active) svg,#collapse){color:#a0b2c5}
+html[data-theme=dark] .ob{--obNational:#ab9ced;--obStroke:#121b22;--obGlow:#58e6ca33}
+html[data-theme=light] .ob{--obNational:#6850bd;--obStroke:#fff;--obGlow:#00756333}
+html[data-theme=dark] .ob .lineplot{fill:#9eafc0}
+html[data-theme=dark] .ob .lineplot path[stroke="var(--hair)"]{stroke:#2b3945}
+html[data-theme=dark] .ob .legend{color:#c4cfdf}
+html[data-theme=dark] .ob .legend>span:nth-child(3) i{border-color:#a694ee!important}
+html[data-theme=dark] .ob .tabs{background:#0c131b}
+html[data-theme=dark] .ob .tabs .active{background:#2c3947;color:white}
+html[data-theme=dark] .ob .heat .mo{color:#abbbce}
+html[data-theme=dark] .ob .tile .top .push{color:#92a4b9}
+html[data-theme=dark] .ob .tile small{color:#9faec1}
+html[data-theme=dark] .ob .bench span{color:#bdcad9}
+html[data-theme=dark] .ob .tagline{color:#a7b7ca}
+html[data-theme=light] .ob .status{color:var(--muted)}
+html[data-theme=light] .ob .fill{color:white}
+html[data-theme=light] .ob button.cell{background:var(--border)}
+#header .obTools .obKey{flex-shrink:0}
+#header .obSearch .dxLaunch{white-space:nowrap}
+
+@media(max-width:760px){
+ html{--pad:14px}
+ #header .obTools .icon{width:26px}
+ .ob .meta{flex-wrap:nowrap}
+ .ob .pageTitle .row{justify-content:flex-start}
+ #layout .main #main .obJump .row{gap:6px}
+ .obJump .btn{padding-inline:8px;font-size:13px;gap:4px}
+ .obJump .btn svg{display:none}
+ .ob .obHistory .lineplot text{font-family:'Segoe UI',sans-serif}
+ .ob .obHeatScroll{scrollbar-width:thin}
+}
+@media(min-width:761px){
+ #layout #sidebar .brand{padding-left:20.5px}
+ #layout #sidebar #collapse{margin-bottom:22px}
+ #layout.compact #sidebar:not(:hover,:focus-within) #nav{padding-left:15.5px}
+}
+
+.obSites{margin-top:14px}
+@media(min-width:1191px){
+ /* Keep the icons under the pointer when their labels open. */
+ #layout.compact #sidebar:is(:hover,:focus-within) #nav{display:flex;flex-direction:column;padding:22px 15px 0}
+ #layout.compact #sidebar:is(:hover,:focus-within) .navhead{display:none}
+ #layout.compact #sidebar:is(:hover,:focus-within) .navitem{padding-left:11px;min-height:42px;height:42px;margin:0 0 9px;flex-shrink:0}
+ #layout.compact #sidebar:is(:hover,:focus-within) .navitem[data-v=all]{margin-top:15px}
+ #layout.compact #sidebar:is(:hover,:focus-within) .navitem:is([data-v=explore],[data-v=directory],[data-v=national],[data-v=compare],[data-v=highlights],[data-v=reports],[data-v=library],[data-v=freshness]){order:2;min-height:34px;height:34px;margin-bottom:2px}
+ #layout.compact #sidebar:is(:hover,:focus-within) .navitem[data-v=reports]{order:1}
+}
+@media(max-width:760px){
+ #header:has(#dxSections) .crumb{display:flex}
+ #header:has(#dxSections) .obLogo{display:none}
+ #header:has(#dxSections) #dxSections{width:auto;max-width:calc(100vw - 240px)}
+ #header:has(#dxSections) [data-v=highlights]{display:none}
+}
 </style>
 </head>
 <body>
@@ -1982,11 +2273,11 @@ function jointNote(){
  return `<div class="callout">${t} ${list.map(k=>btn('switch',esc(prettify(k))+'','','',k)).join(' ')}</div>`
 }
 function header(){
- $('nav').innerHTML=navGroups.map(g=>'<div class="navhead">'+g[0]+'</div>'+g.slice(1).filter(n=>n[0]!=='national'||db.national).map(([k,n,i])=>btn('go','<span>'+n+'</span>',i,'navitem'+(view===k?' active':''),k,n)).join('')).join('');
+ $('nav').innerHTML=navGroups.map(g=>'<div class="navhead">'+g[0]+'</div>'+g.slice(1).filter(n=>n[0]!=='national'||db.national).map(([k,n,i])=>btn('go','<span>'+n+'</span>',({safety:'Shield',performance:'ChartColumn',inspections:'ClipboardList'})[k]||i,'navitem'+(view===k?' active':''),k,n)).join('')).join('');
  $('nav').querySelector('.active')?.setAttribute('aria-current','page');
  $('bottom').innerHTML=btn('about','<span>About the data</span>','CircleHelp','navitem','','About the data')+btn('go',checkLabel(),'','stamp','freshness');
  let dark=document.documentElement.dataset.theme==='dark';
- $('header').innerHTML=`<div class="flex crumb">${iconbtn('mobile','Menu','Open menu')}<b class="navWord">Debriefed</b><span>Prison data</span>${ico('ChevronRight')}<strong>${pages[view][1]}</strong></div><div class="tools">${btn('go','<span>Find data</span>','FileSearch','btn dxLaunch','explore','Find measures and evidence')}${btn('find','<span>Find an establishment</span><kbd>/</kbd>','Search','find','','Find an establishment')}${iconbtn('theme',dark?'Sun':'Moon',dark?'Use light theme':'Use dark theme')}${btn('export','<span>Export CSV</span>','Download','btn','','Export this view as CSV')}</div>`;
+ $('layout').dataset.page=view;$('header').innerHTML=obHeader(dark);
  $('header').querySelector('[data-act=mobile]').classList.add('mobile');
  updateCollapse();
 }
@@ -2178,7 +2469,7 @@ function exportCSV(array,label){
  const blob=new Blob(['\uFEFF'+array.map(r=>r.map(cell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=label+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
 }
-function syncButton(){let b=$('header').querySelector('[data-act=export]');b.disabled=rowsExport.length<2;b.title=b.disabled?'No matching data to export':'Export '+number(rowsExport.length-1)+' rows as CSV'}
+function syncButton(){let b=document.querySelector('#layout [data-act=export]');if(!b)return;b.disabled=rowsExport.length<2;b.title=b.disabled?'No matching data to export':'Export '+number(rowsExport.length-1)+' rows as CSV'}
 function render(route){
  hideTip();graphDefs=[];header();rowsExport=[];
  document.title=(estatePages.includes(view)?pages[view][1]:full(selected)+' · '+pages[view][1])+' | Debriefed';
@@ -2208,6 +2499,8 @@ function go(v='overview',comparisonPeriod=null,route=null){
  if(!route){$('main').focus({preventScroll:true});navRecord()}
 }
 function click(act,v){
+ if(act==='obGroup'){obGroup(v);return}
+ if(act==='obCalendar'){go('safety',null,new URLSearchParams());dxJump('jump-monthly-safety-incidents');return}
  if(act.startsWith('dx')){dxAction(act,v);return}
  if(act.startsWith('ct')){ctAction(act,v);return}
  if(act.startsWith('cm')){cmAction(act,v);return}
@@ -2224,7 +2517,7 @@ function click(act,v){
  case 'collapse':navPinned=!navPinned;set('pinNav',navPinned?'yes':'no');updateCollapse();break;
  case 'mobile':toggleDrawer(true);break;
  case 'close-menu':toggleDrawer(false);break;
- case 'theme':{let h=document.documentElement;h.dataset.theme=h.dataset.theme==='dark'?'light':'dark';set('theme',h.dataset.theme);header();dxIndexSections();updateStars();syncButton();$('header').querySelector('[data-act=theme]').focus({preventScroll:true});break}
+ case 'theme':{let h=document.documentElement;h.dataset.theme=h.dataset.theme==='dark'?'light':'dark';set('theme',h.dataset.theme);header();if(view!=='overview')dxIndexSections();updateStars();syncButton();$('header').querySelector('[data-act=theme]').focus({preventScroll:true});break}
  case 'go':go(v);break;
  case 'close':$('dialog').close();break;
  case 'detail':modalRange='All';detail(v);break;
@@ -3091,7 +3384,8 @@ function overview(){
  const summary=keys.length?`<section class="panel quickRead">${miniHead(keys.some(i=>num(previous(i,last(i))?.[1]))?'Year-on-year changes':'Reported measures','Select a measure for its definition, history and source.',tabs)}${measureTable(keys)}<div class="row seam">${btn('go','All '+ids.length+' measures','Table2','btn','all')}${btn('go','Site sources','Database','btn','sources')}</div></section>`:`<section class="panel">${miniHead('Available publications','This unit has no separate numerical series.')}<div class="row">${btn('go','Inspection reports','FileText','btn','reports')}${btn('go','Prisoner surveys','MessageSquareText','btn','survey')}</div></section>`;
  const timeline=points('population').filter(p=>num(p[1])).length>=4?trend('population'):'';
  const showInspect=cap&&!rating&&!crowd;
- return chooseSite()+freshnessWarning()+jointNote()+pair(cap,rating||crowd||(showInspect?inspect:''))+facts+costCaution('perf_cost_prisoner',last('perf_cost_prisoner')?.[0])+returnHistory(['perf_cost_prisoner','wf_sickness'])+strengthPanel()+dxOverviewLinks(ids)+pair(incidents,outcomes,'overviewMiddle')+summary+pair(timeline,showInspect?'':inspect,'historyGrid');
+ const strengths=strengthPanel();
+ return obOverview()+pair(cap,rating||crowd||(showInspect?inspect:''))+facts+costCaution('perf_cost_prisoner',last('perf_cost_prisoner')?.[0])+returnHistory(['perf_cost_prisoner','wf_sickness'])+strengths+dxOverviewLinks(ids)+pair(incidents,outcomes,'overviewMiddle')+summary+pair(timeline,showInspect?'':inspect,'historyGrid');
 }
 function topic(){
  const ids=getIds(),groups=[...new Set(ids.map(id=>M[id].group))].sort();
@@ -5329,7 +5623,7 @@ document.addEventListener('change',e=>{
  if(id==='stYears'){stYears=Number(value);stFilter='all'}
  if(id==='stScope')stScope=value;
  stExpanded=false;
- stRefresh('#'+id)
+ stRefresh('#'+id);if(id!=='stScope')obRefresh()
 });
 
 // Keep the original workbook per establishment while aligning equivalent Table 21 windows.
@@ -5772,7 +6066,7 @@ function navStart(){
   const act=e.target.closest('[data-act]')?.dataset.act;
   if(!act&&!e.target.closest('[data-ev-date],[data-ev-reset],[data-ev-focus]'))return;
   navTyping=false;
-  if(['stJump','stFilter','stMore'].includes(act))navSection='strengths';
+  if(['stJump','stFilter','stMore','obGroup'].includes(act))navSection='strengths';
   if(act==='jumpMeasures')navSection='measureBrowser';
   if(view==='national'&&['dxNational','nationalItem'].includes(act))navSection='nat-'+e.target.closest('[data-act]').dataset.v;
   if(act==='cmJump'||act==='cmDisplay')navSection='cmMatrix';
@@ -6377,7 +6671,11 @@ function dxRows(){
   return `<section class="dxGroup"><div class="between"><h2>${dxTypes[k]}</h2>${list.length>4?btn('dxKind','See all '+number(list.length),'ChevronRight','textlink',k):''}</div>
    ${list.slice(0,4).map(x=>visible.get(x)).join('')}</section>`
  }).join('');
- $('results').innerHTML=bar+`<p class="dxGuide" role="status">${initial?'':number(items.length)+' matching entries. '}Measures cover all reporting units. Surveys, inspections and healthcare are for ${esc(full(selected))}. Files cover the full catalogue.</p>`+html
+ const sites=!dxKind&&norm(term).length>1?Object.keys(A).filter(k=>has(searchName(k),term)).sort((a,b)=>Number(A[b].kind==='Current')-Number(A[a].kind==='Current')||byName(a,b)):[];
+ const pins=sites.slice(0,5).map(k=>btn('switch',esc(full(k)),'MapPin','btn',k,'Open '+full(k)+' · '+A[k].kind));
+ if(sites.length>5)pins.push(btn('find','All establishments','Search','btn'));
+ if(sites.length&&!items.length)html='';
+ $('results').innerHTML=bar+(pins.length?'<div class="row dxJumps obSites">'+pins.join('')+'</div>':'')+`<p class="dxGuide" role="status">${initial?'':number(items.length)+' matching data entries. '}Measures cover all reporting units. Surveys, inspections and healthcare are for ${esc(full(selected))}. Files cover the full catalogue.</p>`+html
 }
 function dxAction(act,v){
  if(act==='dxRelated'&&M[v]){
@@ -6433,7 +6731,8 @@ function dxIndexSections(){
   h.dataset.jump=slug;
   entries.push([slug,name])
  }
- const crumb=$('header').querySelector('.crumb strong');
+ const crumb=document.querySelector(view==='overview'?'.obJump strong':'#header .crumb strong');
+ if(!crumb)return;
  crumb.outerHTML=`<select id="dxSections" aria-label="Jump to a section in ${esc(pages[view][1])}" title="Jump to a section">${options(entries,'')}</select>`;
  $('dxSections').options[0].disabled=true;
  $('dxSections').addEventListener('change',e=>{
@@ -6675,6 +6974,207 @@ function progressPanel(view){
   <small>${fmt(id,p[0][1])} → ${fmt(id,p[1][1])}</small>`,'prCost')).join('');
  return frame('What changed the cost per prisoner?',`<div class="prCosts">${cells}</div>`,'Cost per prisoner divides total spending by the average population. Bars show percentage changes from zero on the same scale. Figures use published rounded amounts in cash terms.')
 }
+
+// Operations workspace. The overview is a compact entry point to the existing
+// histories, sources, comparisons and performance assessment.
+function obHeader(dark){
+ const title=view==='overview'||['national','compare','directory','library'].includes(view)?'':`<div class="crumb"><strong>${esc(pages[view][1])}</strong></div>`;
+ const links=[['directory','Establishments'],['compare','Compare sites'],['national','National data'],['library','Sources']];
+ const current=view==='compare'||view==='national'?view:['library','sources','freshness'].includes(view)?'library':'directory';
+ const menu=links.filter(([k])=>k!=='national'||db.national).map(([k,t])=>btn('go',t,'','obTab'+(current===k?' on':''),k)).join('');
+ return `${iconbtn('mobile','Menu','Open menu')}${btn('go','Debriefed','','obLogo','overview','Debriefed overview')}
+ <div class="obTabs">${menu}</div>${title}
+ <div class="obTools"><div class="obSearch">
+ ${btn('find','','Search','obFind','','Find an establishment')}
+ ${btn('go','<span>Search data or prisons</span>','FileSearch','dxLaunch','explore','Find measures and evidence')}
+ ${btn('find','<kbd>/</kbd>','','obKey','','Find an establishment with /')}</div>
+ ${iconbtn('go','Star','Highlights','highlights')}${iconbtn('about','CircleHelp','About the data')}
+ ${iconbtn('theme','Settings2',dark?'Use light theme':'Use dark theme')}
+ ${view==='overview'?'':btn('export','<span>Export CSV</span>','Download','btn','','Export this view as CSV')}</div>`
+}
+function obTitle(){
+ const site=A[selected],where=site.hmpps_region==='London Group'&&site.country==='England'?'London, England':site.district?[site.district,site.country].filter(Boolean).join(', '):site.kind+' reporting unit';
+ const meta=[where,site.operator?sector(site):'',site.cohort?.replace(' & Resettlement',' & resettlement')||''].filter(Boolean);
+ return `<div class="between pageTitle"><div><h1><button type="button" data-act="find" title="Change establishment">${esc(full(selected))}${ico('ChevronDown')}</button></h1>
+ ${btn('profile',meta.map(esc).join(' &nbsp; / &nbsp; '),'MapPin','meta','','Open site details · '+full(selected))}</div>
+ <div class="row"><button type="button" class="row status" data-act="go" data-v="freshness"><i class="dots ${checkLabel().startsWith('Checked')?'mint':''}"></i> ${esc(checkLabel())}</button>
+ ${btn('export','Export CSV','Download','btn') }${btn('go','Compare sites','GitCompareArrows','btn fill','compare')}</div></div>`
+}
+function obPlot(key,values,col,width,height,lo,hi,left,top){
+ const nums=values.filter(num);
+ if(nums.length<2)return '';
+ lo=lo??Math.min(...nums);hi=hi??Math.max(...nums);
+ if(lo===hi){lo-=1;hi+=1}
+ const pts=values.map((v,i)=>num(v)?[i*width/(values.length-1)+left,top+height-height*(v-lo)/(hi-lo)]:null);
+ let svg=`<defs><linearGradient id="${key}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity="0.32"/><stop offset="1" stop-color="${col}" stop-opacity="0.01"/></linearGradient></defs>`;
+ let segment=[];
+ for(const [i,p] of pts.entries()){
+  if(!p)continue;
+  segment.push(p);
+  if(pts[i+1])continue;
+  const path='M'+segment.map(pair=>pair.join(',')).join(' L');
+  svg+=`<path d="${path}V${top+height}H${segment[0][0]}Z" fill="url(#${key})"/><path d="${path}" fill="none" stroke="${col}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${p[0]}" cy="${p[1]}" r="4" fill="${col}" stroke="var(--obStroke)" stroke-width="1.6"/>`;
+  segment=[]
+ }
+ return svg
+}
+function obHistory(id,n){
+ const series=rows(id),end=series.at(-1),bySlot=new Map(series.map(r=>[r[0],r]));
+ const start=Math.max(0,end[0]-n+1);
+ return Array.from({length:end[0]-start+1},(_,i)=>{
+  const t=start+i,r=bySlot.get(t);
+  return [t,r&&comparable(id,r,end)&&num(r[1])?r[1]:null]
+ })
+}
+function obTiles(young){
+ const tiles=[
+  ['population','Users','Population','var(--blue)'],
+  [young?'saf_youth_assault_rate':'saf_assault_rate','Shield','Assault rate','var(--mint)'],
+  ['wf_gap','BriefcaseBusiness','Officer staffing','var(--amber)'],
+  ['wf_sickness','Activity','Sickness','var(--purple)'],
+  ['operational_capacity','BedDouble','Capacity','var(--amber)'],
+  ['occupancy','Users','Occupancy','var(--purple)']
+ ].filter(([id])=>currentReturn(id)&&num(last(id)?.[1])).slice(0,4);
+ if(!tiles.length)return '';
+ return '<div class="tiles">'+tiles.map(([id,icon,name,col])=>{
+  const r=last(id),gap=id==='wf_gap',value=r[1],old=stEarlier(id,r,1).old;
+  const unit=gap?'FTE':id==='wf_sickness'?'days':id.includes('assault_rate')?young?'/ 100':'/ 1,000':id==='operational_capacity'?'places':id==='occupancy'?'%':'';
+  const diff=old?+(value-old[1]).toFixed(2):null;
+  const msg=gap?(value<0?'Below plan':value>0?'Above plan':'On plan'):!old?'No yearly comparison':diff===0?'No yearly change':number(Math.abs(diff),2)+(id==='wf_sickness'?' days':id==='occupancy'?' pp':'')+' in a year';
+  const arrow=gap?'CircleAlert':!diff?'Minus':diff<0?'ArrowDownRight':'ArrowUpRight';
+  const display=(value<0?'−':gap&&value>0?'+':'')+number(Math.abs(value),2);
+  const values=obHistory(id,gap?12:young&&id.includes('youth')?5:13).map(q=>q[1]);
+  return `<button type="button" class="card tile" data-act="detail" data-v="${id}" style="--color:${col}" title="${esc(M[id].label)} · History and source">
+   <span class="row top">${ico(icon)} ${name}<span class="push">${labelPeriod(id,r)}</span></span>
+   <strong>${display} <small>${unit}</small></strong><span class="sm">${ico(arrow)} ${diff&&!gap?'<span class="obSr">'+(diff<0?'Down':'Up')+'</span>':''}${msg}</span>
+   <svg class="trend" aria-hidden="true" viewBox="0 0 108 52" width="108" height="52">${obPlot('spark'+id,values,col,100,40,undefined,undefined,1,5)}</svg></button>`
+ }).join('')+'</div>'
+}
+
+function obChart(young,items){
+ const id=young?'saf_youth_assault_rate':'saf_assault_rate',item=items.find(x=>x.id===id);
+ if(!currentReturn(id)||!num(last(id)?.[1]))return '';
+ const series=obHistory(id,range==='All'?M[id].slots.length:(young?4:12)*parseInt(range));
+ const values=series.map(q=>q[1]),nums=values.filter(num);
+ if(nums.length<2)return `<section class="card obGraph"><div class="between"><h2>Assault rate</h2>${segment(range)}</div><p>Too few returns for a trend in this window.</p>${btn('detail','View the full history','History','btn',id)}</section>`;
+ const refs=[['Peers',item?.peer.value,'var(--amber)'],['National',item?.national.value,'var(--obNational)']].filter(q=>num(q[1]));
+ const all=nums.concat(refs.map(q=>q[1])),low=Math.min(...all),high=Math.max(...all);
+ const raw=Math.max(1,(high-low)/4),pow=10**Math.floor(Math.log10(raw)),step=[1,1.5,2,2.5,3,4,5,10].map(n=>n*pow).find(n=>n>=raw)||raw;
+ const lo=Math.floor(low/step)*step,hi=Math.max(lo+step,Math.ceil(high/step)*step);
+ const y=n=>12+155*(hi-n)/(hi-lo);
+ const ticks=Array.from({length:Math.round((hi-lo)/step)+1},(_,i)=>hi-step*i);
+ const xs=[...new Set(Array.from({length:Math.min(7,series.length)},(_,i)=>Math.min(series.length-1,Math.round(series.length*i/Math.min(6,series.length-1)))))];
+ const title='Assaults per '+(young?'100 young people':'1,000 prisoners');
+ const short=s=>s.replace(/(19|20)(\d{2})$/,'$2'),end=values.at(-1);
+ const axis=xs.map((idx,i)=>`<text class="obTick${i}" x="${i===xs.length-1?774:42+731*idx/(series.length-1)}" y="193" text-anchor="${i===0?'start':i===xs.length-1?'end':'middle'}">${short(period(id,series[idx]))}</text>`).join('');
+ return `<section class="card obGraph"><div class="between"><h2>${btn('detail',title,'','',id)}</h2><div class="tabs">${['1Y','3Y','5Y','All'].map(t=>`<button type="button" data-act="range" data-v="${t}" aria-pressed="${t===range}" class="${range===t?'active':''}">${t}</button>`).join('')}</div></div>
+ <div class="row legend"><span><i></i>${esc(A[selected].name)} · rolling year</span>
+ ${refs.map(([name,v,c])=>`<span><i style="border-top:2px dashed ${c}"></i>${name} ${number(v,2)}</span>`).join('')}
+ ${refs.length?`<span class="push muted">Benchmarks at ${period(id,last(id))}</span>`:''}</div>
+ <div class="obHistory" tabindex="0" role="slider" aria-label="${title} · use arrow keys to explore dates" aria-valuemin="0" aria-valuemax="${series.length-1}" aria-valuenow="${series.length-1}" aria-valuetext="${labelPeriod(id,last(id))} · ${number(end,2)}" data-series="${id}" data-start="${series[0][0]}">
+ <svg class="lineplot" viewBox="0 0 790 203" preserveAspectRatio="none" aria-hidden="true" font-size="13" fill="var(--muted)">
+ ${ticks.map(n=>`<path d="M42 ${y(n)}H773" stroke="var(--hair)"/><text x="0" y="${y(n)+4}">${number(n,2)}</text>`).join('')}${axis}
+ ${refs.map(([,v,c])=>`<path d="M42 ${y(v)}H773" stroke="${c}" stroke-width="1.4" stroke-dasharray="6 5"/>`).join('')}
+ ${obPlot('obMain',values,'var(--mint)',731,155,lo,hi,42,12)}
+ <circle cx="773" cy="${y(end)}" r="9" fill="var(--obGlow)"/><text text-anchor="end" x="776" y="${y(end)<44?y(end)+21:y(end)-16}" font-weight="600" fill="var(--mint)">${number(end,2)}</text></svg>
+ <output hidden></output></div></section>`
+}
+function obCursor(el,index){
+ const id=el.dataset.series,max=+el.getAttribute('aria-valuemax'),n=Math.max(0,Math.min(max,Math.round(index)));
+ const t=+el.dataset.start+n,r=rows(id).find(q=>q[0]===t)||[t,null],out=el.querySelector('output');
+ const text=labelPeriod(id,r)+' · '+(num(r[1])?number(r[1],2):'No return');
+ el.setAttribute('aria-valuenow',n);el.setAttribute('aria-valuetext',text);
+ out.hidden=false;out.textContent=text;
+ out.style.left=(42+731*n/max)/790*100+'%';
+ out.style.transform='translateX(-'+n/max*100+'%)'
+}
+document.addEventListener('pointermove',e=>{
+ const el=e.target.closest('.obHistory');if(!el)return;
+ const b=el.getBoundingClientRect();obCursor(el,((e.clientX-b.left)/b.width*790-42)/731*+el.getAttribute('aria-valuemax'))
+});
+for(const event of ['focusout','pointerout'])document.addEventListener(event,e=>{
+ const el=e.target.closest('.obHistory');if(el&&!el.contains(e.relatedTarget))el.querySelector('output').hidden=true
+});
+document.addEventListener('keydown',e=>{
+ const el=e.target.closest('.obHistory');if(!el)return;
+ const i=+el.getAttribute('aria-valuenow'),n=({ArrowLeft:i-1,ArrowDown:i-1,ArrowUp:i+1,ArrowRight:i+1,Home:0,End:+el.getAttribute('aria-valuemax')})[e.key];
+ if(num(n)){e.preventDefault();obCursor(el,n)}
+ if(e.key==='Escape')el.querySelector('output').hidden=true
+});
+function obHeat(){
+ const metrics=[['saf_assaults_month','All assaults'],['saf_staff_month','On staff'],['saf_prisoner_month','Between prisoners'],['saf_harm_month','Self-harm']];
+ const id=metrics[0][0],slots=M[id].slots.slice(-12);
+ if(!metrics.some(([k])=>rows(k).some(r=>slot(k,r)[0]>=slots[0][0]&&num(r[1]))))return '';
+ const band=metrics.map(([key,name])=>{
+  const map=new Map(rows(key).map(r=>[slot(key,r)[0],r[1]])),values=slots.map(s=>map.get(s[0])),numbers=values.filter(num);
+  const min=Math.min(...numbers),max=Math.max(...numbers);
+  return `<div>${name}</div>`+values.map((v,i)=>{
+   const light=num(v)?19+33*(v-min)/(max-min||1):0;
+   const text=num(v)?number(v):'—',label=name+' · '+slots[i][1]+' · '+(num(v)?text:symbolLabel(key,v)||'No return');
+   return `<button type="button" class="cell" data-act="detail" data-v="${key}" aria-label="${esc(label)}" title="${esc(label)}" style="${light?'background:hsl(205 61% '+light+'%)':''}">${text}</button>`
+  }).join('')
+ }).join('');
+ return `<section class="card obHeat"><div class="between"><h2>Monthly incidents</h2>${btn('obCalendar',esc(slots[0][1])+' – '+esc(slots.at(-1)[1])+' '+ico('ChevronDown'),'CalendarDays','sm muted row','','Explore monthly safety incidents')}</div>
+ <div class="obHeatScroll"><div class="heat"><div></div>${slots.map(s=>'<div class="mo">'+esc(s[1].split(' ')[0])+'</div>').join('')}${band}</div></div>
+ <div class="between legendend"><span>Colours compare months within each row. Assault categories overlap.${band.includes('>—<')?' A dash means missing or withheld.':''}</span><span class="scale">Fewer &nbsp; ${[19,28,37,46,52].map(v=>`<i style="background:hsl(205 61% ${v}%)"></i>`).join(' ')} &nbsp; More</span></div></section>`
+}
+
+function obBench(items,young){
+ const names=young?{saf_youth_assault_rate:'Assault rate',saf_youth_staff_rate:'On staff',saf_youth_peer_rate:'On peers',saf_youth_harm_rate:'Self-harm rate'}:
+ {saf_crowding:'Crowding',saf_assault_rate:'Assault rate',perf_harm:'Self-harm rate',wf_sickness:'Sickness days'};
+ const shortlist=Object.keys(names).map(id=>items.find(x=>x.id===id)).filter(Boolean);
+ const lines=[...shortlist,...items.filter(x=>!shortlist.includes(x))].slice(0,4);
+ return `<section class="card"><div class="between"><h2>Benchmark check</h2>${iconbtn('obGroup','ArrowUpRight','See all benchmarks','all')}</div><div class="muted sm space">Latest results against the same reporting period</div>
+ <div class="bench head"><div>Measure</div><div>Site</div><div>Peers</div><div>National</div></div>
+ ${lines.map(x=>{
+  const {id,side,peer,national,value}=x;
+  const tone=({strength:'mint',mixed:'amber',improve:'pink',partial:'muted'})[side];
+  const amount=v=>num(v)?number(v,2)+(M[id].unit==='%'?'%':''):'—';
+  const label=stLabel(id)+' · '+readable(labelPeriod(id,x.row))+' · '+stLabels[side]+' · Site '+fmt(id,value)+' · Peers '+amount(peer.value)+' · National '+amount(national.value);
+  return `<button type="button" class="bench" data-act="dxMetric" data-v="${id}" title="${esc(label)}" aria-label="${esc(label)}"><div>${esc(names[id]||stLabel(id))}</div><b style="color:var(--${tone})">${amount(value)}</b><span>${amount(peer.value)}</span><span>${amount(national.value)}</span></button>`
+ }).join('')}
+ <div class="tagline"><span><i class="dots mint"></i>Better than both</span><span><i class="dots" style="color:var(--amber)"></i>Mixed</span><span><i class="dots" style="color:var(--pink)"></i>Worse than both</span></div></section>`
+}
+function obTrajectory(items){
+ const matches=k=>items.filter(x=>stQuadrant(x)===k);
+ const list=['priority','recovery','sustained','risk'].sort((a,b)=>Number(!!matches(b).length)-Number(!!matches(a).length));
+ const lastKey=list.pop(),n=matches(lastKey).length;
+ const short={saf_crowding:'Crowding',perf_housed:'First-night housing'};
+ const cards=list.map(key=>{
+  const rows=matches(key),count=rows.length;
+  const text=rows.slice(0,2).map(({id},i)=>{
+   const word=short[id]||stLabel(id);return i?word[0].toLowerCase()+word.slice(1):word
+  }).join(', ')+(count>2?' and '+(count-2)+' more':'');
+  const label=key==='sustained'&&count===1?'Sustained strength':ctBands[key][0];
+  return `<button type="button" data-act="obGroup" data-v="${key}" class="trendrow ${key}"><span class="box">${count}</span><span><b>${label}</b><span class="sm">${esc(text||'No measures in this group')}</span></span>${ico('ChevronRight')}</button>`
+ }).join('');
+ return `<section class="card obTraj"><div class="between"><h2>Performance trajectory</h2>
+ <label class="obYears">${stYears} year${stYears===1?'':'s'} ${ico('ChevronDown')}<select id="obYears" aria-label="Trajectory period">${options([[1,'1 year'],[3,'3 years']],stYears)}</select></label></div>
+ ${cards}<div class="between more">${btn('obGroup',n+' '+ctBands[lastKey][0].toLowerCase(),'','muted',lastKey)}
+ <button type="button" class="mint" data-act="obGroup" data-v="all">See all ${items.length} measures ${ico('ArrowRight')}</button></div></section>`
+}
+function obPanels(){
+ const young=A[selected].cohort==='Children',items=stResults(selected,'both',stYears);
+ const left=obChart(young,items)+(young?'':obHeat());
+ const right=items.length?obBench(items,young)+obTrajectory(items):'';
+ return obTiles(young)+(left||right?`<div class="cols">${left?'<div class="left">'+left+'</div>':''}${right?'<div class="right">'+right+'</div>':''}</div>`:'')
+}
+function obOverview(){
+ return `<div class="ob">${obTitle()}${freshnessWarning()}${jointNote()}${A[selected].kind==='Current'?'<div id="obPanels">'+obPanels()+'</div>':''}</div>
+ <div class="between obJump"><div class="row">${btn('profile','Site details','Info','btn')}${btn('stJump','Strengths','ArrowDown','btn')}${btn('go','All measures','Table2','btn','all')}</div><strong>Overview</strong></div>`
+}
+function obRefresh(){
+ if($('obPanels'))$('obPanels').innerHTML=obPanels()
+}
+function obGroup(key){
+ stScope='both';stFilter=key;stExpanded=false;
+ stRefresh('#stScope');stJump();navSection='strengths'
+}
+document.addEventListener('change',e=>{
+ if(e.target.id!=='obYears')return;
+ stYears=+e.target.value;stFilter='all';stExpanded=false;
+ stRefresh('#stYears');obRefresh();$('obYears').focus({preventScroll:true})
+});
 
 init().catch(e=>{console.error(e);$('main').innerHTML='<div class="panel">Unable to open the data. Use a current version of Chrome, Edge or Firefox. Reload the file to try again.</div>'});
 

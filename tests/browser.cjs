@@ -112,6 +112,40 @@ const base=new URL(process.argv[2]||pathToFileURL(path.resolve(__dirname,'../ind
    }
   }
   await load('wandsworth');
+  // The operations summary and the full reports must use the same live returns.
+  assert(await run(()=>[...document.querySelectorAll('.ob .tile')].length===4&&
+   [...document.querySelectorAll('.ob .tile')].every(b=>currentReturn(b.dataset.v)&&num(last(b.dataset.v)[1]))));
+  const boardParity=()=>run(()=>{
+   const items=stResults(selected,'both',stYears);
+   return [...document.querySelectorAll('.ob .trendrow')].every(b=>
+    Number(b.querySelector('.box').textContent)===items.filter(x=>stQuadrant(x)===b.dataset.v).length)&&
+    [...document.querySelectorAll('.ob button.bench')].every(b=>{
+     const x=items.find(y=>y.id===b.dataset.v);
+     const display=n=>num(n)?number(n,2)+(M[x.id].unit==='%'?'%':''):'—';
+     return x&&[x.value,x.peer.value,x.national.value].every((v,i)=>b.children[i+1].textContent===display(v));
+    });
+  });
+  assert(await boardParity());
+  await page.selectOption('#obYears','3');
+  assert.equal(await page.inputValue('#stYears'),'3');
+  assert(await boardParity());
+  await page.selectOption('#stYears','1');
+  assert.equal(await page.inputValue('#obYears'),'1');
+  await page.locator('.obGraph [data-v="1Y"]').click();
+  assert.equal(await page.getAttribute('.obHistory','aria-valuemax'),'11');
+  await page.locator('.obHistory').press('ArrowLeft');
+  assert.equal(await page.getAttribute('.obHistory','aria-valuenow'),'10');
+  await page.locator('.obGraph [data-v="3Y"]').click();
+  assert.equal(await page.locator('.obHeat .cell').count(),48);
+  await page.locator('.obHeat .cell').first().click();
+  assert.equal(await run(()=>detailKey),'saf_assaults_month');
+  await page.keyboard.press('Escape');
+  await page.waitForFunction(()=>!$('dialog').open&&!new URLSearchParams(location.hash.slice(1)).has('detail'));
+  await page.locator('.obTraj .trendrow').first().click();
+  assert(await run(()=>stFilter===document.querySelector('.obTraj .trendrow').dataset.v));
+  await page.locator('.obTraj [data-v=all]').click();
+  assert.equal(await run(()=>stFilter),'all');
+  console.log('Operations overview, peer and national parity, timelines and monthly incident history passed.');
   assert.equal(await page.locator('.stTrajectory button').count(),4);
   await page.locator('.stTrajectory button:enabled').first().click();
   assert(await run(()=>[...document.querySelectorAll('.stCard')].every(b=>stQuadrant(stResults().find(x=>x.id===b.dataset.v))===stFilter)));

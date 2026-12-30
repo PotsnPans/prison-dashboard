@@ -166,7 +166,11 @@ function dxRows(){
   return `<section class="dxGroup"><div class="between"><h2>${dxTypes[k]}</h2>${list.length>4?btn('dxKind','See all '+number(list.length),'ChevronRight','textlink',k):''}</div>
    ${list.slice(0,4).map(x=>visible.get(x)).join('')}</section>`
  }).join('');
- $('results').innerHTML=bar+`<p class="dxGuide" role="status">${initial?'':number(items.length)+' matching entries. '}Measures cover all reporting units. Surveys, inspections and healthcare are for ${esc(full(selected))}. Files cover the full catalogue.</p>`+html
+ const sites=!dxKind&&norm(term).length>1?Object.keys(A).filter(k=>has(searchName(k),term)).sort((a,b)=>Number(A[b].kind==='Current')-Number(A[a].kind==='Current')||byName(a,b)):[];
+ const pins=sites.slice(0,5).map(k=>btn('switch',esc(full(k)),'MapPin','btn',k,'Open '+full(k)+' · '+A[k].kind));
+ if(sites.length>5)pins.push(btn('find','All establishments','Search','btn'));
+ if(sites.length&&!items.length)html='';
+ $('results').innerHTML=bar+(pins.length?'<div class="row dxJumps obSites">'+pins.join('')+'</div>':'')+`<p class="dxGuide" role="status">${initial?'':number(items.length)+' matching data entries. '}Measures cover all reporting units. Surveys, inspections and healthcare are for ${esc(full(selected))}. Files cover the full catalogue.</p>`+html
 }
 function dxAction(act,v){
  if(act==='dxRelated'&&M[v]){
@@ -222,7 +226,8 @@ function dxIndexSections(){
   h.dataset.jump=slug;
   entries.push([slug,name])
  }
- const crumb=$('header').querySelector('.crumb strong');
+ const crumb=document.querySelector(view==='overview'?'.obJump strong':'#header .crumb strong');
+ if(!crumb)return;
  crumb.outerHTML=`<select id="dxSections" aria-label="Jump to a section in ${esc(pages[view][1])}" title="Jump to a section">${options(entries,'')}</select>`;
  $('dxSections').options[0].disabled=true;
  $('dxSections').addEventListener('change',e=>{

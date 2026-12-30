@@ -226,5 +226,5 @@ document.addEventListener('change',e=>{
  if(id==='stYears'){stYears=Number(value);stFilter='all'}
  if(id==='stScope')stScope=value;
  stExpanded=false;
- stRefresh('#'+id)
+ stRefresh('#'+id);if(id!=='stScope')obRefresh()
 });

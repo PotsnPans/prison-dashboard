@@ -4,6 +4,12 @@
 
 Press **/** to find an establishment. Select any figure for its reporting period, definition, publication and history. Stars save a selection in your browser under **Highlights**. CSV exports include the relevant source links. The separate England and Wales view covers national figures that cannot be assigned to one establishment.
 
+## Operations overview
+
+The opening cards link to each measure’s full history and source. Use the assault chart controls to change the time window and the arrow keys to inspect a month. The dashed lines show the peer and national site means for the latest labelled period. The monthly incident grid uses a separate colour scale for each row. Select a cell for the underlying series.
+
+Select a benchmark row for the distribution across reporting sites. The performance trajectory uses both benchmarks and shares its one-year or three-year setting with the full assessment below. Select a group to filter that assessment. **See all** restores the complete list. The original population, staffing, performance, inspection, survey, cost and release analyses follow the summary.
+
 ## Find a figure and check its context
 
 Open [Find data](https://potsnpans.github.io/prison-dashboard/?page=explore&site=wandsworth) from the header. Start with a question about the selected prison or try a word such as **crowding**, **staffing** or **employment**. The measures and source files cover the full collection. Survey answers, inspection extracts and healthcare registrations follow the selected prison. A file match identifies a publication in the catalogue. Search does not read every cell of every workbook.
