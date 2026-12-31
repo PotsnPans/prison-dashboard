@@ -92,7 +92,13 @@ function editComparisonSites(){
  $('cpClear').onclick=()=>{update([]);query.focus()};
  $('cpMoJ').onclick=()=>{update(chosen.concat(cmPickerGroups().get(reference())||[]));apply.focus()};
  add.onclick=()=>{update(chosen.concat(remainingPeers()));apply.focus()};
- apply.onclick=()=>{if(chosen.length)cmSaveSites([...chosen])};
+ apply.onclick=()=>{
+  if(!chosen.length)return;
+  cmSaveSites([...chosen]);
+  navSection='';
+  navRecord();
+  document.querySelector('[data-act=cmChoose]')?.focus()
+ };
  list.addEventListener('change',e=>{
   const key=e.target.value;
   update(e.target.checked?chosen.concat(key):chosen.filter(k=>k!==key));

@@ -1,4 +1,11 @@
 .cmhPanel{container-type:inline-size;border-top:1px solid var(--line);margin-top:16px;color:var(--ink);text-align:left}
+.cmhPanel.cmhLinked{margin-top:0}
+.cmhHeading,.cmhPicker{display:flex;gap:8px 14px;align-items:center;flex-wrap:wrap;min-width:0}
+.cmhHeading h2{font-size:18px;letter-spacing:-.4px;line-height:1.22;font-weight:600}
+.cmhHeading span{font-size:13px;color:var(--muted)}
+.cmhPicker .btn{font-size:13px;height:36px}
+.cmhPicker .btn:enabled{background:var(--primary);border-color:var(--primary);color:white}
+.cmhPicker .btn:enabled:hover{filter:brightness(1.12)}
 .cmhPanel summary,.cmhControls,.cmhControls label,.cmhBands,.cmhKey,.cmhKey span,.cmhScale{display:flex;align-items:center}
 .cmhPanel summary{list-style:none;cursor:pointer;gap:9px;padding:16px 0 3px;color:var(--hi);font-size:15px;font-weight:700;flex-wrap:wrap}
 .cmhPanel summary::-webkit-details-marker{display:none}
@@ -8,18 +15,24 @@
 .cmhPanel summary small{font-size:13px;font-weight:450;color:var(--muted);margin-left:auto}
 .cmhBody{padding-top:14px;position:relative}
 .cmhControls,.cmhScale{justify-content:space-between;flex-wrap:wrap;gap:10px 20px}
-.cmhControls label{gap:10px;flex-wrap:wrap;font-size:14px;color:var(--ink2)}
+.cmhControls label{gap:10px;flex-wrap:wrap;font-size:14px;color:var(--ink2);min-width:0}
 .cmhControls select{background:var(--raised);color:var(--ink);font-size:14px;max-width:100%}
 .cmhBands{gap:3px;border-radius:10px;background:var(--soft);padding:3px}
 .cmhBands button{font-size:14px;min-height:32px;padding:4px 13px;color:var(--ink2);font-weight:600;border-radius:7px}
 .cmhBands button:hover{color:var(--hi)}
 .cmhBands [aria-pressed=true]{background:var(--raised);box-shadow:var(--shadow);color:var(--hi)}
+.cmhLinked .cmhBands{border-radius:6px;background:var(--bg);gap:2px;color:var(--muted)}
+.cmhLinked .cmhBands button{font-weight:400;font-size:13px;line-height:1.4;padding:4px 10px;border-radius:4px}
+.cmhLinked .cmhBands [aria-pressed=true]{background:#344355;color:white;font-weight:600}
 .cmhKey,.cmhScale,.cmhNote,.cmhDiff{font-size:13px;line-height:1.5;color:var(--muted)}
-.cmhKey{gap:5px 20px;flex-wrap:wrap;margin:16px 0 10px}
+.cmhKey{gap:5px 20px;flex-wrap:wrap;padding:10px 0}
+.cmhLinked .cmhKey{background:var(--surface);position:sticky;top:66px;z-index:1}
+@media(max-width:760px){.cmhLinked .cmhKey{top:58px}}
+.cmhDate{margin-left:auto;color:var(--ink2);font-weight:600}
 .cmhKey span{gap:8px}
-.cmhKey span:before{content:'';display:block;width:24px;border-top:3px solid var(--accent)}
-.cmhKey span:last-child:before{border-top:2px dashed var(--muted)}
-.cmhRow{display:grid;grid-template-columns:minmax(130px,1fr) minmax(0,3fr) minmax(145px,1fr);align-items:center;gap:14px;padding:9px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.cmhKey span:before{content:'';display:block;width:18px;border-top:2px solid var(--mint)}
+.cmhKey .cmhNational:before{border-top:2px dashed var(--purple)}
+.cmhRow{display:grid;grid-template-columns:minmax(130px,1fr) minmax(0,3fr) minmax(165px,1fr);align-items:center;gap:14px;padding:8px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
 .cmhRow:first-child{border-top-color:var(--border)}
 .cmhRow:last-child{border-bottom:1px solid var(--border)}
 .cmhName{font-weight:650;font-size:15px;color:var(--ink2)}
@@ -31,9 +44,9 @@
 .cmhGraph path,.cmhGraph line,.cmhGraph circle{vector-effect:non-scaling-stroke}
 .cmhGraph path{fill:none;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round}
 .cmhGraph .cmhGrid{stroke:var(--line);stroke-width:1}
-.cmhMean,.cmhRow:first-child .cmhDot{color:var(--muted)}
+.cmhMean,.cmhRow[data-series="0"] .cmhDot{color:var(--purple)}
 .cmhMean path{stroke-width:1.8;stroke-dasharray:4 5}
-.cmhSite,.cmhDot{color:var(--accent)}
+.cmhSite,.cmhDot{color:var(--mint)}
 .cmhSite path{stroke-width:2.5}
 .cmhGraph circle{fill:currentColor}
 .cmhCursor{stroke:var(--ink2);stroke-width:1;opacity:.55}
@@ -47,11 +60,16 @@
  .cmhGraph svg{height:54px}
  .cmhValues b{font-size:16px}
  .cmhScale{gap:4px}
+ .cmhDate{flex-basis:100%;margin-left:0}
+ .cmhLinked .cmhBands button{min-height:36px}
 }
 @container(max-width:420px){
  .cmhPanel summary small{flex-basis:100%;padding-left:27px}
  .cmhControls label{width:100%;justify-content:space-between}
  .cmhBands{width:100%}
  .cmhBands button{flex:1}
- .cmhKey{margin:12px 0}
+ .cmhPicker,.cmhPicker .btn{width:100%}
+ .cmhKey{gap:5px 10px}
+ .cmhKey span{gap:5px}
+ .cmhKey span:before{width:13px}
 }

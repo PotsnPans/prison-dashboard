@@ -53,8 +53,6 @@
 .ctCommon button:hover{text-decoration:underline}
 .ctArrows[hidden]{display:none}
 .ctArrows button:first-child svg{transform:rotate(180deg)}
-.ctInspection{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px;padding:12px 15px;border-left:3px solid var(--hi);background:var(--cr-blue-soft);margin:10px 0 14px;border-radius:8px;font-size:14px;line-height:1.55}
-.ctInspection .textlink{margin-left:auto;font-size:13px}
 .cmLine.ctPicked{box-shadow:inset 3px 0 0 var(--hi);background:var(--cr-blue-soft)}
 @container(max-width:995px){
  .ctSettings{gap:10px 12px}

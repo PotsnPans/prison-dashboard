@@ -1,0 +1,59 @@
+/* Align each reading and both benchmarks, including when a name wraps. */
+.lcsGroup{container-type:inline-size;max-width:100%;--obStroke:var(--lvStroke)}
+#lcSitesStrip{--visible:min(4,var(--sites));position:relative;display:grid;grid-template-rows:repeat(5,auto);grid-auto-flow:column;grid-auto-columns:calc(100% / var(--visible));background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:9px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--border) transparent;scroll-snap-type:x proximity}
+.lcsCard{--tone:var(--blue);grid-row:1/-1;display:grid;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr);align-items:center;text-align:left;gap:0;padding:14px 19px;scroll-snap-align:start;line-height:1.4;overflow-wrap:anywhere;justify-content:stretch}
+.lcsCard+.lcsCard{border-left:1px solid var(--line)}
+.lcsCard:hover{background:var(--soft)}
+.lcsCard[aria-pressed=true]{--tone:var(--mint);background:var(--lvActive);box-shadow:inset 0 3px 0 var(--tone)}
+.lcsCard:focus-visible{outline-offset:-4px}
+.lcsName,.lcsReading,.lcsName small,.lcsBench,.lcsNav{display:flex;align-items:center}
+.lcsName,.lcsReading{justify-content:space-between;gap:6px}
+.lcsName b{font-size:15px;font-weight:600}
+.lcsName small{flex-shrink:0;gap:4px;font-size:12px;color:var(--hi)}
+.lcsName svg{height:14px;width:14px}
+.lcsReading{margin:7px 0 3px;min-height:40px}
+.lcsReading strong{font-size:29px;letter-spacing:-1px;font-weight:600;line-height:1.2}
+.lcsReading strong.lcsWide{font-size:23px;letter-spacing:-.6px}
+.lcsReading small{font-size:14px;font-weight:400;letter-spacing:0;white-space:nowrap}
+.lcsSpark,.lcsScale{flex:0 0 auto;max-width:28%}
+.lcsScale{display:flex;gap:4px;width:82px}
+.lcsScale i{flex:1;height:7px;border-radius:2px;background:var(--border)}
+.lcsScale i.filled{background:var(--tone)}
+.lcsChange{color:var(--lvChange);font-size:13px;margin-bottom:11px}
+.lcsChange span{color:var(--signal,var(--ink2));font-weight:600}
+.lcsBench{color:var(--muted);justify-content:space-between;gap:6px;font-size:13px;align-self:stretch;padding:3px 0}
+.lcsChange+.lcsBench{border-top:1px solid var(--line);padding-top:9px}
+.lcsBench b{font-size:14px;font-weight:600;color:var(--ink2)}
+.lcsBench>span:first-child{min-width:57px}
+.lcsResult{color:var(--ink2);margin-left:auto;text-align:right}
+.lcsNone{font-size:12px;color:var(--muted)}
+.lcsBench .cmVerdict{display:flex;flex-wrap:wrap;justify-content:end;align-items:baseline;gap:0 6px;background:none;min-width:0;padding:0;color:var(--signal);border-radius:0}
+.lcsBench .cmVerdict b{font-size:13px;color:inherit}
+.lcsBench .cmVerdict>span{font-size:13px;min-width:59px;text-align:right}
+.lcsNav{justify-content:end;gap:6px;color:var(--muted);font-size:13px;margin-top:5px}
+.lcsNav button{background:var(--surface);border:1px solid var(--border);border-radius:6px;height:32px}
+.lcsNav button:first-child svg{transform:rotate(180deg)}
+.lcsNav span{min-width:75px;text-align:center}
+@container(max-width:1200px){#lcSitesStrip{--visible:min(3,var(--sites))}}
+@container(max-width:900px){#lcSitesStrip{--visible:min(2,var(--sites))}}
+@container(max-width:600px){
+ #lcSitesStrip{scroll-snap-type:x mandatory}
+ .lcsCard{padding:12px 10px}
+ .lcsName,.lcsReading{flex-wrap:wrap;gap:3px}
+ .lcsName{align-self:start;align-content:start}
+ .lcsName b{font-size:14px}
+ .lcsReading{min-height:0}
+ .lcsReading strong{font-size:23px;letter-spacing:-.6px}
+ .lcsReading strong.lcsWide{font-size:18px}
+ .lcsReading small,.lcsChange{font-size:12px}
+ .lcsChange{margin-bottom:8px}
+ .lcsCard:not(:only-child) :is(.lcsSpark,.lcsScale){display:none}
+ .lcsBench{display:grid;grid-template-columns:1fr auto;gap:1px 4px;align-content:start;border-top:1px solid var(--line);padding:6px 0;font-size:12px}
+ .lcsChange+.lcsBench{padding-top:6px}
+ .lcsBench:last-child{padding-bottom:0}
+ .lcsBench>span:first-child{min-width:0}
+ .lcsBench b,.lcsBench .cmVerdict b{font-size:12px}
+ .lcsResult{grid-column:1/-1;justify-self:stretch;text-align:left;margin:0}
+ .lcsBench .cmVerdict{justify-content:space-between}
+ .lcsBench .cmVerdict>span{min-width:0;font-size:12px}
+}

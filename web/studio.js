@@ -23,6 +23,7 @@ function lvTopics(){
  return '<nav class="lvTopics" aria-label="Establishment topics">'+links.join('')+'</nav>'+reports
 }
 function lvPlaceNav(){
+ if(view==='compare')return;
  if(view!=='overview'){
   const title=$('main').querySelector('.titlebar');
   if(title)title.insertAdjacentHTML('afterend',lvTopics());

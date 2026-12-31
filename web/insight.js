@@ -26,8 +26,12 @@ function peerScale(id,value,peers,med){
  <div class="between"><small>${fmt(id,low)}</small><small>${peers.length} peers · same function</small><small>${fmt(id,high)}</small></div></div>`;
 }
 // Method breaks apply to year comparisons and display periods. Keep the original rows in the source table.
+function changedCrowdingUnit(id,k,day,otherDay){
+ return id==='saf_crowding'&&['felthama','felthamb','parcadult','parcypu'].includes(k)&&(day>='2026-03-31')!==(otherDay>='2026-03-31')
+}
 function comparable(id,a,b,k=selected){
  const [da,pa]=slot(id,a),[dbDate,pb]=slot(id,b);
+ if(changedCrowdingUnit(id,k,da,dbDate))return false;
  if(id==='perf_hours'&&(/^\d{4}[–-]\d{2}$/.test(pa)!==/^\d{4}[–-]\d{2}$/.test(pb)))return false;
  if(id==='perf_attendance'||id==='perf_attendance_pef'){
   // Annual financial years and short returns ending in March are different windows.

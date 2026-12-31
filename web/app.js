@@ -267,13 +267,13 @@ function render(route){
  $('main').innerHTML=({overview,explore:dxPage,national,highlights,directory:siteDirectory,compare:siteComparison,survey:evidenceSurvey,sources,library:sources,freshness:freshnessPage,health:evidenceHealth,reports:evidenceReports}[view]||topic)();
  lvPlaceNav();
  if(route)navInputs(route);
- ctWatch();dxIndexSections();
+ ctWatch();lcWatch();dxIndexSections();
  filtered();syncButton();updateStars();redraw();
 }
 function go(v='overview',comparisonPeriod=null,route=null){
  if(!Object.hasOwn(pages,v))return;
  if(v==='compare'&&view!=='compare'&&!route){
-  ctInspected='';
+  ctInspected='';lcPanel='benchmarks';ctHidden=false;
   if(view==='overview'&&stSite===selected){ctRank=stScope;ctYears=stYears}
  }
  if(v==='compare'&&(view!=='compare'||route)){cmCoverage='all';cmDisplay='values';cmPeriodIndex=comparisonPeriod}
@@ -291,6 +291,7 @@ function go(v='overview',comparisonPeriod=null,route=null){
  if(!route){$('main').focus({preventScroll:true});navRecord()}
 }
 function click(act,v){
+ if(act.startsWith('lc')){lcAction(act,v);return}
  if(act==='tpAcross'){tpAcross();return}
  if(['tpMetric','tpRange','tpPane'].includes(act)){tpChange(act,v);return}
  if(act==='lvMetric'||act==='lvRange'){lvChange(act,v);return}

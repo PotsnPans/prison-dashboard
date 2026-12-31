@@ -12,7 +12,6 @@ html[data-theme=light]{--cmGood:#066045;--cmBad:#a01d38}
 .cmTag[data-verdict=missing]{color:var(--muted);background:transparent}
 .cmDirection{background:var(--cr-blue-soft);padding:4px 9px;border-radius:7px;display:inline-flex;align-items:center;gap:5px;color:var(--hi)}
 .cmDirection[data-rule="0"]{background:var(--soft);color:var(--muted)}
-.cmRuleHint{font-size:14px;color:var(--ink2);margin:-3px 0 16px}
 .cmKey{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:16px}
 .cmKey>span:last-child{font-size:13px;color:var(--muted);margin-left:3px}
 .cmDual{margin-top:5px;display:grid;gap:3px;justify-content:end}
@@ -50,7 +49,7 @@ html[data-theme=light]{--cmGood:#066045;--cmBad:#a01d38}
  .overviewFacts[data-count="3"] button:has(.cmQuick){grid-template-rows:auto auto auto}
 }
 @container(min-width:881px){
- .cmFocus:not(.cmCategorical) .cmLine{grid-template-columns:minmax(130px,1.45fr) minmax(92px,1fr) minmax(122px,1.8fr) minmax(94px,1fr) minmax(100px,.82fr) minmax(100px,.82fr);gap:12px}
+ .lcResults:not(.cmCategorical) .cmLine{grid-template-columns:minmax(130px,1.45fr) minmax(92px,1fr) minmax(122px,1.8fr) minmax(94px,1fr) minmax(100px,.82fr) minmax(100px,.82fr);gap:12px}
  .cmLine .grade{white-space:normal}
 }
 @container(max-width:880px){

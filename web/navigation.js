@@ -38,6 +38,7 @@ function navFilters(p){
 }
 function routeComparisonLink(base){
  const url=new URL(base),p=new URLSearchParams(url.hash.slice(1));
+ p.set('panel',lcPanel);
  p.set('display',cmDisplay);p.set('coverage',cmCoverage);p.set('rule',cmRule);
  if(cmSelection.includes(ctInspected))p.set('inspect',ctInspected);
  if(ctView!=='trajectory')p.set('trajectory',ctView);
@@ -134,6 +135,9 @@ function navOptions(p){
   stYears=p.get('years')==='3'?3:1;stExpanded=p.get('expanded')==='1'
  }
  if(view==='compare'){
+  const section=p.get('section');
+  lcPanel=section==='cmMatrix'?'measures':section==='cmTrajectory'?'trajectory':p.get('panel')||
+   (p.has('q')||p.has('filter')?'measures':'benchmarks');
   ctInspected=cmSelection.includes(p.get('inspect'))?p.get('inspect'):'';
   ctView=Object.hasOwn(ctViews,p.get('trajectory'))?p.get('trajectory'):'trajectory';
   ctRank=Object.hasOwn(stScopes,p.get('rank'))?p.get('rank'):'both';
@@ -252,7 +256,7 @@ function navStart(){
   if(view==='national')navSection='';
   navTyping=false;
   if(['stScope','stYears','stPeers'].includes(id))navSection='strengths';
-  if(view==='compare')navSection=['ctRank','ctYears','ctPeerMode'].includes(id)?'cmTrajectory':['cmCoverage','cmRule','filter'].includes(id)?'cmMatrix':'cmFocus';
+  if(view==='compare')navSection=['ctRank','ctYears'].includes(id)?'cmTrajectory':['cmCoverage','cmRule','filter'].includes(id)?'cmMatrix':'cmFocus';
   if($('measureBrowser')&&['sort','filter'].includes(id))navSection='measureBrowser';
   navRecord()
  });

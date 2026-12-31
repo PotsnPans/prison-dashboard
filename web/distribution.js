@@ -19,8 +19,8 @@ function cmContextCount(id,v,stats){
  const pos=cmPosition(id,v,stats);
  return pos?pos.better+' of '+stats.n+' '+(cmDirection(id)===1?'higher':'lower'):''
 }
-function cmDistribution(item){
- const {id,national,records}=item,first=records[0];
+function cmDistribution(item,first=item.records[0]){
+ const {id,national}=item;
  if(!num(national.median))return '';
  const spread=(name,stats)=>{
   if(!num(stats.median))return '';

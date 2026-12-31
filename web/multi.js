@@ -112,11 +112,8 @@ function cmMeasureOptions(id){
   return `<optgroup label="${esc(group)}">${options(ids.map(k=>[k,M[k].label+' · '+M[k].group]),id)}</optgroup>`
  }).join('')
 }
-function cmSpotlight(item){
- const {id,t,records,national,times}=item;
- const m=M[id],grade=m.unit==='rating',category=cmCategory(id),scale=cmScale(item),first=records[0];
- const official=cmOfficialFigure(id,t),directed=cmDirection(id),showGaps=!category||directed;
- const interpretation=directed?(grade?'Compare the grade with the middle grade or pair of grades in each group.':''):cmContextReason(id);
+function cmControls(item){
+ const {id,t,times,records}=item;
  const labels=times.map(([idx])=>cmLabel(id,idx));
  const per=times.map(([idx,n],i)=>{
   const label=labels[i],first=labels.indexOf(label);
@@ -128,21 +125,20 @@ function cmSpotlight(item){
  const orders=[['chosen','Selection order'],['name','Name A–Z'],['high','Highest first'],['low','Lowest first']];
  if(records.some(r=>num(r.value)&&num(r.peer.value)))orders.push(['gapHigh','Gap vs similar · highest first'],['gapLow','Gap vs similar · lowest first']);
  if(!orders.some(([key])=>cmSort===key))cmSort='chosen';
- const controls=`<div class="cmControls"><label>Measure<select id="cmMetric">${cmMeasureOptions(id)}</select></label>${periods}
- <label>Similar prisons<select id="cmPeerMode">${options(cmPeerOptions(),cmPeerMode)}</select></label></div>`;
-
- const header=`<div class="cmBenchmarks">
-  <div><small>${esc(full(selected))} · reference</small><strong>${cmReading(id,first.value)}</strong><small>${esc(A[selected].cohort||A[selected].kind)}</small></div>
-  <div><small>${grade&&!first.peer.incomplete?'Rated 3 or 4 · similar prisons':'Similar prisons · reference group'}</small>${cmBadge(id,first.peer,selected)}</div>
-  <div><small>England &amp; Wales · ${national.incomplete?'reporting coverage':grade?'rated 3 or 4':category?'rank coverage':'unweighted site average'}</small>${cmBadge(id,national,'')}</div></div>`;
- const info=official?`<p class="cmOfficial"><span>${esc(official.label)} <a target="_blank" rel="noopener" href="${esc(official.source)}">${fmt(id,official.value)} ${ico('ExternalLink')}</a>. This uses the whole population and can differ from the average across prisons.</span></p>`:'';
+ return `<div class="cmControls cmTitle"><label>Measure<select id="cmMetric">${cmMeasureOptions(id)}</select></label>${periods}
+ <label>Similar prisons<select id="cmPeerMode">${options(cmPeerOptions(),cmPeerMode)}</select></label>
+ <label>Site order<select id="cmSort">${options(orders,cmSort)}</select></label></div>`
+}
+function cmSiteTable(item){
+ const {id,t,records,national}=item;
+ const m=M[id],grade=m.unit==='rating',category=cmCategory(id),scale=cmScale(item),showGaps=!category||cmDirection(id);
  const legend=scale?`<div class="cmLegend"><span><i class="cmMarkV"></i>Site</span><span><i class="cmMarkP"></i>Similar average</span><span><i class="cmMarkN"></i>National average</span></div>`:grade?`<div class="cmLegend">${[1,2,3,4].map(n=>`<span><b class="grade${n}">${n}</b>${esc(assessment(id,n)||'Grade '+n)}</span>`).join('')}</div>`:'';
  const heading=`<div class="cmLine cmLabels"><span>Establishment</span><span>Result</span>
  <span class="cmAxis">${scale?`<span>${fmt(id,scale.lo,true)}</span><span>${fmt(id,scale.hi,true)}</span>`:grade?'Similar prisons by grade':''}</span>
  <span>${grade?'Peers rated 3–4':category?'Peers reporting':'Similar average'}</span>${!showGaps?'':`<span>vs similar</span><span>vs national</span>`}</div>`;
  const lines=cmSortRecords(item).map(r=>{
   const site=A[r.k],isFirst=r.k===selected;
-  const name=`<div class="cmWho">${btn('cmFirst',esc(full(r.k)),'','',r.k,isFirst?'Reference establishment':'Make '+full(r.k)+' the reference')}<small>${esc(site.cohort||site.kind)}</small><small>${esc(cmChanges(r.k,id,t))}</small></div>`;
+  const name=`<div class="cmWho">${btn('lcInspect',esc(full(r.k)),'','',r.k,'Inspect '+full(r.k))}<small>${esc(site.cohort||site.kind)}</small><small>${esc(cmChanges(r.k,id,t))}</small></div>`;
   const value=num(r.value)?cmReading(id,r.value):`<small>${r.row?code(id,r.row[1]):'No return'}</small>`;
   const diff=(title,stats)=>`<div class="cmDelta"><small>${title}</small>${cmResult(id,r.value,stats)}</div>`;
   return `<div class="cmLine${isFirst?' cmReference':r.k===ctInspected?' ctPicked':''}">${name}<strong>${value}${cmPosition(id,r.value,national)?'<small class="cmPosition">'+cmContextCount(id,r.value,national)+'</small>':''}</strong><div class="cmPlot">${scale?cmPoint(item,r,scale):cmGradeMeter(r.peer)}</div>
@@ -150,12 +146,23 @@ function cmSpotlight(item){
  }).join('');
  const hint=m.unit==='rank'?'':grade?'Bars count peers in each grade. The percentage is the share rated 3 or 4.':
   (m.unit==='%'?'Gaps are in percentage points. ':'Gaps use the same units as the result. ')+(m.unit==='count'?'Counts are affected by the size of the prison. ':'')+(national.incomplete?'No group averages are calculated for '+national.reason.toLowerCase()+'.':'');
+ return `<section class="panel lcResults${!showGaps?' cmCategorical':''}">
+ <div class="cmTools"><h2>${esc(m.label)} · ${cmLabel(id,t)}</h2>${legend}</div>
+ <div class="cmLines"${records.length>7?' tabindex="0" role="region" aria-label="Selected prison results"':''}>${heading}${lines}</div>
+ <p class="cmHelp">${hint} Select a site name to inspect its benchmarks. Select a peer figure to see the contributing sites.</p></section>`
+}
+function cmWarnings(item){
+ const {id,t,records,national}=item;
  const matched=records.length===item.reported;
  const notice=[
   !matched?'Some sites have no comparable figure for this period.':t!==item.latest?'Newer figures exist for some sites.':'',
   cmPeerMode!=='function'&&records.some(r=>!r.peer.possible&&cmCohort(r.k)&&cmGroups.get(cmCohort(r.k))?.length>1)?
    'Some sites have no MoJ comparator group for '+cmGroupYear(id,t)+'. Choose Same function to compare by registered role.':''
  ].filter(Boolean).join(' ');
+ return (notice?'<p class="cmNotice">'+esc(notice)+'</p>':'')+costCaution(id,t,records.map(r=>r.k),national)
+}
+function cmMethodNotes(item){
+ const {id,t}=item,m=M[id],grade=m.unit==='rating';
  const method=`<details class="cmNotes"><summary>How these comparisons work</summary>
  <p>${esc(m.note)}</p>
  <p>Better and worse describe the direction of the difference for this measure. These labels are guidance. Differences may be small, reflect a prison’s population or role, or arise by chance. They do not establish an official rating or statistical significance. Level means the same result at the precision shown.</p>
@@ -165,17 +172,8 @@ function cmSpotlight(item){
  <p>Coverage counts all reporting sites against the current register or peer list. Some sites can be outside the scope of the measure.</p>
  <p>The median is the middle result. Each bar counts reporting sites in an equal interval on that chart’s own scale. Percentiles count the share of less favourable results plus half of ties, so higher is always more favourable. Row counts refer to the national distribution. A pooled population rate requires compatible denominators.</p>
  <p>Historical, combined and secure training centre returns are excluded from both averages. Figures for individual sites can still be shown. At least two numeric returns are needed. Missing and withheld values are excluded, and genuine zeros count. Rankings, grades and incomplete event logs are never averaged. Split operator years are omitted.</p></details>`;
- return `<section class="panel cmFocus${!showGaps?' cmCategorical':''}" id="cmFocus">${controls}
- <div class="cmTitle"><div class="row"><h2>${esc(m.label)}</h2>${cmNote(id)}</div><div class="row"><span>${cmLabel(id,t)}</span>${cmSource(id,t,'Publication')}${btn('ctBack','Trajectory','ArrowUp','textlink')}</div></div>
- ${interpretation?`<p class="cmRuleHint">${esc(interpretation)}</p>`:''}
- ${notice?`<p class="cmNotice">${notice}</p>`:''}
- ${ctInspection(item)}${header}<p class="cmHelp">${cmMethod(id,t)}</p>${cmDistribution(item)}${editionNote(id,t)}${costCaution(id,t,records.map(r=>r.k),national)}
- <div class="cmTools">${legend}<select id="cmSort" aria-label="Order sites">${options(orders,cmSort)}</select></div>
- <div class="cmLines"${records.length>7?' tabindex="0" role="region" aria-label="Selected prison results"':''}>${heading}${lines}</div><p class="cmHelp">${hint} Each prison has its own peer group. Select a site name to change the reference.</p>
- <div class="cmFoot"><div class="row">${btn('cmCopy','Copy comparison link','ClipboardList','btn')}${btn('cmExport','Selected measure CSV','Download','btn')}<small id="cmCopied" role="status"></small></div>${info}</div>${method}
- ${!category?cmHistory(id,t,records.map(x=>x.k)):''}</section>`;
+ return method
 }
-
 
 // Only include public selection identifiers. The fragment never contains notes or browser settings.
 function cmLink(){
@@ -234,16 +232,10 @@ function siteComparison(){
  if(!focus){focus=cmTable[0];cmActive=focus?.id||''}
  if(focus?.t!==cmPeriodIndex)cmPeriodIndex=null;
  const groups=[...new Set(cmTable.map(x=>M[x.id].group))].sort();
- const title=`<div class="titlebar"><div><h1>Compare sites</h1><p class="meta">Compare reporting prisons across England and Wales</p></div>
- <div class="row">${btn('go','Overview','LayoutDashboard','btn','overview')}${focus?btn('cmJump','Compare measures','Table2','btn'):''}${btn('cmChoose','Choose sites','Plus','btn primary')}</div></div>`;
- const selectedChips=keys.map((k,i)=>`<div class="cmChip ${i?'':'first'}">
- ${btn('cmFirst',esc(full(k)),i?'':'MapPin','',k,i?'Make '+full(k)+' the reference':'Reference site')}
- ${keys.length>1?iconbtn('cmRemove','X','Remove '+full(k),k):''}</div>`).join('');
- const chips=`<div class="cmSelection"><div class="cmChips">${selectedChips}</div><small>${keys.length} selected · first site is the reference</small></div>${cmLinkWarning?'<p role="status" class="cmNotice">'+esc(cmLinkWarning)+'</p>':''}`;
- cmLinkWarning='';
- if(!focus)return title+chips+noData('No numeric measures','Choose a prison with published figures to compare.');
+ if(!focus)return lcHeading(keys)+noData('No numeric measures','Choose a prison with published figures to compare.');
+ if(!keys.includes(ctInspected))ctInspected='';
  const table=`<section class="panel cmMatrix" id="cmMatrix" tabindex="-1">
- ${miniHead('Compare measures','Select a row to explore the figures for each prison.',btn('cmTop','Back to comparison','ArrowUp','btn'))}
+ ${miniHead('Compare measures','Select a row to explore the figures for each prison.',btn('lcExportTable','Filtered CSV','Download','btn'))}
  ${cmKey()}
  <div class="cmSettings">
  <div role="group" aria-label="Values to show" class="segment">${[['values','Values'],['peer','vs similar'],['national','vs national'],['reference','vs reference']].map(([key,label])=>`<button data-act="cmDisplay" data-v="${key}" aria-pressed="${cmDisplay===key}" class="${cmDisplay===key?'on':''}">${label}</button>`).join('')}</div>
@@ -251,7 +243,7 @@ function siteComparison(){
  ${tableFilters(groups,filter,'Search measures and definitions',`<select id="cmCoverage" aria-label="Site coverage">${options([['all','All measures'],['performance','Performance comparisons'],['worseBoth','Reference worse than both'],['betterBoth','Reference better than both'],['mixed','Reference has mixed results'],['full','Every site reporting'],['national','With national average'],['peers','With peer averages for all']],cmCoverage)}</select>`)}
  <div id="results"></div>
  <p class="cmHelp">Each row uses one source period. When no period covers every site, the most recent return among your sites is shown with gaps. A period chosen above overrides the rule for that measure. Reoffending by releasing prison is excluded because differences in release groups can distort comparisons.</p></section>`;
- return title+chips+ctPanel(keys)+cmSpotlight(focus)+table
+ return lcComparison(focus,table)
 }
 let cmCoverage='all';
 function cmCSV(items){
@@ -307,33 +299,40 @@ function siteCompareRows(){
   return has([m.group,m.label,m.note,item.id].join(' '),term)
  });
  rowsExport=cmCSV(ids);
+ const download=document.querySelector('[data-act=lcExportTable]');
+ if(download)download.disabled=!ids.length;
  const note=cmDisplay==='values'?'Labels show performance where the direction is clear. N/A means the comparison is unavailable.':`Site minus ${cmDisplay==='peer'?'its own peer average':cmDisplay==='national'?'the national site average':esc(full(selected))}. Percentage gaps use percentage points. Ratings use grades. Rows with no comparison are hidden.`;
  const info=`<p class="cmHelp" aria-live="polite">${ids.length} measures · Reference ${esc(full(selected))} · ${note}</p>`;
  $('results').innerHTML=info+paginate(ids,items=>{
   if(!items.length)return noData('No matching comparisons',cmDisplay==='reference'&&cmSelection.length<2?'Choose a second site to compare with the reference.':'Change the filters or switch to Values to see results without benchmarks.');
-  const cols=cmSelection.map(k=>`<th scope="col">${esc(full(k))}${cmDisplay==='values'?'':'<small>'+(cmDisplay==='reference'&&k===selected?'Reference':'Gap')+'</small>'}</th>`).join('');
+  const sites=lcOrderedSites();
+  const cols=sites.map(k=>`<th scope="col" data-site="${esc(k)}">${esc(full(k))}${cmDisplay==='values'?'':'<small>'+(cmDisplay==='reference'&&k===selected?'Reference':'Gap')+'</small>'}</th>`).join('');
   const body=items.map(item=>{
-   const {id,t,national,records}=item;
+   const {id,t,national,records}=item,bySite=new Map(records.map(r=>[r.k,r]));
    return `<tr data-act="cmMeasure" data-v="${id}" class="${id===cmActive?'cmPicked':''}">
    <th scope="row"><button type="button" data-act="cmMeasure" data-v="${id}">${esc(M[id].label)}</button><small>${esc(M[id].group)} · ${cmLabel(id,t)}</small>${cmNote(id)}</th>
-   <td>${cmStatsText(id,national)}<small>${national.band&&cmDirection(id)?'Median '+cmBandText(national)+' · ':''}${cmStatsCaption(national)}</small></td>${records.map(r=>`<td>${cmValueCell(item,r)}</td>`).join('')}</tr>`;
+   <td>${cmStatsText(id,national)}<small>${national.band&&cmDirection(id)?'Median '+cmBandText(national)+' · ':''}${cmStatsCaption(national)}</small></td>${sites.map(k=>{
+    const value=cmValueCell(item,bySite.get(k));
+    return `<td><button type="button" class="lcCell" data-act="lcReading" data-v="${esc(k+'|'+id)}"><span class="obSr">${esc(full(k))} · ${esc(M[id].label)} · </span>${value}</button></td>`
+   }).join('')}</tr>`;
   }).join('');
   return `<div class="cmScroll" role="region" aria-label="Comparison table" tabindex="0"><table><thead><tr><th scope="col">Measure and period</th><th scope="col">England &amp; Wales<small>Benchmark</small></th>${cols}</tr></thead><tbody>${body}</tbody></table></div>`;
  });
+ if(lcPanel==='measures')lcFocusColumn()
 }
 function cmSelect(id,jump=true){
- ctInspected='';cmActive=id;cmPeriodIndex=jump?(cmTable.find(item=>item.id===id)?.t??null):null;
+ if(jump||['trajectory','measures'].includes(lcPanel))lcPanel='benchmarks';
+ cmActive=id;cmPeriodIndex=jump?(cmTable.find(item=>item.id===id)?.t??null):null;
  render();if(jump)$('cmFocus')?.scrollIntoView({block:'start'});$('cmMetric')?.focus({preventScroll:true})
 }
 function cmAction(act,v){
  const keys=cmSites();
  switch(act){
- case 'cmJump':$('cmMatrix')?.scrollIntoView({block:'start'});$('query')?.focus({preventScroll:true});break;
- case 'cmTop':$('cmFocus')?.scrollIntoView({block:'start'});$('cmMetric')?.focus({preventScroll:true});break;
+ case 'cmJump':lcShow('measures',true);$('query')?.focus({preventScroll:true});break;
  case 'cmChoose':editComparisonSites();break;
  case 'cmCopy':cmCopyLink();break;
  case 'cmRemove':if(keys.length>1)cmSaveSites(keys.filter(k=>k!==v));break;
- case 'cmFirst':if(v!==selected)cmSaveSites([v,...keys]);break;
+ case 'cmFirst':if(v!==selected){ctInspected='';cmSaveSites([v,...keys])}break;
  case 'cmMembers':cmContributors(v);break;
  case 'cmGroup':cmSaveSites([...keys,...cmPeerKeys(v,cmActive,cmTable.find(x=>x.id===cmActive).t)]);break;
  case 'cmAdd':cmSaveSites([...keys,v]);break;
@@ -349,7 +348,6 @@ document.addEventListener('change',e=>{
  const {id,value}=e.target;
  if(id==='cmCoverage'){cmCoverage=value;page=0;siteCompareRows();syncButton();return}
  if(id==='cmMetric'){cmSelect(value,false);return}
- if(['cmPeriod','cmRule'].includes(id))ctInspected='';
  if(id==='cmRule'){cmRule=value;cmPeriodIndex=null;page=0}
  else if(id==='cmPeriod')cmPeriodIndex=+value;
  else if(id==='cmPeerMode'){cmFixedYear='';cmPeerMode=cmUserMode=value;set('cmPeers',value);page=0}

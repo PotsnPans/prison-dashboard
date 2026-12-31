@@ -39,16 +39,23 @@ Select **Strengths & risks** on [Overview](https://potsnpans.github.io/prison-da
 
 ## Comparing establishments
 
-Open [Compare sites](https://potsnpans.github.io/prison-dashboard/?page=compare) and use **Choose sites** to add prisons. Your browser remembers the selection. The first site is the reference. Select a site name to make it the reference. Select an average to see the contributing establishments and add them to the comparison.
+Open [Compare sites](https://potsnpans.github.io/prison-dashboard/?page=compare) and use **Choose sites** to add prisons. The first site is the reference. **Apply selection** saves the group in your browser. Use the shortcuts for frequently compared measures or choose any available measure and period from the menus. The site cards use one reporting period and a common scale for their small charts. Use the arrows or scroll to see more sites.
+
+Select a card to inspect that prison. **Benchmarks** shows its peer group and the national results. Select an average to see which establishments contributed. The reference stays fixed when you inspect or sort sites. Choose **Make reference** to change it.
+
+- **Site results** lines up each prison with the two benchmarks on a shared scale. Choose a prison name to open its breakdown.
+- **History** shows comparable periods together. Point at a date to preview it. Click a chart or use the arrow keys to choose a date, then **Compare this period** to apply it to all the cards. Ratings use a grid of published grades. Select a period in the grid to open it.
+- **Performance trajectory** compares strengths, emerging risks, priorities and recovery across prisons. It uses the latest returns independently of the period on the cards.
+- **All measures** opens the searchable table. Select a result to load that prison, measure and period together. **Site order** sorts the cards and columns by the current measure. The reference and peer groups are unchanged.
 
 ### Comparing performance trajectories
 
-The **Performance trajectory** panel places the selected establishments in columns. Use the arrows or scroll horizontally to see more sites. Choose a one-year or three-year change and rank against both benchmarks, peers alone or the national average. The peer method is shared with the individual comparison below.
+The **Performance trajectory** panel places the selected establishments in columns. Use the arrows or scroll horizontally to see more sites. Choose a one-year or three-year change and rank against both benchmarks, peers alone or the national average. The **Similar prisons** menu above the cards sets the peer method for every comparison.
 
 - **Trajectory** shows the largest ranked gap in each of four groups. Sustained strengths are ahead and improving. Emerging risks are ahead but worsening. Priority concerns are behind and worsening. Positive recovery means the result is still behind but has improved. Select **Show all results** to expand the groups.
 - **Biggest gaps** includes strengths and improvement areas with unchanged results or no comparable history. The headline counts include these measures. Each column uses that prison’s own peers and eligible adult or youth measures. Counts are descriptive and coverage can differ.
 - **By measure** aligns the same outcome across prisons and includes mixed results and gaps in peer coverage. Shared priorities count prisons that are behind and worsening among those with a comparable benchmark and change. The panel highlights up to three shared priorities, ordered by the number of affected sites and then the sum of their scaled gaps.
-- The panel uses the latest published period for each measure. Select any result to compare that period across the chosen sites. The reference and column order stay unchanged. **Copy link** saves the selection and settings. **Trajectory CSV** exports every eligible result, including rankings, previous figures, contributing peers and sources.
+- The panel uses the latest published period for each measure. Select any result to compare that period across the chosen sites. The reference stays fixed. Choose **Selection order** to keep columns in the same order across measures. **Copy link** saves the selection and settings. **Trajectory CSV** exports every eligible result, including rankings, previous figures, contributing peers and sources.
 
 ### Comparing one measure
 
@@ -63,8 +70,8 @@ The **Performance trajectory** panel places the selected establishments in colum
 - **Context only** leaves figures such as occupancy, expenditure, staffing gaps and incident counts uncoloured. There is no reliable direction for those figures alone. The rules apply to a reviewed list of measures. Newly added measures start neutral.
 - For supported ratings on a 1–4 scale, the benchmark uses the middle grade. When the two middle grades differ, results within that range are marked **In band**. Fractional grades and groups with fewer than two returns have no grade judgement.
 - In **Compare measures**, open **All measures** to find results where the reference site performs better than both benchmarks, worse than both or differently against each. **Performance comparisons** limits the table to rows with an interpretable comparison. CSV files include the direction and each judgement.
-- **Compare this measure** opens the result from a measure’s details with its period selected. **Copy comparison link** saves a link to the public dashboard with the selected establishments, reporting period, measure, peer method and order. The link uses the latest available version of the data for that period. Links include the group year, display, coverage and filters. Anyone receiving a copied link can see the search text in its fragment. A corrected source may change an earlier figure. Save a dated CSV for a permanent record. Browser Back, Forward and reload restore the selected view.
-- **Historical comparison** shows comparable periods on a shared scale. **Selected measure CSV** saves one measure for all selected sites. **Export CSV** includes every filtered measure, the periods, benchmarks and source links.
+- **Compare this measure** opens the result from a measure’s details with its period selected. **Copy link** saves a link to the public dashboard with the selected establishments, reporting period, measure, peer method and order. The link uses the latest available version of the data for that period. Links include the inspected prison, open view, group year, display, coverage and filters. Anyone receiving a copied link can see the search text in its fragment. A corrected source may change an earlier figure. Save a dated CSV for a permanent record. Browser Back, Forward and reload restore the selected view.
+- **Measure CSV** saves the selected measure and reporting period for every chosen site. **Filtered CSV** and the header download include all measures matching the table filters, across every page, with periods, benchmarks and source links.
 
 ## Exploring the analysis sections
 

@@ -92,14 +92,13 @@ function ctPanel(keys){
  const heading=`<h2 id="ctTitle">Performance trajectory</h2>`;
  const fold=`<button type="button" class="btn ctFold" data-act="ctFold" aria-expanded="${!ctHidden}">${ico(ctHidden?'ChevronDown':'ChevronUp')}${ctHidden?'Show':'Hide'}</button>`;
  const open=`<section class="panel ctPanel" id="cmTrajectory" aria-labelledby="ctTitle" tabindex="-1">`;
- if(ctHidden){ctData=ctInspected?ctResults(keys):[];return open+`<div class="ctHead">${heading}${fold}</div></section>`}
  ctData=ctResults(keys);
+ if(ctHidden)return open+`<div class="ctHead">${heading}${fold}</div></section>`;
  const any=ctData.some(s=>s.items.length);
  const views=Object.entries(ctViews).map(([key,label])=>`<button type="button" data-act="ctView" data-v="${key}" aria-pressed="${ctView===key}" class="${ctView===key?'on':''}">${label}</button>`).join('');
  const controls=`<div class="ctSettings">
  <label>Rank against<select id="ctRank">${options(Object.entries(stScopes),ctRank)}</select></label>
  <label>Change over<select id="ctYears">${options([[1,'1 year'],[3,'3 years']],ctYears)}</select></label>
- <label>Similar prisons<select id="ctPeerMode">${options(cmPeerOptions(),cmPeerMode)}</select></label>
  <div class="ctArrows">${iconbtn('ctScroll','ChevronRight','Previous establishments','-1')}${iconbtn('ctScroll','ChevronRight','Next establishments','1')}</div></div>`;
  const canExpand=ctView!=='measures'&&ctData.some(site=>Object.keys(ctBands).some(key=>
   ctView==='trajectory'?Object.hasOwn(stQuadrants,key)&&site.groups[key].length>1:['strength','improve'].includes(key)&&site.groups[key].length>2));
@@ -116,23 +115,19 @@ function ctPanel(keys){
  ${body}${help?'<p class="ctWarn">'+help+'</p>':''}
  <div class="ctFoot"><div class="row">${canExpand?btn('ctExpand',ctAll?'Show highlights':'Show all results',ctAll?'ChevronUp':'ChevronDown','btn'):''}
  ${any?btn('ctExport','Trajectory CSV','Download','btn'):''}${btn('ctCopy','Copy link','ClipboardList','btn')}<small id="ctCopied" role="status"></small></div>
- ${btn('ctFocus','Compare one measure','ArrowDown','textlink')}</div>
+ ${btn('ctFocus','Back to benchmarks','ArrowUp','textlink')}</div>
  <details class="ctNotes"><summary>How to read this comparison</summary>
  <p>Each establishment uses the same rules as its Overview. The latest result for each measure is compared with the selected averages. With both selected, it must beat both to count as a strength or trail both to count as an area for improvement. The smaller absolute gap sets the rank after division by the national standard deviation. These are descriptive comparisons.</p>
  <p>Changes are signed differences from the same site's result ${ctYears===1?'one year':'three years'} earlier. Green means improvement and red means deterioration. A fall can be favourable. Percentages change in percentage points (pp). The four trajectory groups require a comparable change and a clear benchmark position. Use Biggest gaps for strengths and improvement areas with no movement or missing history. By measure also shows mixed and limited results.</p>
- <p>Each site has its own peers. ${cmPeerMode==='historical'?'The named MoJ group comes from the financial year when each measure ends.':cmPeerMode==='official'?'The fixed list uses the '+esc(cmFixedYear||cmYear)+' MoJ groups.':'Peers share the same registered function.'} The national mean counts each reporting prison once. Youth and adult measures are assessed separately. Shared priorities count sites behind and worsening among those with a comparable position and change for that measure. The single measure period and table filters below do not affect this panel. The CSV includes every eligible result.</p></details></section>`
+ <p>Each site has its own peers. ${cmPeerMode==='historical'?'The named MoJ group comes from the financial year when each measure ends.':cmPeerMode==='official'?'The fixed list uses the '+esc(cmFixedYear||cmYear)+' MoJ groups.':'Peers share the same registered function.'} The national mean counts each reporting prison once. Youth and adult measures are assessed separately. Shared priorities count sites behind and worsening among those with a comparable position and change for that measure. The period and filters for individual measures do not affect this view. The CSV includes every eligible result.</p></details></section>`
 }
 // Keep the establishment order and reference stable when following another column.
-function ctInspection(item){
- const r=item.records.find(r=>r.k===ctInspected);
- if(!r||!num(r.value)||ctInspected===selected)return '';
+function ctInspection(item,r){
  const x=ctData.find(s=>s.k===r.k)?.items.find(x=>x.id===item.id&&x.t===item.t);
  if(!x)return '';
- const stat=(label,stats,status)=>`<span>${label} <b>${num(stats.value)?fmt(item.id,stats.value):'—'}</b> ${cmTag(status)}</span>`;
- return `<div class="ctInspection"><strong>${esc(full(r.k))} · ${fmt(item.id,r.value)}</strong>
-  ${stat('Peers',r.peer,x.p)}${stat('National',item.national,x.n)}
-  <span>${x.old?cmTag(x.trend,stTrendText[x.trend]+' · '+cmGap(item.id,r.value,x.old[1]))+' from '+fmt(item.id,x.old[1])+' in '+labelPeriod(item.id,x.old):esc(x.reason)}</span>
-  ${btn('cmFirst','Make reference','','textlink',r.k,'Make '+full(r.k)+' the reference')}</div>`
+ const tag=({sustained:'Sustained strength',priority:'Priority concern',risk:'Emerging risk',recovery:'Positive recovery',strength:'Strength',improve:'To improve',mixed:'Mixed or level',partial:'Limited coverage'})[stQuadrant(x)||x.side];
+ const change=x.old?cmTag(x.trend,stTrendText[x.trend]+' · '+cmGap(item.id,r.value,x.old[1]))+' since '+labelPeriod(item.id,x.old):esc(x.reason);
+ return `<div class="lcTrajectoryNote"><b>${esc(tag)}</b> · ${esc(stScopes[ctRank])}<span>${change}</span></div>`
 }
 function ctArrowState(){
  const scroller=$('ctScroll'),arrows=document.querySelector('.ctArrows');
@@ -154,9 +149,10 @@ function ctWatch(){
 }
 function ctRender(target){
  const prev=$('ctScroll'),left=prev?.scrollLeft||0;
- $('cmTrajectory').outerHTML=ctPanel(cmSites());
+ $('cmTrajectory').outerHTML=ctPanel(lcOrderedSites());
  if($('ctScroll'))$('ctScroll').scrollLeft=left;
- ctWatch();
+ ctWatch();lcFocusColumn();
+ $('lc-benchmarks').innerHTML=lcBreakdown(lcItem());
  const el=document.querySelector(target)||$('cmTrajectory');
  el.focus({preventScroll:true})
 }
@@ -174,16 +170,14 @@ function ctAction(act,v){
  if(act==='ctCopy')cmCopyLink('ctCopied');
  if(act==='ctBack'){
   if(ctHidden){ctHidden=false;ctRender('#cmTrajectory')}
-  $('cmTrajectory').focus({preventScroll:true});$('cmTrajectory').scrollIntoView({block:'start'})
+  lcShow('trajectory',true)
  }
  if(act==='ctInspect'||act==='ctFocus'){
-  if(act==='ctFocus'&&ctInspected){ctInspected='';render()}
+  lcShow('benchmarks')
   if(act==='ctInspect'){
    const [site,id]=v.split('|'),x=ctData.find(s=>s.k===site)?.items.find(x=>x.id===id);
    if(!x)return;
-   const left=scroller.scrollLeft,top=scroller.scrollTop;
    ctInspected=site;cmActive=id;cmPeriodIndex=x.t;render();
-   $('ctScroll').scrollLeft=left;$('ctScroll').scrollTop=top;
   }
   $('cmFocus').scrollIntoView({block:'start'});$('cmMetric').focus({preventScroll:true})
  }
@@ -193,12 +187,6 @@ document.addEventListener('change',e=>{
  const {id,value}=e.target;
  if(id==='ctYears')ctYears=Number(value);
  else if(id==='ctRank')ctRank=value;
- else if(id==='ctPeerMode'){cmFixedYear='';cmPeerMode=cmUserMode=value;set('cmPeers',value)}
  else return;
- if(id==='ctPeerMode'||ctInspected){
-  const left=$('ctScroll')?.scrollLeft||0;
-  render();if($('ctScroll'))$('ctScroll').scrollLeft=left;
-  $(id).focus({preventScroll:true});return
- }
  ctRender('#'+id)
 });

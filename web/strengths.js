@@ -34,9 +34,9 @@ function stEarlier(id,row,years,k=selected){
  const stamp=slot(id,row)[0],month=stMonth(stamp)-12*years;
  const old=rows(id,k).findLast(q=>stMonth(slot(id,q)[0])===month);
  if(!old)return {reason:'No matching year'};
- if(!comparable(id,row,old,k))return {reason:id==='perf_attendance'?'Reporting window changed':'Method changed'};
  // Do not join returns across different establishment boundaries.
- if(id==='saf_crowding'&&['felthama','felthamb','parcadult','parcypu'].includes(k)&&stamp>='2026-03-31'&&slot(id,old)[0]<'2026-03-31')return {reason:'Reporting unit changed'};
+ if(changedCrowdingUnit(id,k,stamp,slot(id,old)[0]))return {reason:'Reporting unit changed'};
+ if(!comparable(id,row,old,k))return {reason:id==='perf_attendance'?'Reporting window changed':'Method changed'};
  if(!num(old[1])||handover(id,old,k))return {reason:'No comparable value'};
  return {old}
 }
