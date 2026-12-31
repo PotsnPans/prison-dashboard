@@ -428,6 +428,89 @@ const base=new URL(process.argv[2]||pathToFileURL(path.resolve(__dirname,'../ind
   assert(await run(()=>document.activeElement.dataset.jump==='jump-evidence-for-this-site'&&document.activeElement.getBoundingClientRect().top>=$('header').getBoundingClientRect().bottom));
   assert(await run(()=>symbolLabel('saf_youth_assault_rate','[x]')==='Withheld'&&symbolLabel('saf_crowding','. .')==='Unavailable'&&symbolLabel('perf_youth_amended','-')==='Not applicable'));
   console.log('Estate and site statistics, descriptive assessments, survey dates, section navigation and source codes passed.');
+  await page.setViewportSize({width:1380,height:960});
+  await load('wandsworth','national');
+  const months=await run(()=>enMonths().length);
+  const justiceRows=await run(()=>Object.values(db.national).reduce((n,m)=>n+m.rows.length,0));
+  assert(months>=191&&justiceRows>=627);
+  assert(await run(()=>{
+   const all=enMeasures();
+   return rowsExport.length===1+Object.values(all).reduce((n,m)=>n+m.rows.length,0)&&
+    Object.values(all).every(m=>enKeys(enGroup(m.key)).includes(m.key)&&m.rows.length>0)&&
+    $('results').querySelectorAll('.enIndicator').length===Object.keys(all).length&&
+    document.querySelector('.enSummary .lvBig strong').textContent===number(db.estate.population)&&
+    all['estate-capacity'].rows.at(-1)[2]===db.estate.capacity&&
+    all['estate-occupancy'].rows.at(-1)[2]===db.estate.population/db.estate.capacity
+  }));
+  await page.click('[data-act=enRange][data-v="10Y"]');
+  assert.equal(await page.getAttribute('.enHistory','aria-valuemax'),'120');
+  await page.focus('.enHistory');
+  await page.keyboard.press('ArrowLeft');
+  assert.equal(await run(()=>enEnd),months-1);
+  await page.keyboard.press('Enter');
+  assert.equal(await run(()=>enEnd),months-2);
+  await page.click('[data-act=enMetric][data-v=estate-capacity]');
+  assert.equal(await run(()=>enEnd),months-2);
+  await page.click('.enPair');
+  await page.selectOption('#enPeriod','8');
+  await page.reload();
+  await page.waitForSelector('.enSeries');
+  assert.deepEqual(await run(()=>[enKey,enEnd,enWindow,enPaired]),['estate-capacity',8,'All',false]);
+  assert.equal(await page.getAttribute('.enSummary a','href'),await run(()=>enMonths()[8].url));
+  await page.click('.enLatest');
+  await page.click('.enSummary [data-act=enShow]');
+  assert.equal(await page.locator('.enTable tbody tr').count(),months);
+  const bulletin=await download('[data-act=enMonthlyExport]');
+  assert.equal(bulletin.trim().split(/\r?\n/).length,months+1);
+  assert.match(bulletin,/2011-01-28/);
+  assert(bulletin.includes(await run(()=>db.estate.url)));
+  await page.locator('.enTable [data-act=enRow]').nth(12).click();
+  assert.equal(await run(()=>enEnd),months-13);
+  await page.click('[data-act=enPane][data-v=about]');
+  assert.equal(await page.getAttribute('.enNotes a:first-of-type','href'),await run(()=>enMonths()[enEnd].url));
+  await page.click('[data-act=enTopic][data-v=population]');
+  assert(await run(()=>enKey==='population'&&document.querySelector('.enSeries').dataset.period.startsWith('30-Jun-')));
+  await page.click('[data-act=enMetric][data-v=jin-prison-population-age]');
+  await page.click('.enProfileRow[data-v="1"]');
+  assert(await run(()=>enEnd===1&&$('enProfileDetail').innerText.includes(db.national[enKey].rows[1][0])));
+  await page.click('[data-act=enPane][data-v=measures]');
+  await page.selectOption('#enKind','justice');
+  assert.equal(await run(()=>rowsExport.length),justiceRows+1);
+  await page.selectOption('#enKind','profile');
+  await page.fill('#query','Employment');
+  assert.equal(await page.locator('#results .enIndicator').count(),1);
+  assert.match(await download('[data-act=enFiltered]'),/Achieved target/);
+  await page.click('#results [data-v=employment-on-release]');
+  assert.match(await page.innerText('#enProfileDetail'),/Each prison counts once/);
+  assert.equal(await run(()=>rowsExport.length),justiceRows+months*6+1);
+  await page.goBack();
+  await page.waitForSelector('#enKind:visible');
+  assert.deepEqual(await run(()=>[enKind,term,enKey,enEnd]),['profile','Employment','jin-prison-population-age',1]);
+  await page.fill('#query','no results here');
+  assert(await page.isDisabled('#header [data-act=export]'));
+  await load('wandsworth','national','section=nat-receptions');
+  assert.deepEqual(await run(()=>[enKey,enPane]),['receptions','figures']);
+  assert(await run(()=>{
+   const m=enMeasures().receptions,i=m.rows.findIndex(r=>r[0]==='Apr-Jun 2014');
+   const tests=enMeasures()['random-mandatory-drug-testing'];
+   return i>0&&m.rows[i][2]==null&&m.changes.slice(i,i+5).every(c=>!c)&&
+    !tests.changes[tests.rows.findIndex(r=>r[0]==='2018-19')]&&enMeasures().crowding2.changes[1]?.label.endsWith(' pp')
+  }));
+  assert.match(await download('[data-act=enDownload]'),/Apr-Jun 2014/);
+  await page.click('[data-act=enTopic][data-v=capacity]');
+  await page.click('[data-act=enMetric][data-v=crowding2]');
+  if(await run(()=>enMeasures().crowding2.rows.length<=3)){
+   await page.click('.enShort [data-v="0"]');
+   assert.equal(await run(()=>enEnd),0);
+   assert.match(await page.innerText('.enSummary'),/No annual comparison/);
+  }
+  await page.setViewportSize({width:320,height:800});
+  await page.click('[data-act=enTopic][data-v=safety]');
+  await page.click('#en-related [data-v=risk-management-audit]');
+  assert(await run(()=>document.documentElement.scrollWidth<=innerWidth+1&&enKey==='risk-management-audit'));
+  await page.click('.enTitle [data-act=go]');
+  assert(await run(()=>view==='overview'&&selected==='wandsworth'));
+  console.log('National monthly totals, calendar gaps, categories, accessible controls, routes and CSV downloads passed.');
   await load('wandsworth','freshness');
   assert(await run(()=>Object.keys(db.checks).length>=8));
   assert.deepEqual(errors,[]);

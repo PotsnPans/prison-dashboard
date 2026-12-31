@@ -27,7 +27,7 @@ function dxBuild(){
    const aliases=dxAliases.filter(([,re])=>re.test(id)).map(([a])=>a).join(' ');
    return dxEntry('metrics',id,m.label,m.group,[id,m.note,m.unit,aliases].join(' '),norm(aliases+' '+id))
   });
-  for(const [id,m] of Object.entries(db.national||{})){
+  for(const [id,m] of Object.entries(enMeasures())){
    dxIndex.push(dxEntry('national',id,m.name,nationalTopics[m.topic]||'England and Wales',[m.note,id,...m.rows.map(r=>r[0])].join(' '),m))
   }
  }
@@ -196,7 +196,7 @@ function dxAction(act,v){
   }
   go('explore',null,p);return
  }
- if(act==='dxNational'){go('national',null,new URLSearchParams());click('nationalItem',v);return}
+ if(act==='dxNational'){go('national',null,new URLSearchParams({focus:v}));return}
  if(act==='dxSurvey'){
   const [i,line]=v.split('|'),s=navSurveys()[+i],r=s?.rows.find(q=>String(q[5])===line);
   if(!r)return;

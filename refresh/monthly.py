@@ -66,12 +66,15 @@ def refresh(data,log):
     slots=data['metrics']['population']['slots']
     latest=slots[-1][0][:7]
     dates={row[0][:7]:row[0] for row in slots}
+    # The operating margin is applied to the estate as a whole. Retain each
+    # bulletin's own totals, including corrected earlier releases.
+    history={r['date'][:7]:r for r in data['estateHistory']}
     known={f[7] for f in data['files']}
     candidates=sorted(set(releases()))
     assert candidates and candidates[-1][0]>=latest, 'Check monthly bulletin publication layout'
     assert len({r[0] for r in candidates}) == len(candidates), 'Ambiguous monthly bulletin'
     for month,title,page,url in candidates:
-        if month < latest and month in dates and url in known:
+        if month < latest and month in dates and url in known and history.get(month,{}).get('url')==url:
             continue
         assert url.lower().endswith('.ods'), 'Review new monthly file format'
         day,units,totals=parse(fetch(url))
@@ -87,7 +90,8 @@ def refresh(data,log):
                         values={k:v[i] for k,v in units.items()})
             specs.append(dict(id=key,group=m['group'],unit=m['unit'],series=[record]))
         ingest(data,specs,{path:source})
-        if month >= latest:
-            data['estate']=dict(date=day.isoformat(),units=len(units),baseline=totals[0],uncrowded=totals[1],
-                                capacity=totals[2],population=totals[3],url=url)
+        history[month]=dict(date=day.isoformat(),units=len(units),baseline=totals[0],uncrowded=totals[1],
+                            capacity=totals[2],population=totals[3],url=url)
         log(f'Monthly bulletin {day}: {len(units)} units, {totals[3]} people reconciled')
+    data['estateHistory']=[history[month] for month in sorted(history)]
+    data['estate']=data['estateHistory'][-1]

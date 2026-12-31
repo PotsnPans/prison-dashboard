@@ -66,6 +66,7 @@ function navURL(includeDetail=true){
  if(!comparing)navFilters(p);
  if(view==='explore')dxSerialize(p);
  tpSave(p);teSave(p);
+ if(view==='national')enSave(p);
  if(navSection)p.set('section',navSection);
  if(range!=='3Y')p.set('range',range);
  if($('measureBrowser'))p.set('layout',measureMode);
@@ -208,7 +209,6 @@ function navRestore(event){
   const section=p.has('strengths')?'strengths':p.get('section');
   if(view==='overview'&&lvSection&&!section)lvOpen(lvSection,true);
   if(section?.startsWith('jump-'))dxJump(section);
-  if(view==='national'&&section?.startsWith('nat-')&&$(section)?.querySelector('details'))click('nationalItem',section.slice(4));
   if(['strengths','measureBrowser','cmMatrix','cmFocus','cmTrajectory'].includes(section)&&$(section)){
    tpReveal($(section));
    navSection=section;
@@ -235,19 +235,12 @@ function navStart(){
   navTyping=false;
   if(['stJump','stFilter','stMore','obGroup'].includes(act))navSection='strengths';
   if(act==='jumpMeasures')navSection='measureBrowser';
-  if(view==='national'&&['dxNational','nationalItem'].includes(act))navSection='nat-'+e.target.closest('[data-act]').dataset.v;
   if(act==='cmJump'||act==='cmDisplay')navSection='cmMatrix';
   if(['cmTop','cmMeasure','ctInspect','ctFocus'].includes(act))navSection='cmFocus';
   if(['ctView','ctBack','ctExpand','ctFold'].includes(act))navSection='cmTrajectory';
   if(['showSet','range','costBasis'].includes(act))navSection='';
   if(act!=='close')navRecord()
  });
- document.addEventListener('toggle',e=>{
-  if(view!=='national'||!e.target.matches('.natItem')||!e.target.isConnected)return;
-  const key=e.target.parentElement.id;
-  if(e.target.open)navSection=key;else if(key===navSection)navSection='';
-  navRecord(true)
- },true);
  window.addEventListener('change',e=>{
   if(e.target.matches('[data-lv-period],[data-tp-period]')){navSection='';navRecord();return}
   const id=e.target.id;

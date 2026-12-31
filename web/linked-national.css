@@ -1,0 +1,88 @@
+/* England and Wales uses the same topic, tile and detail controls as site pages. */
+.enTopics.lvTopics{display:flex;gap:0 16px;flex-wrap:wrap;height:auto;justify-content:flex-start;overflow:visible}
+.enTopics.lvTopics button{min-height:40px;height:auto}
+.enTopics.lvTopics button:last-child:not([aria-current]):not(:hover){color:var(--ink2)}
+.enLinked .tile .top{row-gap:2px}
+.enLinked .tiles .tile .trend{bottom:33px;max-height:31px}
+.enLinked .tile .top .push{margin-left:auto}
+.enLinked .tile .sm{font-size:13px}
+#enFocus{margin-top:14px;scroll-margin-top:86px}
+.enPlotWrap{border-right:1px solid var(--line);min-width:0;padding-right:24px}
+.enSeries .enChart{border:0;padding:0}
+.lvFocus .enPair,.lvFocus .enLatest{font-size:12.5px;color:var(--ink2)}
+.lvFocus .enLatest{color:var(--mint);font-weight:600}
+.enChartFoot{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;margin-top:6px}
+.enChartFoot small{margin-left:auto}
+.enPair i{height:12px;width:12px;border:1px solid var(--muted);border-radius:3px}
+.enPair[aria-pressed=true] i{background:var(--amber);box-shadow:inset 0 0 0 2px var(--surface);border-color:var(--amber)}
+.enSummary .lvKeys{grid-template-columns:repeat(var(--facts),minmax(0,1fr))}
+.enSummary .lvKeys span{line-height:1.35}
+.enSummary .lvKeys b{overflow-wrap:anywhere}
+.enLinks{display:flex;gap:0 18px;flex-wrap:wrap;align-items:center;margin-top:4px}
+.enLinks a{align-items:center}
+.enTabs{scroll-margin-top:80px}
+.enPane{container-type:inline-size;font-variant-numeric:tabular-nums}
+.enColumns{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.enList,.enDetail{background:var(--surface);border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.enListHead,.enBar{display:flex;align-items:center;justify-content:space-between;gap:5px 14px;flex-wrap:wrap;padding:13px 18px}
+.enListHead span{color:var(--muted);font-size:12.5px}
+.enIndicator{width:100%;display:grid;text-align:left;grid-template-columns:minmax(0,1fr) 77px auto 15px;gap:15px;align-items:center;padding:10px 18px;border-top:1px solid var(--hair);font-weight:500;color:var(--ink);font-size:14px;line-height:1.4;--tone:var(--blue)}
+.enIndicator[aria-current]{background:var(--lvActive);box-shadow:inset 3px 0 var(--mint)}
+.enIndicator:hover{background:var(--soft)}
+.enIndicator:focus-visible{outline-offset:-3px}
+.enIndicator .trend{width:77px;height:34px}
+.enIndicator span{overflow-wrap:anywhere}
+.enIndicator span:nth-child(3){min-width:83px;text-align:right}
+.enIndicator b{font-weight:600;font-size:15px}
+.enIndicator small{display:block;margin-top:2px;font-size:12.5px;font-weight:400}
+.enIndicator>svg:last-child{color:var(--muted);width:15px}
+.enBar{gap:12px}
+#en-measures .enBar{padding:0 0 14px}
+.enTable{max-height:404px;overflow:auto;scrollbar-width:thin}
+.enTable th,.enTable td{min-width:0;text-align:left;padding:10px 18px}
+.enTable thead th{position:sticky;z-index:1;top:0;background:var(--soft)}
+.enTable tbody th{position:static;background:none;white-space:normal;border-top:1px solid var(--hair);font-weight:500;letter-spacing:0;text-transform:none}
+.enTable tbody tr>*{border:0;border-bottom:1px solid var(--line)}
+.enTable tbody th button{font-size:13px;text-align:left;color:var(--hi)}
+.enTable tbody th button:hover{text-decoration:underline}
+.enTable tr[aria-current]{background:var(--lvActive)}
+.enTable tr>:nth-child(2),.enTable tr>:nth-child(3){text-align:right;white-space:nowrap}
+.enNotes{padding:18px;display:grid;grid-template-columns:2fr 1fr;gap:30px}
+.enNotes p{line-height:1.6;margin-top:12px;color:var(--ink2);white-space:pre-line}
+.enNotes a,.enTable a{display:flex;align-items:center;gap:6px}
+.enNotes a{margin-top:12px}
+.enNotes svg,.enTable svg{width:14px}
+@container(max-width:1100px){
+ .enLinked .tiles .tile .trend{display:none}
+ .enLinked .tile .top .push{margin-left:0}
+ .enIndicator{padding:10px 14px;gap:8px}
+ .enIndicator span:nth-child(3){min-width:70px}
+ .enListHead span{font-size:12px}
+}
+@container(max-width:930px){
+ .enPlotWrap{padding:0 0 14px;border-right:0;border-bottom:1px solid var(--line)}
+ .enSeries .enChart{border:0;padding:0}
+ .enColumns,.enNotes{grid-template-columns:1fr}
+ .enNotes{gap:15px}
+}
+@container(max-width:560px){
+ .enChartFoot small{margin-left:0}
+ .enIndicator{grid-template-columns:minmax(0,1fr) auto 14px;font-size:13px}
+ .enIndicator>:nth-child(2){display:none}
+ .enIndicator b{font-size:14px}
+ .enListHead,.enBar,.enNotes{padding:12px 14px}
+ .enTable th,.enTable td{padding:10px 12px}
+ .enTable thead th:first-child{min-width:118px}
+ .enTable a{min-width:105px}
+ .enSummary .lvKeys{gap:4px}
+ .enSummary .lvKeys span{align-items:baseline;gap:4px}
+ .enLinked .tiles .tile strong small{font-size:12px}
+ .enSummary .lvKeys span:has(i)+b{padding-left:12px}
+}
+@media(max-width:760px){
+ .enTopics.lvTopics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8px}
+ .enTopics.lvTopics button{font-size:13px;min-height:36px;white-space:normal;text-align:left;justify-content:start}
+ .enTabs.tpSections button{margin-left:0}
+ .enTitle .row{gap:6px}
+ .enTitle .row .btn{padding:0 8px}
+}

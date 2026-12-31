@@ -14,6 +14,16 @@ Select a headline on **Overview** to update the chart and breakdown together. Wa
 - The supporting sections below the overview open one at a time. **Monthly incidents** keeps the heatmap and its links to the underlying series. Shading compares months within each row. **Key figures**, **Site performance** and **Evidence & sources** hold the detailed returns.
 - **Export CSV** on Overview includes all site histories. **Compare sites** opens multi-site analysis. The header settings button switches between dark and light themes.
 
+## England & Wales
+
+Open [national figures](https://potsnpans.github.io/prison-dashboard/?page=national) for an overview and seven topics. **Browse 44 measures** searches the 38 Justice Data measures and six monthly indicators. Figures cover England and Wales. They can differ from an average across establishments.
+
+- Select a headline or a row to see a trend or breakdown. Use the chart range buttons, then select a point to set the end date. With a keyboard, preview points with the arrow keys and press Enter to select one. **Latest** returns to the newest period. The headline cards always show the latest available figures with their own dates.
+- **Capacity & crowding** includes monthly bulletins from January 2011. Population, usable capacity, baseline places and uncrowded places in use come from each bulletin’s national totals. Usable capacity already allows for the estate operating margin. Occupancy divides population by usable capacity. Spare places subtract population from usable capacity.
+- The **Population** topic uses a separate 30 June count. The annual crowding series changes method in 2024–25. Earlier results remain available under **Historic crowding**. Gaps in the charts and missing comparisons flag breaks or unavailable returns.
+- Select a category to see its count, share and the group it belongs to. Housing and employment breakdowns count prisons meeting their targets. Individual release outcomes use a different denominator.
+- **All figures** shows every return for the selected measure and offers a CSV. **Monthly totals CSV** puts all six indicators, the exact date and the original bulletin link on one row per month. **Definitions & sources** explains coverage and links to the publisher. The header export includes every national measure unless you have the measure list open, when it follows the visible filters.
+
 ## Find a figure and check its context
 
 Open [Find data](https://potsnpans.github.io/prison-dashboard/?page=explore&site=wandsworth) from the header. Start with a question about the selected prison or try a word such as **crowding**, **staffing** or **employment**. The measures and source files cover the full collection. Survey answers, inspection extracts and healthcare registrations follow the selected prison. A file match identifies a publication in the catalogue. Search does not read every cell of every workbook.

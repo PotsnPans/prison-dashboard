@@ -247,6 +247,14 @@ def encode(doc,data):
     return PAYLOAD.sub(lambda m:m[1]+payload+m[3],doc,count=1)
 
 def validate(data):
+    history=data['estateHistory']
+    assert history and history[-1]==data['estate']
+    dates=[r['date'] for r in history]
+    assert dates==[s[0] for s in data['metrics']['population']['slots']]
+    assert len(set(d[:7] for d in dates))==len(dates)
+    for r in history:
+        check_url(r['url'])
+        assert all(type(r[k]) is int and r[k]>0 for k in ('capacity','uncrowded','baseline','population','units'))
     total = 0
     for k,fields in data['series'].items():
         assert k in data['sites']
@@ -299,6 +307,9 @@ def record_check(previous, candidate, name, warnings, today):
                 changes[label] = sum(old.get(k) != new.get(k) for k in old.keys() | new.keys())
         if previous.get('healthDate') != candidate.get('healthDate'):
             changes['directory'] = candidate['healthDate']
+        if previous.get('estateHistory') != candidate.get('estateHistory'):
+            old={row['date']:row for row in previous.get('estateHistory',[])}
+            changes['bulletins']=sum(r!=old.get(r['date']) for r in candidate['estateHistory'])
         if previous['metrics'] != candidate['metrics'] or previous['series'] != candidate['series']:
             def totals(data):
                 return (sum(len(m['slots']) for m in data['metrics'].values()),

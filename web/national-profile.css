@@ -1,0 +1,40 @@
+.enProfile{--enColumns:minmax(0,39fr) minmax(0,42fr) minmax(66px,10fr) 56px;overflow-wrap:anywhere}
+.enProfile .lvHead{align-items:baseline}
+.enProfile .lvHead h2{min-width:0}
+.enProfile .lvHead .lvDate{margin-left:auto;font-size:12.5px}
+.enProfileHead,.enProfileRow{display:grid;grid-template-columns:var(--enColumns);gap:5px 12px;align-items:center;width:100%;padding:7px 10px;text-align:right}
+.enProfileHead{font-size:12.5px;color:var(--muted);margin:4px 0}
+.enProfileRows{display:grid;gap:1px}
+.enProfileRow{border-radius:5px;font-size:13.5px;line-height:1.35;min-height:34px;color:var(--ink2)}
+.enProfileRows:not(:has(:nth-child(5).enProfileRow)) .enProfileRow{min-height:46px}
+.enProfileRows:not(:has(:nth-child(4).enProfileRow)) .enProfileRow{min-height:56px}
+.enProfileRow[aria-pressed=true]{box-shadow:inset 3px 0 var(--lvTeal);background:var(--lvActive);color:var(--ink)}
+.enProfile .enProfileRow:hover{background:var(--soft);text-decoration:none;color:var(--ink)}
+.enProfileRow b,.enProfileRow[aria-pressed=true] span:first-child{font-weight:600}
+.enProfileHead span:first-child,.enProfileRow span:first-child{text-align:left}
+.enProfileRow .enTrack{background:var(--line);border-radius:2px;height:9px}
+.enProfileRow .enTrack i{display:block;height:100%;border-radius:2px;background:var(--blue)}
+.enProfileRow[aria-pressed=true] .enTrack i{background:var(--lvTeal)}
+.enProfile .lvKeys{grid-template-columns:repeat(var(--enCols),minmax(0,1fr));gap:6px}
+.enProfile .lvKeys span{align-items:baseline}
+.enProfile .lvBreakdown p+p{margin-top:7px}
+@container(max-width:1100px){
+ .enProfile{--enColumns:minmax(0,47fr) minmax(0,37fr) 61px 48px}
+ .enProfileRow,.enProfileHead{column-gap:8px}
+}
+@container(max-width:930px){
+ .enProfileRows{max-height:304px;overflow-y:auto;scrollbar-width:thin;scroll-padding:2px}
+ .enProfileRow:focus-visible{outline-offset:-2px}
+}
+@container(max-width:560px){
+ .enProfile{--enColumns:minmax(0,1fr) minmax(49px,auto) 44px}
+ .enProfile .lvHead .lvDate{margin-left:0;min-height:0}
+ .enProfileRow,.enProfileHead{padding:7px 9px;column-gap:7px}
+ .enProfileRow{font-size:13px;min-height:40px}
+ .enProfileHead span:nth-child(2){display:none}
+ .enProfileRow>span:nth-child(2){grid-column:1/-1;grid-row:2}
+ .enProfileRow .enTrack{height:5px}
+ .enProfile .lvKeys{gap:3px}
+ .enProfile .lvKeys span{font-size:12px;gap:4px}
+ .enProfile .lvKeys span:has(i)+b{padding-left:12px}
+}

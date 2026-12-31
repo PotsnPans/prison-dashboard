@@ -281,6 +281,7 @@ function go(v='overview',comparisonPeriod=null,route=null){
  if($('dialog').open)$('dialog').close();
  overviewSet='core';costBasis='overall';page=0;scope='Current';order='';term='';filter='';report=0;view=v;range='3Y';$('layout').classList.remove('open');
  navSection='';lvSection='';lvFocusDate='';tpReset();
+ if(view==='national')enRestore(route||new URLSearchParams());
  if(view==='explore')dxRestore(route||new URLSearchParams());
  if(route)navOptions(route);
  if(compare===selected)compare=selected==='brixton'?'wandsworth':'brixton';
@@ -291,6 +292,7 @@ function go(v='overview',comparisonPeriod=null,route=null){
  if(!route){$('main').focus({preventScroll:true});navRecord()}
 }
 function click(act,v){
+ if(view==='national'&&(act.startsWith('en')||act==='nationalItem')){enAction(act,v);return}
  if(act.startsWith('lc')){lcAction(act,v);return}
  if(act==='tpAcross'){tpAcross();return}
  if(['tpMetric','tpRange','tpPane'].includes(act)){tpChange(act,v);return}
@@ -329,7 +331,6 @@ function click(act,v){
  case 'profile':profile();break;
  case 'peer':cmOpenResult(detailKey,v);break;
  case 'compareResult':cmOpenResult(v);break;
- case 'nationalItem':{const el=$('nat-'+v).querySelector('details');el.open=true;el.scrollIntoView({block:'start'});el.querySelector('summary').focus({preventScroll:true});break}
  case 'about':if($('layout').classList.contains('open'))toggleDrawer(false);about();break;
  case 'range':range=v;render(new URLSearchParams(location.hash.slice(1)));break;
  case 'detailRange':modalRange=v;detail(detailKey);break;

@@ -48,6 +48,7 @@ function freshnessSummary(changes){
  add(records,'net row');
  add(revised,'revision');
  add(withdrawn,'withdrawal');
+ add(changes.bulletins,'monthly bulletin');
  add(national,'national series','national series');
  add(reports,'site with changed reports','sites with changed reports');
  add(surveys,'site with changed surveys','sites with changed surveys');

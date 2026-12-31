@@ -1,6 +1,8 @@
 """Offline release gates used by Pages. No portal credentials needed."""
 from copy import deepcopy
 from datetime import date
+from unittest.mock import patch
+import monthly
 from update import SITE, decode, validate, ingest, resolve, encode, record_check
 
 
@@ -75,18 +77,98 @@ def check_editions(sites):
     assert db['series']['wandsworth'][key] == [[0,11.8,'Wandsworth']]
     assert ingest(db,[spec],{'2':files[2]}) == 0
 
+def check_estate_history(data):
+    """Every monthly snapshot must reconcile with its own site returns."""
+    history = data['estateHistory']
+    assert history[-1] == data['estate'] and len(history) >= 191
+    for key, field in zip(monthly.KEYS[:4], ('baseline', 'uncrowded', 'capacity', 'population')):
+        slots = data['metrics'][key]['slots']
+        assert [s[0] for s in slots] == [month['date'] for month in history]
+        by_month = [[] for _ in slots]
+        for site in data['series'].values():
+            for t, value, _ in site.get(key, []):
+                by_month[t].append(value)
+        for month, cells in zip(history, by_month):
+            assert len(cells) == month['units'], (key, month['date'])
+            total = sum(v for v in cells if v is not None)
+            if field == 'capacity':
+                # The national operating margin varies between bulletins.
+                assert 0 <= total - month[field] < 5000, month['date']
+            else:
+                assert total == month[field], (key, month['date'])
+
+    # An invalid earlier month must be rejected even if the latest headline is valid.
+    for bad in (history[1:], [history[1], *history[1:]],
+                [history[0] | {'capacity': 0}, *history[1:]],
+                [history[0] | {'url': 'https://example.org/file.ods'}, *history[1:]],
+                [*history[:-1], history[-1] | {'population': history[-1]['population'] + 1}]):
+        try:
+            validate(data | {'estateHistory': bad})
+        except (AssertionError, ValueError):
+            continue
+        raise AssertionError('Accepted an inconsistent estate history')
+
+
+def check_monthly_refresh(data):
+    """Exercise refresh with offline parser outputs and a changing operating margin."""
+    home = 'https://www.gov.uk/'
+    db = dict(sites=data['sites'], files=[], series={}, estateHistory=[],
+              metrics={k: data['metrics'][k] | {'slots': []} for k in monthly.KEYS})
+
+    def bulletin(month, edition, people, capacity, day=26):
+        stamp = date(2024, month, day)
+        url = home + edition + '.ods'
+        link = (stamp.isoformat()[:7], edition, home, url)
+        site = [100, 90, 120, people, round(100*people/120, 3), 120-people, people-90]
+        return link, (stamp, {'Wandsworth': site}, [100, 90, capacity, people])
+
+    def refresh(*issues):
+        payloads = {link[3]: report for link, report in issues}
+        with patch.object(monthly, 'releases', return_value=[x[0] for x in issues]), \
+             patch.object(monthly, 'fetch', side_effect=payloads.__getitem__), \
+             patch.object(monthly, 'parse', side_effect=lambda output: output):
+            monthly.refresh(db, lambda message: None)
+
+    # Initially seed the one required slot. All subsequent readings use real ingest.
+    db['metrics']['population']['slots'] = [['2024-01-26', 'Jan 2024', 0, 'Monthly bulletin']]
+    january = bulletin(1, 'jan', 94, 110)
+    february = bulletin(2, 'feb', 96, 115)
+    refresh(january, february)
+    initial = deepcopy(db)
+    refresh(bulletin(1, 'jan-corrected', 94, 108), february)
+    assert db['series'] == initial['series']
+    first, latest = db['estateHistory']
+    assert first['capacity'] == 108 and first['url'] == home + 'jan-corrected.ods'
+    assert latest == db['estate'] == initial['estate']
+    record_check(initial, db, 'Monthly population', [], '2024-03-01')
+    assert db['checks']['Monthly population']['changes']['bulletins'] == 1
+    march = bulletin(3, 'mar', 93, 114)
+    revised = bulletin(1, 'jan-revised', 95, 108)
+    refresh(march, revised, february)
+    assert [r['population'] for r in db['estateHistory']] == [95, 96, 93]
+    assert db['estate'] == db['estateHistory'][-1] and db['estate']['capacity'] == 114
+    assert db['series']['wandsworth']['population'][0][1] == 95
+    saved = deepcopy(db)
+    refresh(revised, february, march)
+    assert db == saved
+    try:
+        refresh(bulletin(1, 'jan-wrong-day', 95, 108, day=27), march)
+    except ValueError as exc:
+        assert 'reference date changed' in str(exc)
+    else:
+        raise AssertionError('Accepted a changed reference date')
+    assert db == saved
+
+
 def check(data):
     validate(data)
     check_revisions(data['sites'])
     check_editions(data['sites'])
-    assert data['estate']['date']==data['metrics']['population']['slots'][-1][0]
+    check_estate_history(data)
+    check_monthly_refresh(data)
     assert len(data['national'])>=38
     assert resolve('HMP Wandsworth')=='wandsworth'
     assert resolve('HMP Parc')=='parc' and resolve('HMYOI Parc')=='parcypu'
-    for k,field in [('population','population'),('in_use_cna','uncrowded'),('baseline_cna','baseline')]:
-        i=len(data['metrics'][k]['slots'])-1
-        units=[a[k][-1][1] for a in data['series'].values() if a.get(k) and a[k][-1][0]==i]
-        assert len(units)==data['estate']['units'] and sum(units)==data['estate'][field]
     for key,metric in data['metrics'].items():
         dates=[date.fromisoformat(t[0]) for t in metric['slots']]
         assert sorted(dates)==dates,key
