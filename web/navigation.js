@@ -64,6 +64,7 @@ function navURL(includeDetail=true){
  if(!comparing)main.set('site',selected);
  if(!comparing)navFilters(p);
  if(view==='explore')dxSerialize(p);
+ tpSave(p);teSave(p);
  if(navSection)p.set('section',navSection);
  if(range!=='3Y')p.set('range',range);
  if($('measureBrowser'))p.set('layout',measureMode);
@@ -107,6 +108,7 @@ function navURL(includeDetail=true){
 }
 // Restore values that affect the page structure before it renders.
 function navOptions(p){
+ tpRestore(p);teRestore(p);
  if(navRanges.includes(p.get('range')))range=p.get('range');
  if(['visual','table','trends'].includes(p.get('layout')))measureMode=p.get('layout');
  if(view==='cost'&&Object.hasOwn(costIds,p.get('basis')))costBasis=p.get('basis');
@@ -173,6 +175,7 @@ function navInputs(p){
    el.closest('.custodyPanel').querySelector('.custodyBody').innerHTML=custodyBody(id,choice)
   }
  }
+ tpSyncCustody();
  const result=Number(p.get('results'));
  if(Number.isSafeInteger(result)&&result>0&&$('results'))page=result-1;
 }
@@ -203,11 +206,12 @@ function navRestore(event){
   if(section?.startsWith('jump-'))dxJump(section);
   if(view==='national'&&section?.startsWith('nat-')&&$(section)?.querySelector('details'))click('nationalItem',section.slice(4));
   if(['strengths','measureBrowser','cmMatrix','cmFocus','cmTrajectory'].includes(section)&&$(section)){
+   tpReveal($(section));
    navSection=section;
    if(section==='strengths')stJump();else $(section).scrollIntoView({block:'start'})
   }
   for(const el of document.querySelectorAll('select[data-custody]')){
-   if(el.dataset.custody===section){navSection=section;el.closest('.custodyPanel').scrollIntoView({block:'start'})}
+   if(el.dataset.custody===section){tpReveal(el);navSection=section;el.closest('.custodyPanel').scrollIntoView({block:'start'})}
   }
   const id=p.get('detail');
   if(Object.hasOwn(M,id)&&rows(id).length){
@@ -241,7 +245,7 @@ function navStart(){
   navRecord(true)
  },true);
  window.addEventListener('change',e=>{
-  if(e.target.matches('[data-lv-period]')){navSection='';navRecord();return}
+  if(e.target.matches('[data-lv-period],[data-tp-period]')){navSection='';navRecord();return}
   const id=e.target.id;
   if(e.target.matches('select[data-custody]')){navSection=e.target.dataset.custody;navRecord();return}
   if(!id||id==='query'||$('dialog').open)return;

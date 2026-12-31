@@ -91,7 +91,6 @@ function topicInsight(view,ids){
   }
   return pair(score,targets);
  }
- case 'cost':return costAnalysis();
  case 'inspections':{
   const latestTest=latest(ids.filter(i=>i.startsWith('wf_hmip_')));
   if(!latestTest)return '';

@@ -280,7 +280,7 @@ function go(v='overview',comparisonPeriod=null,route=null){
  if(v==='national'&&!db.national)v='overview';
  if($('dialog').open)$('dialog').close();
  overviewSet='core';costBasis='overall';page=0;scope='Current';order='';term='';filter='';report=0;view=v;range='3Y';$('layout').classList.remove('open');
- navSection='';lvSection='';lvFocusDate='';
+ navSection='';lvSection='';lvFocusDate='';tpReset();
  if(view==='explore')dxRestore(route||new URLSearchParams());
  if(route)navOptions(route);
  if(compare===selected)compare=selected==='brixton'?'wandsworth':'brixton';
@@ -291,6 +291,8 @@ function go(v='overview',comparisonPeriod=null,route=null){
  if(!route){$('main').focus({preventScroll:true});navRecord()}
 }
 function click(act,v){
+ if(act==='tpAcross'){tpAcross();return}
+ if(['tpMetric','tpRange','tpPane'].includes(act)){tpChange(act,v);return}
  if(act==='lvMetric'||act==='lvRange'){lvChange(act,v);return}
  if(act==='lvSection'){navSection='';lvOpen(lvSection===v?'':v,true);return}
  if(act==='obGroup'){obGroup(v);return}
@@ -304,7 +306,7 @@ function click(act,v){
  case 'evPatientExport':evPatientExport(+v);break;
  case 'costBasis':costBasis=v;$('costHistory').innerHTML=costLedger();$('costHistory').querySelector('[aria-pressed=true]')?.focus({preventScroll:true});break;
  case 'visualMode':measureMode=v;set('measureMode',v);filtered();syncButton();updateMeasureSwitch();break;
- case 'jumpMeasures':$('measureBrowser')?.scrollIntoView();$('query')?.focus({preventScroll:true});break;
+ case 'jumpMeasures':tpReveal($('measureBrowser'));$('measureBrowser')?.scrollIntoView();$('query')?.focus({preventScroll:true});break;
  case 'star':toggleStar(v);break;
  case 'copy':copyHighlights();break;
  case 'showSet':overviewSet=v;render();break;

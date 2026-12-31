@@ -1,7 +1,7 @@
 // Additional topic displays. Values retain their own unit, period and source.
 // Do not infer a count from an empty cell, a withheld entry or a missing month.
 function operationsAnalysis(view,ids){
- if(!ids.length||!['population','safety','workforce'].includes(view))return '';
+ if(!ids.length||!['population','safety','workforce'].includes(view))return {};
  const value=id=>last(id)?.[1],date=id=>slot(id,last(id))[0],when=id=>labelPeriod(id,last(id));
  const numeric=id=>num(value(id)),shown=id=>fmt(id,value(id));
  const same=(a,b)=>numeric(a)&&numeric(b)&&date(a)===date(b)&&period(a,last(a))===period(b,last(b));
@@ -95,8 +95,8 @@ function operationsAnalysis(view,ids){
    const content=items.filter(([id])=>same(id,ref)).map(([id,label])=>line(id,label)).join('');
    shared=panel('Annual cell sharing','Users',when(ref),content,'Average counts of people, based on monthly returns. People sharing single cells are included in the wider crowding figure.');
   }
-  return gapStrip('above',1,12)+group(places,shared)||
-   matrix([[avg,'Average population'],['saf_crowding','In crowded cells'],[pct,'Sharing single cells']],4,'Annual population records','Users','Average population and shares of prisoners. Figures refer to the years shown.');
+  const gap=gapStrip('above',1,12),spaces=group(places,shared);
+  return {gap,spaces:spaces||(!gap?matrix([[avg,'Average population'],['saf_crowding','In crowded cells'],[pct,'Sharing single cells']],4,'Annual population records','Users','Average population and shares of prisoners. Figures refer to the years shown.'):'')};
  }
  if(view==='workforce'){
   const payroll='wf_staff',absence='wf_sickness',plan=same('wf_gap','wf_target')&&same('wf_gap','wf_adjusted');
@@ -147,10 +147,10 @@ function operationsAnalysis(view,ids){
    const prior=num(old?.[1])?drill(absence,`<span>Year to ${period(absence,old)} · per staff member</span><b>${fmt(absence,old[1])}</b>`):'';
    sickness=panel('Sickness absence','Activity',when(absence),feature(absence,'lost per staff member')+prior+other,'Working days lost in the 12 months shown, divided by average staff in post.');
   }
-  const details=group(gapStrip('wf_gap',3,8),sickness)+group(grades,experience);
-  if(details)return details;
+  const staffing=group(gapStrip('wf_gap',3,8),sickness);
+  if(staffing||grades||experience)return {staffing,grades,experience};
   const history=[['perf_sickness','Working days lost to sickness'],['perf_resignation','Officer resignation rate']].filter(([i])=>rows(i).length>1);
-  return history.length?matrix(history,4,'Annual workforce history','BriefcaseBusiness','Annual assessment measures may cover a different workforce from quarterly payroll returns.'):'';
+  return {staffing:history.length?matrix(history,4,'Annual workforce history','BriefcaseBusiness','Annual assessment measures may cover a different workforce from quarterly payroll returns.'):''};
  }
  // Keep annual incident counts, monthly item recoveries and rolling youth
  // returns in separate panels. A sparse event log never implies zero.
@@ -194,7 +194,8 @@ function operationsAnalysis(view,ids){
    'Levels describe the highest restraint technique used. The total also includes exceptional measures.');
   youth=group(use,harm)+group(time,restraint);
  }
- return adult+youth+group(security,substances)+group(disorder,items)+group(mortality,recent,releases)||
-  ranked(['saf_absconds','saf_rotl','saf_release_error','saf_escape_site'],'Custody and release incidents','Shield','Counts in the latest year with an entry. A gap does not establish a zero count.');
+ const panels={adult,youth,finds:group(security,substances),control:group(disorder,items,releases),deaths:group(mortality,recent)};
+ if(!Object.values(panels).some(Boolean))panels.control=ranked(['saf_absconds','saf_rotl','saf_release_error','saf_escape_site'],'Custody and release incidents','Shield','Counts in the latest year with an entry. A gap does not establish a zero count.');
+ return panels;
 }
 

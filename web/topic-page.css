@@ -1,0 +1,73 @@
+/* One linked selection and one supporting view share the same topic and prison. */
+.tpSections{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;margin:14px 0 15px;border-bottom:1px solid var(--line)}
+.tpSections button{color:var(--muted);min-height:42px;gap:7px;border-bottom:2px solid transparent;font-size:14px;font-weight:500;padding:0 2px;line-height:1.4}
+.tpSections button[aria-pressed=true],.tpSections button:hover{color:var(--ink);border-color:var(--mint)}
+.tpSections button[aria-pressed=true]{font-weight:600}
+.tpSections button[data-v=measures]{margin-left:auto;color:var(--hi)}
+.tpSections svg{width:16px;height:16px}
+.tpPane{min-width:0}
+.tpPane>:first-child,.tpPane .panel:first-child,.tpPane>:first-child>.panel{margin-top:0}
+.tpPane .opGroup,.tpPane .oaPair,.tpPane .tiPair,.tpPane .acPair{gap:14px}
+.tpPane h2{font-size:18px;font-weight:600;letter-spacing:-.4px}
+.tpPane>.opPanel{max-width:100%}
+.tpPane>.opPanel+.opPanel{margin-top:14px}
+.tpLinked{margin-top:14px}
+.lvTopics+.tpLinked{margin-top:0}
+.tpLinked .tile .top{line-height:1.4}
+.tpLinked .tile .top .push{white-space:nowrap}
+.tpLinked .tile .sm{color:var(--muted);line-height:1.4}
+.tpLinked .tile .trend{max-width:26%;bottom:23px}
+.tpLinked .tile .sm small{font-size:inherit;color:inherit}
+.tpGrade,.tpPortion{position:absolute;width:26%;max-width:68px;right:18px;top:53%;display:flex;gap:4px}
+.tpGrade i,.tpPortion{height:7px;border-radius:2px;background:var(--border)}
+.tpGrade i{flex:1}.tpGrade .filled,.tpPortion i{background:var(--tone);border-radius:2px}
+.tpLinked .tile:only-child{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:74px;gap:16px}
+.tpLinked .tile:only-child .sm{justify-self:end}
+.tpLinked .tile:only-child :is(.trend,.tpPortion,.tpGrade){display:none}
+.tpLinked .tile:only-child .push{margin-left:8px}
+.tpLinked .tile:only-child strong{margin:0}
+#layout:has(.tpLinked,.tePage,.tpReports) .titlebar{margin-bottom:8px}
+#layout:has(.tpLinked,.tePage,.tpReports) .titlebar h1{font-weight:650;font-size:31px;letter-spacing:-.95px}
+#layout:has(.tpLinked,.tePage,.tpReports) .titlebar .btn{height:38px}
+#layout .lvInspection{gap:8px;margin:0 0 15px}
+#layout .lvInspection .btn{padding:0 12px;height:33px;font-size:13px}
+@container(max-width:1200px){
+ .tpLinked .tile strong{font-size:23px}
+ .tpLinked .tile .top .push{flex-basis:100%;margin:0}
+ .tpLinked .tile :is(.tpGrade,.tpPortion){right:12px}
+ .tpLinked .tile .trend{bottom:32px}
+}
+@container(max-width:1000px){
+ .tpLinked .tile:not(:only-child) :is(.trend,.tpGrade,.tpPortion){display:none}
+ .tpLinked .tile strong{font-size:22px}
+}
+@container(max-width:535px){
+ .tpLinked .tiles .tile:only-child:nth-child(odd){display:flex;align-items:flex-start;gap:5px}
+ .tpLinked .tiles .tile:only-child:nth-child(odd) .top{width:100%;gap:4px}
+ .tpLinked .tile:only-child .push{margin:0}
+ .tpLinked .tiles .tile:nth-child(n){padding-inline:10px}
+ .tpLinked .tiles .tile strong{font-size:20px}
+ .tpLinked .tile .sm{font-size:12px}
+ .tpLinked .tiles .tile:last-child:nth-child(odd) .top{width:auto;max-width:142px}
+}
+@media(max-width:1130px){.tpSections{gap:2px 16px}.tpSections button{font-size:13.5px}}
+@media(max-width:760px){
+ .tpSections{gap:3px 14px;margin:14px 0}
+ .tpSections button{min-height:37px}
+ #layout:has(.tpLinked,.tePage,.tpReports) .titlebar h1{font-size:26px}
+ #layout .lvInspection{margin-top:14px}
+ .tpPane h2{font-size:16px}
+}
+
+.tpReports .tile strong{font-size:clamp(19px,1.7vw,25px)}
+.tpReports .tile{min-height:110px}
+.tpReports .sm{color:var(--muted)}
+.tpReadingRoom{margin-top:14px}
+.tpReadingRoom .between{flex-wrap:wrap}
+.tpReadingRoom .evExplain{font-size:14px}
+.tpReadingRoom .evPublication{padding-block:16px}
+.tpReadingRoom .tpIntro{color:var(--muted);font-size:14px;margin:9px 0}
+.tpReadingRoom .tpIntro summary{cursor:pointer;width:fit-content}
+.tpReadingRoom .evMeta{font-size:13px}
+@container(max-width:760px){.tpReports .tile .top{font-size:13px}.tpReports .tile strong{font-size:18px}}
+@container(max-width:535px){.tpReports .tiles .tile:last-child:nth-child(odd){display:flex;align-items:start;gap:0}.tpReports .tiles .tile:last-child:nth-child(odd) .top{width:auto}.tpReports .tiles .tile:last-child:nth-child(odd) strong{margin:6px 0}}

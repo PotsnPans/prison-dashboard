@@ -2221,6 +2221,219 @@ html[data-theme=light] :is(.lvMeter em,.lvTargetKey span:nth-child(2) i){backgro
  .lvTargetKey{flex-wrap:wrap;gap:5px 12px}
  .lvWatch .lvPosition,.lvWatch td{font-size:12.5px}
 }
+
+/* The chart and cursor share the geometry of the linked overview. Discrete
+   observations use separate marks so no value is implied between returns. */
+.tpFocus{margin-top:14px;min-width:0}
+.tpFocus .tpHistory{padding-left:63px;padding-right:30px}
+.tpFocus .tpHistory .lvTick span{left:-63px}
+.tpFocus .tpHistory .lvPlot{isolation:isolate}
+.tpFocus .tpHistory .lvPlot output{z-index:2}
+.tpFocus :is(.tpBlank,.tpColumn,.tpDot){position:absolute;transform:translateX(-50%);pointer-events:none}
+.tpFocus .tpBlank{bottom:0;color:var(--muted)}
+.tpFocus .tpColumn{display:block;width:min(40px,var(--tpColumnWidth));min-height:2px;border-radius:2px 2px 0 0;background:var(--lvTeal);opacity:.76}
+.tpFocus .tpColumn:last-of-type{opacity:1}
+.tpFocus .tpDot{
+ transform:translate(-50%,-50%);display:grid;place-items:center;
+ width:min(44px,var(--tpColumnWidth));height:23px;border-radius:4px;
+ font-size:13px;font-weight:600;line-height:1;color:var(--bg);background:var(--lvTeal)
+}
+.tpFocus .tpOrdinal{padding-top:18px;padding-bottom:38px}
+.tpFocus .tpOrdinal .lvPlot{height:125px}
+.tpFocus .tpOrdinal .lvX{top:calc(100% + 18px)}
+.tpFocus .tpOrdinal .lvTick{border-top:0}
+.tpFocus .tpOrdinal .lvTick:before{content:"";position:absolute;left:-22px;right:-22px;top:-12px;height:24px;border-radius:4px;background:var(--soft);opacity:.52}
+.tpFocus .tpNamedScale{padding-left:171px}
+.tpFocus .tpNamedScale .lvTick span{left:-171px;display:flex;align-items:center;width:135px;justify-content:space-between}
+.tpFocus .tpNamedScale .lvTick em{font-style:normal;font-size:12px}
+.tpFocus .tpOne{height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:9px;text-align:center}
+.tpFocus .tpOne strong{font-size:24px;line-height:1.2;font-weight:600;color:var(--ink)}
+.tpFocus .tpGrades{display:flex;align-items:center;gap:6px;margin-top:6px}
+.tpFocus .tpGrades span{width:38px;height:25px;background:var(--soft);color:var(--muted);border-radius:3px;display:grid;place-items:center}
+.tpFocus .tpGrades .tpChosen{background:var(--lvTeal);color:var(--bg);font-weight:600}
+.tpFocus .lvBreakdown{display:flex;flex-direction:column;align-items:stretch}
+.tpFocus .lvBreakdown .lvBar{height:9px;margin-bottom:5px;background:var(--soft);flex:none}
+.tpFocus .lvKeys{grid-template-columns:repeat(var(--tpKeys),minmax(0,1fr));gap:8px 12px}
+.tpFocus .lvKeys b{font-variant-numeric:tabular-nums;font-size:16px}
+.tpFocus .lvKeys small{display:block;font-size:12px;margin-top:2px}
+.tpFocus .lvKeys span,.tpFocus .lvKeys b,.tpFocus .lvBig strong{overflow-wrap:anywhere}
+.tpFocus .lvBig .tpTextValue{font-size:22px;letter-spacing:-.4px}
+.tpFocus .lvBig b{color:var(--muted);font-size:13px;font-weight:500}
+.tpFocus .tpLinks{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 12px;margin-top:auto;padding-top:5px}
+.tpFocus .lvBreakdown p{font-size:13.5px}
+.tpFocus .lvBreakdown .lvDate{max-width:100%}
+.tpFocus .tpHistory .lvX{font-size:12px}
+.tpFocus .tpHistory .lvX.lvFirst{transform:translateX(-12px)}
+.tpFocus .tpHistory .lvX.lvLast{transform:translateX(calc(12px - 100%))}
+@container (max-width:1200px){
+ .tpFocus .lvKeys{gap:8px}
+ .tpFocus .lvKeys b{font-size:14px}
+}
+@container (max-width:720px){
+ .tpFocus .tpHistory .lvX.lvInner{display:none}
+ .tpFocus .tpNamedScale{padding-left:52px}
+ .tpFocus .tpNamedScale .lvTick span{left:-52px;width:auto}
+ .tpFocus .tpNamedScale .lvTick em{display:none}
+}
+@container (max-width:480px){
+ .tpFocus .lvKeys{grid-template-columns:repeat(auto-fit,minmax(min(115px,100%),1fr))}
+ .tpFocus .lvKeys b{font-size:15px}
+ .tpFocus .tpHistory{padding-right:18px;padding-left:54px}
+ .tpFocus .tpHistory .lvTick span{left:-54px}
+ .tpFocus .tpHistory .tpDot{max-width:30px;font-size:11px;height:18px}
+ .tpFocus .tpOrdinal .lvTick:before{left:-14px;right:-14px}
+ .tpFocus .tpHistory .lvX{font-size:11px}
+}
+
+/* One linked selection and one supporting view share the same topic and prison. */
+.tpSections{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;margin:14px 0 15px;border-bottom:1px solid var(--line)}
+.tpSections button{color:var(--muted);min-height:42px;gap:7px;border-bottom:2px solid transparent;font-size:14px;font-weight:500;padding:0 2px;line-height:1.4}
+.tpSections button[aria-pressed=true],.tpSections button:hover{color:var(--ink);border-color:var(--mint)}
+.tpSections button[aria-pressed=true]{font-weight:600}
+.tpSections button[data-v=measures]{margin-left:auto;color:var(--hi)}
+.tpSections svg{width:16px;height:16px}
+.tpPane{min-width:0}
+.tpPane>:first-child,.tpPane .panel:first-child,.tpPane>:first-child>.panel{margin-top:0}
+.tpPane .opGroup,.tpPane .oaPair,.tpPane .tiPair,.tpPane .acPair{gap:14px}
+.tpPane h2{font-size:18px;font-weight:600;letter-spacing:-.4px}
+.tpPane>.opPanel{max-width:100%}
+.tpPane>.opPanel+.opPanel{margin-top:14px}
+.tpLinked{margin-top:14px}
+.lvTopics+.tpLinked{margin-top:0}
+.tpLinked .tile .top{line-height:1.4}
+.tpLinked .tile .top .push{white-space:nowrap}
+.tpLinked .tile .sm{color:var(--muted);line-height:1.4}
+.tpLinked .tile .trend{max-width:26%;bottom:23px}
+.tpLinked .tile .sm small{font-size:inherit;color:inherit}
+.tpGrade,.tpPortion{position:absolute;width:26%;max-width:68px;right:18px;top:53%;display:flex;gap:4px}
+.tpGrade i,.tpPortion{height:7px;border-radius:2px;background:var(--border)}
+.tpGrade i{flex:1}.tpGrade .filled,.tpPortion i{background:var(--tone);border-radius:2px}
+.tpLinked .tile:only-child{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:74px;gap:16px}
+.tpLinked .tile:only-child .sm{justify-self:end}
+.tpLinked .tile:only-child :is(.trend,.tpPortion,.tpGrade){display:none}
+.tpLinked .tile:only-child .push{margin-left:8px}
+.tpLinked .tile:only-child strong{margin:0}
+#layout:has(.tpLinked,.tePage,.tpReports) .titlebar{margin-bottom:8px}
+#layout:has(.tpLinked,.tePage,.tpReports) .titlebar h1{font-weight:650;font-size:31px;letter-spacing:-.95px}
+#layout:has(.tpLinked,.tePage,.tpReports) .titlebar .btn{height:38px}
+#layout .lvInspection{gap:8px;margin:0 0 15px}
+#layout .lvInspection .btn{padding:0 12px;height:33px;font-size:13px}
+@container(max-width:1200px){
+ .tpLinked .tile strong{font-size:23px}
+ .tpLinked .tile .top .push{flex-basis:100%;margin:0}
+ .tpLinked .tile :is(.tpGrade,.tpPortion){right:12px}
+ .tpLinked .tile .trend{bottom:32px}
+}
+@container(max-width:1000px){
+ .tpLinked .tile:not(:only-child) :is(.trend,.tpGrade,.tpPortion){display:none}
+ .tpLinked .tile strong{font-size:22px}
+}
+@container(max-width:535px){
+ .tpLinked .tiles .tile:only-child:nth-child(odd){display:flex;align-items:flex-start;gap:5px}
+ .tpLinked .tiles .tile:only-child:nth-child(odd) .top{width:100%;gap:4px}
+ .tpLinked .tile:only-child .push{margin:0}
+ .tpLinked .tiles .tile:nth-child(n){padding-inline:10px}
+ .tpLinked .tiles .tile strong{font-size:20px}
+ .tpLinked .tile .sm{font-size:12px}
+ .tpLinked .tiles .tile:last-child:nth-child(odd) .top{width:auto;max-width:142px}
+}
+@media(max-width:1130px){.tpSections{gap:2px 16px}.tpSections button{font-size:13.5px}}
+@media(max-width:760px){
+ .tpSections{gap:3px 14px;margin:14px 0}
+ .tpSections button{min-height:37px}
+ #layout:has(.tpLinked,.tePage,.tpReports) .titlebar h1{font-size:26px}
+ #layout .lvInspection{margin-top:14px}
+ .tpPane h2{font-size:16px}
+}
+
+.tpReports .tile strong{font-size:clamp(19px,1.7vw,25px)}
+.tpReports .tile{min-height:110px}
+.tpReports .sm{color:var(--muted)}
+.tpReadingRoom{margin-top:14px}
+.tpReadingRoom .between{flex-wrap:wrap}
+.tpReadingRoom .evExplain{font-size:14px}
+.tpReadingRoom .evPublication{padding-block:16px}
+.tpReadingRoom .tpIntro{color:var(--muted);font-size:14px;margin:9px 0}
+.tpReadingRoom .tpIntro summary{cursor:pointer;width:fit-content}
+.tpReadingRoom .evMeta{font-size:13px}
+@container(max-width:760px){.tpReports .tile .top{font-size:13px}.tpReports .tile strong{font-size:18px}}
+@container(max-width:535px){.tpReports .tiles .tile:last-child:nth-child(odd){display:flex;align-items:start;gap:0}.tpReports .tiles .tile:last-child:nth-child(odd) .top{width:auto}.tpReports .tiles .tile:last-child:nth-child(odd) strong{margin:6px 0}}
+
+.tePage{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.tePage .teHeading,.tePage .teHeading .evCompare{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px}
+.tePage .teHeading>:first-child{margin-right:auto}
+.tePage .teHeading .evCompare,.tePage .teHeading .filters{margin:0}
+.tePage .teHeading .evChooser{font-size:13px;gap:8px;min-width:0;max-width:100%}
+.tePage .teHeading select{font-size:13px;max-width:min(288px,100%)}
+.tePage .teHeading>div,.tePage .teHeading>label{max-width:100%;min-width:0}
+.tePage .teHeading small{font-size:13px;margin-top:4px}
+.tePage .evToggle{font-size:13px}
+.tePage .tePanel{border:1px solid var(--line);border-radius:10px;background:var(--surface);min-width:0;padding:18px 21px}
+.tePage #teSurvey{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.tePage #teSurvey:empty{display:none}
+.tePage .teMini{position:absolute;right:19px;top:56px;width:30%}
+.tePage .teMini .surveyScale{background:var(--border)}
+.tePage .teMini i{background:var(--tone)}
+.tePage .teSplit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.14fr);gap:28px}
+.tePage .teSplit>div+div{padding-left:28px;border-left:1px solid var(--hair)}
+.tePage .tePanel h2{font-size:17px;line-height:1.4}
+.tePage .teReading{align-self:start}
+.tePage .teBar{margin:18px 0 12px}
+.tePage .teBar .between{font-size:14px;display:flex;justify-content:space-between;align-items:center}
+.tePage .teBar b{font-size:17px}
+.tePage .teBar .surveyScale{height:11px;border-radius:3px;margin:6px 0}
+.tePage .teBar i,.tePage .teItem i{background:var(--blue);border-radius:3px}
+.tePage .teBar+.teBar i{background:var(--muted)}
+.tePage .teItem{display:grid;grid-template-columns:minmax(0,1fr) 29% 52px;align-items:center;gap:12px;padding:10px 0}
+.tePage .teItem+.teItem{border-top:1px solid var(--hair)}
+.tePage .teItem small,.tePage .teBar small{font-size:12px;color:var(--muted)}
+.tePage .teItem b{font-weight:600;color:var(--ink);text-align:right}
+.tePage .teNote{font-size:13px;color:var(--muted);margin-top:12px;line-height:1.5}
+.tePage .teDiff{font-weight:600;font-size:15px;color:var(--ink);margin-right:7px}
+.tePage .teLink{font-size:13px;font-weight:600;color:var(--hi);margin-top:8px}
+.tePage .teLink svg{width:15px}
+.tePage .teLink:hover{text-decoration:underline}
+.tePage .teHeading .filters{max-width:min(100%,700px);flex:1 1 50%}
+.tePage #evCompareNote{font-size:13px;color:var(--muted);max-width:none;margin-bottom:10px}
+.tePage #evCompareNote .evSource{font-size:13px}
+.tePage #results{padding:12px 14px}
+.tePage .teSources .teNote{margin:0 0 12px}
+.tePage .teSources .seam{margin:0}
+.tePage .teSources .evWorkbook,.tePage .teQuestions .evWorkbook{margin:14px 0 0;padding-top:12px}
+.tePage .evWorkbook .source{min-width:0;flex:1 1 350px}
+.tePage .evWorkbook .source small{font-size:12px}
+.tePage .evHealthChange{margin-top:0}
+.tePage .teResponses{padding:0 16px}
+.tePage #teDetail>small+h2{margin-top:14px}
+.tePage .tePanel .panelhead{margin:0}
+@container(max-width:1150px){
+ .tePage .teMini{display:none}
+ .tePage .teHeading .evCompare{max-width:100%;gap:8px 14px}
+ .tePage .teHeading select{max-width:min(215px,100%)}
+}
+@container(max-width:890px){
+ .tePage .tiles:has(>.tile:nth-child(4):last-child) .tile{grid-column:span 3}
+ .tePage .teSplit{grid-template-columns:minmax(0,1fr);gap:16px}
+ .tePage .teSplit>div+div{border-left:0;border-top:1px solid var(--hair);padding:16px 0 0}
+ .tePage .teHeading .filters{flex-basis:100%}
+}
+@container(max-width:700px){
+ .tePage .tePanel{padding:13px 14px}
+ .tePage .teHeading .evCompare,.tePage .teHeading .evChooser,.tePage .teHeading select{width:100%;max-width:100%}
+ .tePage #results{padding:8px}
+ .tePage .tePanel h2{font-size:16px}
+ .tePage .teItem{grid-template-columns:minmax(0,1fr) 20% 45px;gap:7px}
+}
+@container(max-width:535px){
+ .tePage .tiles:has(>.tile:nth-child(4):last-child) .tile{grid-column:span 1}
+ .tePage .tiles .tile:nth-child(n){font-size:13px}
+ .tePage .tile .top svg{display:none}
+ .tePage .teItem{grid-template-columns:minmax(0,1fr) 55px;gap:0 12px}
+ .tePage .teItem>span{grid-area:2/1/3/3}
+ .tePage .teItem small{margin-top:3px}
+ .tePage .teBar{margin:12px 0}
+ .tePage .tePanel .btn,.tePage .evSource{max-width:100%;height:auto;min-height:36px;white-space:normal}
+}
 </style>
 </head>
 <body>
@@ -2539,7 +2752,7 @@ function go(v='overview',comparisonPeriod=null,route=null){
  if(v==='national'&&!db.national)v='overview';
  if($('dialog').open)$('dialog').close();
  overviewSet='core';costBasis='overall';page=0;scope='Current';order='';term='';filter='';report=0;view=v;range='3Y';$('layout').classList.remove('open');
- navSection='';lvSection='';lvFocusDate='';
+ navSection='';lvSection='';lvFocusDate='';tpReset();
  if(view==='explore')dxRestore(route||new URLSearchParams());
  if(route)navOptions(route);
  if(compare===selected)compare=selected==='brixton'?'wandsworth':'brixton';
@@ -2550,6 +2763,8 @@ function go(v='overview',comparisonPeriod=null,route=null){
  if(!route){$('main').focus({preventScroll:true});navRecord()}
 }
 function click(act,v){
+ if(act==='tpAcross'){tpAcross();return}
+ if(['tpMetric','tpRange','tpPane'].includes(act)){tpChange(act,v);return}
  if(act==='lvMetric'||act==='lvRange'){lvChange(act,v);return}
  if(act==='lvSection'){navSection='';lvOpen(lvSection===v?'':v,true);return}
  if(act==='obGroup'){obGroup(v);return}
@@ -2563,7 +2778,7 @@ function click(act,v){
  case 'evPatientExport':evPatientExport(+v);break;
  case 'costBasis':costBasis=v;$('costHistory').innerHTML=costLedger();$('costHistory').querySelector('[aria-pressed=true]')?.focus({preventScroll:true});break;
  case 'visualMode':measureMode=v;set('measureMode',v);filtered();syncButton();updateMeasureSwitch();break;
- case 'jumpMeasures':$('measureBrowser')?.scrollIntoView();$('query')?.focus({preventScroll:true});break;
+ case 'jumpMeasures':tpReveal($('measureBrowser'));$('measureBrowser')?.scrollIntoView();$('query')?.focus({preventScroll:true});break;
  case 'star':toggleStar(v);break;
  case 'copy':copyHighlights();break;
  case 'showSet':overviewSet=v;render();break;
@@ -3448,19 +3663,8 @@ function overview(){
 }
 function topic(){
  const ids=getIds(),groups=[...new Set(ids.map(id=>M[id].group))].sort();
- let insight=view==='population'?pair(capacityPanel(),crowdPanel())+(points('population').filter(p=>num(p[1])).length>=4?trend('population'):''):view==='all'?'':topicInsight(view,ids);
- if(view==='inspections')insight+=inspectionAnalysis(ids);
- if(view==='safety')insight=incidentsPanel()+insight;
- insight=pressurePanel(view)+progressPanel(view)+insight;
- insight+=operationalPanel(view);
- if(view==='cost')insight=returnHistory(['perf_cost_prisoner'])+costCaution('perf_cost_prisoner',last('perf_cost_prisoner')?.[0])+insight;
- if(view==='workforce')insight=returnHistory(['wf_sickness'])+insight;
- if(['population','safety','workforce'].includes(view))insight+=operationsAnalysis(view,ids);
- if(['performance','outcomes'].includes(view))insight+=outcomesAnalysis(view,ids);
- insight+=supportingPanels(ids,insight);
- const jump=insight&&ids.length?btn('jumpMeasures','Browse '+ids.length+' measures','Table2','btn'):'';
- const title=chooseSite().replace('<div class="row siteTools">','<div class="row siteTools">'+jump);
- return title+jointNote()+insight+`<section class="panel" id="measureBrowser">${miniHead(view==='all'?'All measures':view==='cost'?'Cost measures':view==='inspections'?'Inspection records':pages[view][1]+' measures',number(ids.length)+' measures · Select a result for history, definitions and sources.',measureSwitch(ids.length))}${ids.length?tableFilters(groups,filter,'Search measures and definitions','<select aria-label="Values to include" id="sort">'+options([['','All entries'],['numeric','Numeric latest value'],['record','Ratings and references'],['change','Year comparison available'],['missing','Missing or withheld']],order)+'</select>'):''}<div id="results"></div></section>`;
+ const browser=`<section class="panel" id="measureBrowser">${miniHead(view==='all'?'All measures':view==='cost'?'Cost measures':view==='inspections'?'Inspection records':pages[view][1]+' measures',number(ids.length)+' measures · Select a result for history, definitions and sources.',measureSwitch(ids.length))}${ids.length?tableFilters(groups,filter,'Search measures and definitions','<select aria-label="Values to include" id="sort">'+options([['','All entries'],['numeric','Numeric latest value'],['record','Ratings and references'],['change','Year comparison available'],['missing','Missing or withheld']],order)+'</select>'):''}<div id="results"></div></section>`;
+ return view==='all'?chooseSite()+jointNote()+browser:tpTopic(ids,browser);
 }
 function listMeasures(box){
  const all=getIds(),ids=all.filter(id=>{
@@ -3593,7 +3797,6 @@ function topicInsight(view,ids){
   }
   return pair(score,targets);
  }
- case 'cost':return costAnalysis();
  case 'inspections':{
   const latestTest=latest(ids.filter(i=>i.startsWith('wf_hmip_')));
   if(!latestTest)return '';
@@ -3665,17 +3868,11 @@ function evComparePicker(list,s){
   [[i,dateText(item.published)+' · '+item.header]]:[]);
  if(!choices.length)return '';
  return `<div class="evCompare"><label class="evChooser"><span>Compare with</span><select id="evBase">${options([...choices,['','No comparison']],choices[0][0])}</select></label>
- <label class="evToggle"><input type="checkbox" id="evShared"> Matching items only</label></div>
- <p id="evCompareNote" class="evExplain"></p>`;
+ <label class="evToggle"><input type="checkbox" id="evShared"> Matching items only</label></div>`;
 }
 function evChange(r,p){
  const diff=+(r[3]-p[3]).toFixed(2);
  return (diff<0?'−':diff>0?'+':'')+number(Math.abs(diff),2)+' pp';
-}
-function evSurveyHeadlines(s,questions=evSurveyQuestions){
- const items=questions.map(q=>s.rows.find(r=>!r[1]&&r[2]===q&&r[4]>0)).filter(Boolean);
- if(!items.length)return '';
- return '<div class="evHeadlines">'+items.map(r=>`<div class="evHeadline"><span>${esc(r[2])}</span><div><strong>${evPercent(r)}${r[4]?proportionBar(r[3]):''}</strong><small>answered yes</small></div><small>${evCount(r[4],'valid response')} · Row ${r[5]}</small></div>`).join('')+'</div>';
 }
 function evidenceSurvey(){
  const list=db.surveys[selected]||[],s=list[report];
@@ -3686,14 +3883,15 @@ function evidenceSurvey(){
  });
  const picker='<label class="evChooser"><span>Published</span><select id="report" aria-label="Survey publication">'+options(choices,report)+'</select></label>';
  const topics=[...new Set(s.rows.map(r=>r[0]).filter(Boolean))];
- return chooseSite()+jointNote()+`<section class="panel ev">${miniHead('Prisoner survey','HM Inspectorate of Prisons',picker)}
- <div class="evTop"><strong>${esc(s.header)}</strong><span>${evCount(s.questionnaires,'completed questionnaire')}</span><span>${evCount(topics.length,'topic')}</span></div>
- ${evSurveyHeadlines(s)}
- <p class="evExplain">Each percentage uses the people who answered that item. The sample can differ from the prison population, and people may select more than one option.</p>
- <div class="evWorkbook row between">${fileLink(s.source,s.sheet)}${evReportLink(s)}</div></section>
- <section class="panel ev">${miniHead('Questions and responses','Search by wording or select a topic. For partial answer labels, check the original prompt at the worksheet row shown.')}
- ${evComparePicker(list,s)}
- ${tableFilters(topics,filter,'Search questions and answers')}<div id="results"></div></section>`;
+ return chooseSite()+jointNote()+`<section class="ev ob tePage">
+ <div class="teHeading"><div><h2>Prisoner survey</h2><small>${evCount(s.questionnaires,'completed questionnaire')} · ${evCount(topics.length,'topic')}</small></div>
+ ${picker}${evComparePicker(list,s)}</div>
+ <div id="teSurvey"></div>
+ <div class="tePanel teQuestions"><div class="teHeading"><h2>Questions and responses</h2>${tableFilters(topics,filter,'Search questions and answers')}</div>
+ <p id="evCompareNote" class="evExplain"></p>
+ <details id="teAnswers" class="evExcerpt"><summary><span id="teAnswerCount"></span>${ico('ChevronDown')}</summary><div id="results"></div></details>
+ <p class="teNote">Each percentage uses the people who answered that item. The sample can differ from the prison population, and people may select more than one option. For partial labels check the worksheet row shown.</p>
+ <div class="evWorkbook row between">${fileLink(s.source,s.sheet)}${evReportLink(s)}</div></div></section>`;
 }
 function evidenceSurveyRows(){
  const s=db.surveys[selected]?.[report];if(!s)return;
@@ -3704,7 +3902,10 @@ function evidenceSurveyRows(){
   if(!prior)shared.checked=false;
   $('evCompareNote').innerHTML=prior?evCount(pairs.size,'matching item')+' with the same topic, prompt and wording. Change is in percentage points (pp). Respondents can differ between surveys. A dash means no comparable answer.<br>'+evSourceLink(sourceUrl(prior.source),'Earlier workbook')+' · '+evCount(prior.questionnaires,'completed questionnaire'):'Choose an earlier publication to compare responses.';
  }
+ $('teSurvey').innerHTML=teSurveyView(s,prior,pairs);
  const results=s.rows.filter(r=>(!shared?.checked||pairs.has(r))&&(!filter||r[0]===filter)&&has(r.slice(0,3).join(' '),term));
+ $('teAnswerCount').textContent=evCount(results.length,'answer')+(filter?' · '+filter:' · All topics');
+ if(filter||term||shared?.checked||page)$('teAnswers').open=true;
  const cols=prior?['Earlier publication','Earlier survey','Earlier percent','Earlier valid responses','Earlier row','Change (pp)','Earlier source URL']:[];
  rowsExport=[['Site','Published','Survey','Questionnaires','Topic','Prompt','Question or option','Percent','Valid responses','Worksheet row','Sheet','File','Source URL',...cols],...results.map(r=>{
   const p=pairs.get(r);
@@ -3751,9 +3952,9 @@ const evThemes=[
  ['evCare','Health and care',h=>evClinical.test(h)],
  ['evFindings','Findings',h=>/^What we found/.test(h)]
 ];
-function evReportSummary(items){
+function evReportSummary(items,publications=items){
  const recent=[...items].sort((a,b)=>b.day.localeCompare(a.day));
- const card=(r,key,title,body)=>`<div><small>${dateText(r.day)} · ${evReportType(r)}</small><h3>${title}</h3><div class="evOutcomes">${body}</div><button type="button" class="btn" data-ev-focus="${key}" data-ev-index="${items.indexOf(r)}">Read extracts ${ico('ChevronRight')}</button></div>`;
+ const card=(r,key,title,body)=>`<div><small>${dateText(r.day)} · ${evReportType(r)}</small><h3>${title}</h3><div class="evOutcomes">${body}</div><button type="button" class="btn" data-ev-focus="${key}" data-ev-index="${publications.indexOf(r)}">Read extracts ${ico('ChevronRight')}</button></div>`;
  let priorities='',progress='';
  for(const r of recent){
   if(!priorities){
@@ -3776,6 +3977,16 @@ function evReportSummary(items){
  return priorities||progress?`<div class="evDigest">${priorities}${progress}</div><small>Latest saved extracts for each heading. Counts use numbered items in the saved text. A report’s introduction may give different totals. Reviews cover concerns raised in earlier inspections.</small>`:'';
 }
 const evJudgements=labels=>[...new Set(labels)].map(v=>`<span><b>${labels.filter(l=>l===v).length}</b> ${esc(v)}</span>`).join('');
+function tpReportTiles(items){
+ const recent=items.map((r,i)=>({r,i:String(i)})).sort((a,b)=>b.r.day.localeCompare(a.r.day));
+ const shown=recent.slice(0,4);
+ const chosen=recent.find(x=>x.i===filter);
+ if(chosen&&!shown.includes(chosen))shown[shown.length-1]=chosen;
+ const tile=(i,label,value,caption,icon)=>`<button type="button" class="tile" data-ev-date="${i}" aria-pressed="${i===filter}" aria-controls="results"><span class="row top">${ico(icon)}${label}</span><strong>${value}</strong><span class="sm">${caption}</span></button>`;
+ return `<div class="tiles" style="--tiles:${shown.length+1}" role="group" aria-label="Select a publication">
+ ${tile('','All publications',evCount(items.length,'report'),evCount(items.reduce((n,r)=>n+r.sections.length,0),'saved extract'),'LibraryBig')}
+ ${shown.map(({r,i})=>tile(i,evReportType(r),dateText(r.day),r.sections.length?evCount(r.sections.length,'saved extract'):'Original report only','FileText')).join('')}</div>`
+}
 function evidenceReports(){
  const items=db.reports[selected]||[];
  const opts=[['','All publications'],...items.map((r,i)=>[String(i),dateText(r.day)+' · '+r.label])];
@@ -3784,10 +3995,9 @@ function evidenceReports(){
  const sections=[...new Set(items.flatMap(r=>r.sections.map(s=>s[0])).filter(Boolean))];
  const themes=evThemes.filter(([,label,match])=>items.some(r=>r.sections.some(p=>match(...p))));
  const sectionPicker=sections.length?'<select id="evSection" aria-label="Report section">'+options([['','All sections']],'')+'<optgroup label="Focus">'+options(themes,'')+'</optgroup><optgroup label="Report sections">'+options(sections.sort((a,b)=>a.localeCompare(b)).map(h=>[h,h]),'')+'</optgroup></select>':'';
- const timeline=items.length>1?`<div class="evTimeline" role="group" aria-label="Filter publications by date">${items.map((r,i)=>`<button type="button" data-ev-date="${i}" aria-pressed="false"><small>${dateText(r.day)}</small><strong>${evReportType(r)}</strong><small>${r.sections.length?evCount(r.sections.length,'extract'):'Original link'}</small></button>`).join('')}</div>`:'';
- return chooseSite()+jointNote()+`<section class="panel ev">${head}
- <p class="evExplain">Search the saved text or expand a section. Dates show publication. For the full inspection, including figures, attachments and footnotes, use the original report.</p>
- ${timeline}
+ return chooseSite()+jointNote()+`<div class="ob tpReports" id="tpReportPicker">${tpReportTiles(items)}</div><section class="panel ev tpReadingRoom">
+ <div class="between"><h2>Inspection reports</h2><span class="note">HM Inspectorate of Prisons · Dates show publication</span></div>
+ <p class="evExplain">Select a report or search all saved extracts. Open the original report for attachments, figures and footnotes.</p>
  <div class="filters">${field('query','Search findings or topics',term)}<select id="filter" aria-label="Publication">${options(opts,filter)}</select>${sectionPicker}<button type="button" class="btn" data-ev-reset>Reset</button></div><div id="results"></div></section>`;
 }
 function evHighlight(text){
@@ -3808,7 +4018,12 @@ function evPassage(t,h){
 function evidenceReportRows(){
  const items=db.reports[selected]||[],matches=[],section=$('evSection')?.value||'';
  const match=evThemes.find(([key])=>key===section)?.[2];
- document.querySelectorAll('[data-ev-date]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.evDate===filter)));
+ const picker=$('tpReportPicker');
+ if(picker){
+  const buttons=Array.from(picker.querySelectorAll('[data-ev-date]'));
+  if(buttons.some(el=>el.dataset.evDate===filter))buttons.forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.evDate===filter)));
+  else picker.innerHTML=tpReportTiles(items)
+ }
  rowsExport=[['Site','Release','Published','Introduction','Section','Extract','Page URL','Saved web page']];
  items.forEach((r,i)=>{
   if(filter!==''&&i!==+filter)return;
@@ -3820,7 +4035,7 @@ function evidenceReportRows(){
  });
  const count=matches.reduce((n,[,p])=>n+p.length,0);
  const meta='<div class="evMeta" role="status">'+evCount(matches.length,'publication')+' · '+evCount(count,'saved extract')+'</div>';
- const digest=section||term||filter!==''?'':evReportSummary(items);
+ const digest=section||term?'':evReportSummary(filter===''?items:[items[+filter]],items);
  $('results').innerHTML=!matches.length?noData('No matching publication','Try a different section or clear the search. Some publications have no saved text.'):digest+meta+matches.map(([r,parts],i)=>{
   const groups=[];
   for(const [h,t] of parts){
@@ -3829,7 +4044,7 @@ function evidenceReportRows(){
   }
   const preferred=groups.find(g=>['What we found','What needs to improve'].includes(g.heading))||groups[0];
   let body=groups.map(g=>{
-   const opened=section||!!term.trim()||(!i&&preferred===g);
+   const opened=section||!!term.trim()||(filter!==''&&preferred===g);
    return `<details class="evExcerpt" ${opened?'open':''}><summary><span>${evHighlight(g.heading||'Report')}</span><small>${evCount(g.text.length,'extract')}</small>${ico('ChevronDown')}</summary><div class="evReading">${g.text.map(t=>evPassage(t,g.heading)).join('')}</div></details>`;
   }).join('');
   if(!parts.length)body='<small class="evOnly">Only the publication details are saved. Use the original report to read the findings.</small>';
@@ -3838,7 +4053,7 @@ function evidenceReportRows(){
   const surveys=(db.surveys[selected]||[]).filter(s=>evSamePublication(r,s));
   const links=surveys.map((s,j)=>evSurveyLink(s,surveys.length>1?'Survey '+(j+1)+' · '+s.header:'Matching survey')).join('');
   const focus=!section&&!term?evThemes.filter(([key,label,match])=>key!=='evFindings'&&parts.some(p=>match(...p))).map(([key,label])=>`<button type="button" class="btn" data-ev-focus="${key}" data-ev-index="${items.indexOf(r)}">${label} ${ico('ChevronRight')}</button>`).join(''):'';
-  return `<article class="evPublication"><div class="row between"><h3>${dateText(r.day)} <span>${evHighlight(r.label)}</span></h3><div class="row">${links}${evSourceLink(r.url,'Original report')}</div></div>${r.intro?'<p class="evIntro">'+evHighlight(r.intro)+'</p>':''}${outcomes}${focus?'<div class="row evFocus">'+focus+'</div>':''}${body}</article>`;
+  return `<article class="evPublication"><div class="row between"><h3>${dateText(r.day)} <span>${evHighlight(r.label)}</span></h3><div class="row">${links}${evSourceLink(r.url,'Original report')}</div></div>${r.intro?(filter===''&&!term?'<details class="tpIntro"><summary>Introduction</summary><p class="evIntro">'+evHighlight(r.intro)+'</p></details>':'<p class="evIntro">'+evHighlight(r.intro)+'</p>'):''}${outcomes}${focus?'<div class="row evFocus">'+focus+'</div>':''}${body}</article>`;
  }).join('');
 }
 document.addEventListener('change',e=>{
@@ -3859,18 +4074,6 @@ document.addEventListener('click',e=>{
  if(evFocus){$('evSection')?.focus({preventScroll:true});$('results').scrollIntoView({block:'start'})}
 });
 
-function evHealthAccess(s){
- const groups=new Map();
- for(const row of s.rows){
-  if(!['Health care','Health and well-being'].includes(row[0])||!row[1]||!row[4])continue;
-  if(!/^(Is it .*easy to see|Do you think the quality of the health service|Since arriving .*delays)/i.test(row[1]))continue;
-  if(!groups.has(row[1]))groups.set(row[1],[]);
-  groups.get(row[1]).push(row);
- }
- if(!groups.size)return '';
- return `<div class="evCareGrid">${[...groups].map(([prompt,answers])=>`<div class="evCareSet"><h3>${esc(prompt)}</h3>
- ${answers.map(r=>`<div class="evCareRow"><div>${esc(r[2])}<small>${evCount(r[4],'valid response')} · Row ${r[5]}</small></div><div><strong>${evPercent(r)}</strong>${proportionBar(r[3])}</div></div>`).join('')}</div>`).join('')}</div>`;
-}
 const evCareHeadlines=[evSurveyQuestions[3],'Did you see someone from health care in reception?','Have you been helped with your mental health problems in this prison?'];
 const evCareRows=s=>s.rows.filter(r=>['Health care','Health and well-being'].includes(r[0])||evCareHeadlines.includes(r[2]));
 function evCareComparison(s,list){
@@ -3916,14 +4119,14 @@ function evPatientExport(index){
 function evPatientView(index){
  const list=db.surveys[selected]||[],s=list[index];
  const choice=list.length>1?`<label class="evChooser"><span>Published</span><select id="evPatient">${options(list.map((x,i)=>[i,dateText(x.published)+' · '+x.header]),index)}</select></label>`:'';
- const heading=miniHead('Patient experience',s?'HM Inspectorate of Prisons · '+s.header+' · Published '+dateText(s.published):'No prisoner survey linked for this site.',choice);
+ const heading=`<div class="teHeading"><div><h2>Healthcare</h2><small>${s?'HM Inspectorate of Prisons · '+esc(s.header)+' · Published '+dateText(s.published):'No prisoner survey linked for this site.'}</small></div>${choice}</div>`;
  const hasCare=(db.reports[selected]||[]).some(x=>x.sections.some(([h])=>evClinical.test(h)));
  const link=(s&&evReportLink(s,true))||(hasCare?'<button type="button" class="btn" data-ev-focus="evCare">'+ico('FileText')+'All healthcare findings</button>':btn('go','Inspection reports','FileText','btn','reports'));
  const comparison=s&&evCareComparison(s,list);
  const controls='<div class="row seam">'+(s?evSurveyLink(s,'Full survey'):'')+link+(comparison?.questions.length?btn('evPatientExport','Health survey CSV','Download','btn',index):'')+'</div>';
- if(!s)return heading+controls;
- const answers=evSurveyHeadlines(s,evCareHeadlines)+evCareChanges(s,comparison)+evHealthAccess(s);
- return heading+(answers?'<p class="evExplain">Percentages use valid responses to each question. They describe the survey sample and cannot be attributed to an individual provider.</p>'+answers:'<p class="evExplain">No matching healthcare questions in this summary. Check the published workbook for other wording.</p>')+'<div class="evWorkbook">'+fileLink(s.source,s.sheet)+'</div>'+controls;
+ const evidence=teHealthView(s,comparison);
+ const note=!s?'':comparison.questions.length?'Percentages use valid responses to each question. They describe the survey sample and cannot be attributed to an individual provider.':'No matching healthcare questions in this summary. Check the published workbook for other wording.';
+ return heading+evidence+'<div class="tePanel teSources">'+(s?'<p class="teNote">'+note+'</p>':'')+controls+(s?'<div class="evWorkbook">'+fileLink(s.source,s.sheet)+'</div>':'')+'</div>';
 }
 document.addEventListener('change',e=>{
  if(view==='health'&&e.target.id==='evPatient'){
@@ -3931,20 +4134,23 @@ document.addEventListener('change',e=>{
   $('evPatient').focus({preventScroll:true});
  }
 });
-function evidenceHealth(){
+function evDirectory(){
  const records=db.health[selected]||[],providers=new Map();
  for(const r of records){
   if(!providers.has(r.provider))providers.set(r.provider,[]);
   providers.get(r.provider).push(r);
  }
- rowsExport=[['Site','CQC name','Type','Provider','Postcode','Match','CQC URL','Directory date'],...records.map(r=>[full(selected),r.name,r.type,r.provider,r.postcode,r.match,r.url,db.healthDate||'2026-12-23'])];
- const head=miniHead('Healthcare services','Care Quality Commission · England · '+dateText(db.healthDate||'2026-12-23'),evSourceLink('https://www.cqc.org.uk/about-us/transparency/using-cqc-data','CQC directory'));
+ const cqc=evSourceLink('https://www.cqc.org.uk/about-us/transparency/using-cqc-data','CQC directory');
+ const head=miniHead('Healthcare services','Care Quality Commission · England · '+dateText(db.healthDate||'2026-12-23'),'<div class="row">'+cqc+(records.length?btn('export','Registrations CSV','Download','btn'):'')+'</div>');
  const no=A[selected].country==='Wales'?'The Care Quality Commission covers England. For this Welsh establishment, use the prisoner survey and inspection reports.':'Check any joint reporting unit or the inspection reports. A missing registration does not establish whether a service is available.';
  const info=`<div class="evTop"><strong>${evCount(providers.size,'provider')}</strong><span>${evCount(records.length,'service registration')}</span></div><p class="evExplain">Each entry is a registered service. This directory does not measure care quality or how many people received treatment.</p>`;
  const services=[...providers].map(([provider,list])=>`<article class="evProvider"><h3>${esc(provider)}</h3>${list.map(r=>`<div class="evService"><div><strong>${esc(r.type)}</strong><small>${esc(r.name)} · ${esc(r.postcode)}</small></div><div><small>How the site was matched</small><span>${esc(r.match)}</span></div>${evSourceLink(r.url,'Registration')}</div>`).join('')}</article>`).join('');
- const directory='<section class="panel ev">'+head+(records.length?info+services:noData('No CQC registrations linked',no))+'</section>';
- const experience='<section class="panel ev" id="evExperience">'+evPatientView(0)+'</section>';
- return chooseSite()+jointNote()+((db.surveys[selected]||[]).length?experience+directory:directory+experience);
+ return head+(records.length?info+services:noData('No CQC registrations linked',no));
+}
+function evidenceHealth(){
+ const records=db.health[selected]||[];
+ rowsExport=[['Site','CQC name','Type','Provider','Postcode','Match','CQC URL','Directory date'],...records.map(r=>[full(selected),r.name,r.type,r.provider,r.postcode,r.match,r.url,db.healthDate||'2026-12-23'])];
+ return chooseSite()+jointNote()+'<section class="ev ob tePage" id="evExperience">'+evPatientView(0)+'</section>';
 }
 
 // Read the directory against one bulletin at a time, or each unit's last return.
@@ -4189,7 +4395,7 @@ function spendSplit(v,peak){
 }
 function costAnalysis(){
  const v=costSeries('overall')[0];
- if(!v)return '';
+ if(!v)return {};
  const {amount,part,p,total,r,direct,sub}=v;
  const change=num(v.old?.[1])?`<small>${changeLabel(total,amount,v.old[1])} since ${period(total,v.old)}</small>`:'';
  const split=costBreakdown(v)?`${spendSplit(v,amount)}
@@ -4207,7 +4413,7 @@ function costAnalysis(){
  ${costFigure(total,r,`<strong>${fmt(total,amount)}</strong>${change}`,'acTotal')}${split}
  <p class="note">Allocated costs are the difference between overall and direct spending. All amounts are in cash terms.</p></section>
  ${unitCards?`<section class="panel">${miniHead('How unit costs are calculated',p)}${unitCards}<p class="note">The same spending is divided by people or by places. These figures use annual cost returns.</p></section>`:''}</div>`;
- return cards+`<section id="costHistory" class="panel">${costLedger()}</section>`;
+ return {cards,ledger:`<section id="costHistory" class="panel">${costLedger()}</section>`};
 }
 function costLedger(){
  const basis=costBasis,options=Object.keys(costIds).filter(k=>costSeries(k).length);
@@ -4259,7 +4465,7 @@ function inspectionAnalysis(ids){
   return `<section class="panel acScore">${miniHead(title,note,link)}<div class="acLegend">${legend}</div>${grid(list.slice(0,5))}
   ${list.length>5?`<details><summary>Earlier ${annual?'returns':'visits'} (${list.length-5})</summary>${grid(list.slice(5))}</details>`:''}</section>`;
  }
- return matrix(scores('wf_hmip_'),false)+matrix(scores('perf_hmip_'),true);
+ return {visits:matrix(scores('wf_hmip_'),false),returns:matrix(scores('perf_hmip_'),true)};
 }
 
 
@@ -4317,7 +4523,7 @@ function supportingPanels(ids,existing){
 // Additional topic displays. Values retain their own unit, period and source.
 // Do not infer a count from an empty cell, a withheld entry or a missing month.
 function operationsAnalysis(view,ids){
- if(!ids.length||!['population','safety','workforce'].includes(view))return '';
+ if(!ids.length||!['population','safety','workforce'].includes(view))return {};
  const value=id=>last(id)?.[1],date=id=>slot(id,last(id))[0],when=id=>labelPeriod(id,last(id));
  const numeric=id=>num(value(id)),shown=id=>fmt(id,value(id));
  const same=(a,b)=>numeric(a)&&numeric(b)&&date(a)===date(b)&&period(a,last(a))===period(b,last(b));
@@ -4411,8 +4617,8 @@ function operationsAnalysis(view,ids){
    const content=items.filter(([id])=>same(id,ref)).map(([id,label])=>line(id,label)).join('');
    shared=panel('Annual cell sharing','Users',when(ref),content,'Average counts of people, based on monthly returns. People sharing single cells are included in the wider crowding figure.');
   }
-  return gapStrip('above',1,12)+group(places,shared)||
-   matrix([[avg,'Average population'],['saf_crowding','In crowded cells'],[pct,'Sharing single cells']],4,'Annual population records','Users','Average population and shares of prisoners. Figures refer to the years shown.');
+  const gap=gapStrip('above',1,12),spaces=group(places,shared);
+  return {gap,spaces:spaces||(!gap?matrix([[avg,'Average population'],['saf_crowding','In crowded cells'],[pct,'Sharing single cells']],4,'Annual population records','Users','Average population and shares of prisoners. Figures refer to the years shown.'):'')};
  }
  if(view==='workforce'){
   const payroll='wf_staff',absence='wf_sickness',plan=same('wf_gap','wf_target')&&same('wf_gap','wf_adjusted');
@@ -4463,10 +4669,10 @@ function operationsAnalysis(view,ids){
    const prior=num(old?.[1])?drill(absence,`<span>Year to ${period(absence,old)} · per staff member</span><b>${fmt(absence,old[1])}</b>`):'';
    sickness=panel('Sickness absence','Activity',when(absence),feature(absence,'lost per staff member')+prior+other,'Working days lost in the 12 months shown, divided by average staff in post.');
   }
-  const details=group(gapStrip('wf_gap',3,8),sickness)+group(grades,experience);
-  if(details)return details;
+  const staffing=group(gapStrip('wf_gap',3,8),sickness);
+  if(staffing||grades||experience)return {staffing,grades,experience};
   const history=[['perf_sickness','Working days lost to sickness'],['perf_resignation','Officer resignation rate']].filter(([i])=>rows(i).length>1);
-  return history.length?matrix(history,4,'Annual workforce history','BriefcaseBusiness','Annual assessment measures may cover a different workforce from quarterly payroll returns.'):'';
+  return {staffing:history.length?matrix(history,4,'Annual workforce history','BriefcaseBusiness','Annual assessment measures may cover a different workforce from quarterly payroll returns.'):''};
  }
  // Keep annual incident counts, monthly item recoveries and rolling youth
  // returns in separate panels. A sparse event log never implies zero.
@@ -4510,8 +4716,9 @@ function operationsAnalysis(view,ids){
    'Levels describe the highest restraint technique used. The total also includes exceptional measures.');
   youth=group(use,harm)+group(time,restraint);
  }
- return adult+youth+group(security,substances)+group(disorder,items)+group(mortality,recent,releases)||
-  ranked(['saf_absconds','saf_rotl','saf_release_error','saf_escape_site'],'Custody and release incidents','Shield','Counts in the latest year with an entry. A gap does not establish a zero count.');
+ const panels={adult,youth,finds:group(security,substances),control:group(disorder,items,releases),deaths:group(mortality,recent)};
+ if(!Object.values(panels).some(Boolean))panels.control=ranked(['saf_absconds','saf_rotl','saf_release_error','saf_escape_site'],'Custody and release incidents','Shield','Counts in the latest year with an entry. A gap does not establish a zero count.');
+ return panels;
 }
 
 
@@ -5977,6 +6184,7 @@ function navURL(includeDetail=true){
  if(!comparing)main.set('site',selected);
  if(!comparing)navFilters(p);
  if(view==='explore')dxSerialize(p);
+ tpSave(p);teSave(p);
  if(navSection)p.set('section',navSection);
  if(range!=='3Y')p.set('range',range);
  if($('measureBrowser'))p.set('layout',measureMode);
@@ -6020,6 +6228,7 @@ function navURL(includeDetail=true){
 }
 // Restore values that affect the page structure before it renders.
 function navOptions(p){
+ tpRestore(p);teRestore(p);
  if(navRanges.includes(p.get('range')))range=p.get('range');
  if(['visual','table','trends'].includes(p.get('layout')))measureMode=p.get('layout');
  if(view==='cost'&&Object.hasOwn(costIds,p.get('basis')))costBasis=p.get('basis');
@@ -6086,6 +6295,7 @@ function navInputs(p){
    el.closest('.custodyPanel').querySelector('.custodyBody').innerHTML=custodyBody(id,choice)
   }
  }
+ tpSyncCustody();
  const result=Number(p.get('results'));
  if(Number.isSafeInteger(result)&&result>0&&$('results'))page=result-1;
 }
@@ -6116,11 +6326,12 @@ function navRestore(event){
   if(section?.startsWith('jump-'))dxJump(section);
   if(view==='national'&&section?.startsWith('nat-')&&$(section)?.querySelector('details'))click('nationalItem',section.slice(4));
   if(['strengths','measureBrowser','cmMatrix','cmFocus','cmTrajectory'].includes(section)&&$(section)){
+   tpReveal($(section));
    navSection=section;
    if(section==='strengths')stJump();else $(section).scrollIntoView({block:'start'})
   }
   for(const el of document.querySelectorAll('select[data-custody]')){
-   if(el.dataset.custody===section){navSection=section;el.closest('.custodyPanel').scrollIntoView({block:'start'})}
+   if(el.dataset.custody===section){tpReveal(el);navSection=section;el.closest('.custodyPanel').scrollIntoView({block:'start'})}
   }
   const id=p.get('detail');
   if(Object.hasOwn(M,id)&&rows(id).length){
@@ -6154,7 +6365,7 @@ function navStart(){
   navRecord(true)
  },true);
  window.addEventListener('change',e=>{
-  if(e.target.matches('[data-lv-period]')){navSection='';navRecord();return}
+  if(e.target.matches('[data-lv-period],[data-tp-period]')){navSection='';navRecord();return}
   const id=e.target.id;
   if(e.target.matches('select[data-custody]')){navSection=e.target.dataset.custody;navRecord();return}
   if(!id||id==='query'||$('dialog').open)return;
@@ -6180,8 +6391,8 @@ function navStart(){
  navRestore()
 }
 
-// The selected date only affects this panel. The measure browser and saved
-// highlights always describe their own latest published period.
+// The quarterly panel and its active chart share a date. The measure browser
+// and saved highlights always describe their own latest published period.
 function operationalPanel(topic){
  const ids=topic==='population'?['op_nat_total']:topic==='outcomes'?['op_releases','op_sds40']:[];
  const panels=ids.filter(id=>last(id)).map(id=>{
@@ -6818,6 +7029,7 @@ function dxJump(key){
  const head=key==='top'?$('main').querySelector('h1'):Array.from($('main').querySelectorAll('h2[data-jump]')).find(h=>h.dataset.jump===key);
  if(!head)return;
  lvReveal(head);
+ tpReveal(head);
  navSection=key==='top'?'':key;
  head.tabIndex=-1;head.focus({preventScroll:true});
  if(key==='top')window.scrollTo(0,0);else head.scrollIntoView({block:'start'})
@@ -7262,7 +7474,7 @@ function lvFocusSeries(id,end,rangeKey){
  }
  return result
 }
-function lvFocusChart(id,end,rangeKey,refs){
+function lvFocusChart(id,end,rangeKey,refs,rangeAction='lvRange'){
  const [title,name,,,step,,otherName]=lvFocusSpecs[id];
  const data=lvFocusSeries(id,end,rangeKey),n=data.length;
  const second=otherName&&data.some(p=>num(p.other));
@@ -7299,7 +7511,7 @@ function lvFocusChart(id,end,rangeKey,refs){
  const rolling=name==='Rolling year',frequency=step===12?'Annual':step===3?'Quarterly':'Monthly';
  const text=data.map(p=>(rolling?'Year to ':'')+p.label+' · '+name+' '+show(p.v)+(second?' · '+otherName+' '+show(p.other):''));
  const lastY=y(end[1]),below=lastY>65&&lastY<90||lastY<12;
- const buttons=['1Y','3Y','5Y','All'].map(key=>`<button type="button" data-act="lvRange" data-v="${key}" aria-pressed="${rangeKey===key}">${key}</button>`).join('');
+ const buttons=['1Y','3Y','5Y','All'].map(key=>`<button type="button" data-act="${rangeAction}" data-v="${key}" aria-pressed="${rangeKey===key}">${key}</button>`).join('');
  const broken=data.some((v,i)=>i&&v.split);
  const key=broken?'Method or reporting unit changed':frequency+' figures';
  const datesText=esc((n>1?data[0].label+' – ':'')+data.at(-1).label);
@@ -7534,6 +7746,755 @@ document.addEventListener('change',e=>{
   if(facts)facts.outerHTML=overviewFacts(A[selected].cohort==='Children');
   if($('strengths'))$('strengths').outerHTML=strengthPanel();
   obRefresh();$(id)?.focus({preventScroll:true})
+ }
+});
+
+// Headline order and companion measures. The renderer aligns companions to the
+// selected return, including targets that belong to a different catalogue group.
+function tpSpecs(ids){
+ const site=A[selected],child=site.cohort==='Children';
+ const has=id=>ids.includes(id)&&num(last(id)?.[1]);
+ const youth=child||(!site.cohort&&(has('saf_youth_assault_rate')||has('perf_youth_expectations')));
+ const specs=[];
+ function add(id,title,icon,related,note,heading){
+  if(ids.includes(id))specs.push({id,title,icon,related,note,heading});
+ }
+ switch(view){
+ case 'population':
+  add('population','Population','Users',[
+   ['operational_capacity','Capacity'],['in_use_cna','Uncrowded places'],['difference','Spare places']
+  ],'Spare places equal operational capacity less population. A negative balance means the population exceeded capacity.','Population and places');
+  add('occupancy','Occupancy','Gauge',[
+   ['population','Population'],['operational_capacity','Capacity'],['difference','Spare places']
+  ],'Occupancy compares the population with operational capacity. It can be below 100% while people share cells designed for one.','Use of operational capacity');
+  add('saf_crowding','Crowding','BedDouble',[
+   ['saf_average_population','Average population'],['saf_crowded','In crowded cells'],['saf_double_crowded','Sharing single cells']
+  ],'These are annual averages. The count in crowded cells includes people sharing cells designed for one.','Annual cell sharing');
+  add('in_use_cna','Uncrowded places','Building2',[
+   ['baseline_cna','Baseline places'],['population','Population'],['above','Above capacity']
+  ],'The baseline includes places temporarily out of use. The gap compares the population with uncrowded places in use.','Uncrowded accommodation');
+  add('op_nat_total','Nationality','ContactRound',[
+   ['op_nat_british','British'],['op_nat_foreign','Foreign nationals'],['op_nat_unknown','Unrecorded']
+  ],'This quarter-end headcount includes people whose nationality was unrecorded. A withheld figure cannot be treated as zero.','Population by nationality');
+  add('operational_capacity','Capacity','BedDouble',[
+   ['population','Population'],['occupancy','Occupancy'],['difference','Spare places']
+  ],'Operational capacity reflects the current arrangements at the prison. The estate also holds back a separate operating margin.','Operational capacity');
+  break;
+ case 'safety':{
+  if(youth){
+   add('saf_youth_assault_rate','Assault rate','ShieldCheck',[
+    ['saf_youth_assaults','All assaults'],['saf_youth_staff','On staff'],['saf_youth_peers','Between children']
+   ],'The annual rate is per 100 young people. An incident can involve both staff and young people.','Assaults in youth custody');
+   add('saf_youth_staff_rate','Staff assaults','UserRound',[
+    ['saf_youth_staff','On staff'],['saf_youth_staff_serious','Serious incidents'],['saf_youth_population','Average population']
+   ],'This rate counts assaults on staff per 100 young people. Serious assaults are a subset of the total.','Assaults on staff');
+   add('saf_youth_harm_rate','Self-harm rate','HeartPulse',[
+    ['saf_youth_harm','Incidents'],['saf_youth_people_harm','Young people'],['saf_youth_harm_injury','Injuries treated']
+   ],'The rate counts incidents per 100 young people. One person can experience more than one incident.','Self-harm in youth custody');
+   add('saf_youth_force_rate','Use of force','Shield',[
+    ['saf_youth_force','Incidents'],['saf_youth_people_force','Young people'],['saf_youth_force_long','Over 5 minutes']
+   ],'The annual rate counts uses of force per 100 young people. Adjacent rolling years overlap.','Use of force');
+   add('saf_youth_separations_rate','Separations','Columns2',[
+    ['saf_youth_separations','Separations'],['saf_youth_separated','Young people'],['saf_youth_average_days','Mean duration']
+   ],'A young person can spend several periods in separation during the same year.','Separation in youth custody');
+   add('saf_youth_stc_separation_rate','Separations','Columns2',[
+    ['saf_youth_stc_separations','Separations'],['saf_youth_stc_people','Young people']
+   ],'This rate covers separations at secure training centres per 100 young people over a year.');
+  }else{
+   add('saf_assault_rate','Assault rate','ShieldCheck',[
+    ['saf_assaults_month','All in last month'],['saf_staff_month','On staff'],['saf_prisoner_month','On prisoners']
+   ],'The rate covers 12 months per 1,000 prisoners. Counts cover only the final month and the categories can overlap.','Assault rate and monthly counts');
+   add('saf_staff_month','Staff assaults','UserRound',[
+    ['saf_staff_serious_month','Serious assaults on staff'],['saf_assaults_month','All assaults'],['saf_prisoner_month','Between prisoners']
+   ],'These monthly counts include incidents involving both staff and prisoners. Adding the categories can double count incidents.','Assaults on staff');
+   add('saf_harm_month','Self-harm','HeartPulse',[
+    ['saf_hospital_month','Hospital treatment']
+   ],'These monthly figures count incidents. One person can experience several incidents and small counts may be withheld.','Self-harm incidents');
+   add('saf_deaths','Deaths in custody','Activity',[
+    ['saf_natural','Natural causes'],['saf_self_inflicted','Self-inflicted']
+   ],'These figures cover the calendar year. The selected causes may account for only part of the total.','Deaths by selected cause');
+  }
+  add('saf_find_drugs','Drug finds','FileSearch',[
+   ['saf_find_drug_equipment','Equipment'],['saf_find_phones','Mobile phones'],['saf_find_weapons','Weapons']
+  ],'The figures count incidents involving each type of find. A single search can produce several kinds of finds.','Security finds');
+  add('saf_phones','Phones found','Search',[
+   ['saf_sims','SIM cards']
+  ],'Monthly returns count individual items. One incident can involve several phones or SIM cards.','Items recovered');
+  add('saf_find_weapons','Weapon finds','ShieldAlert',[
+   ['saf_find_drugs','Drugs'],['saf_find_alcohol','Alcohol'],['saf_find_phones','Mobile phones']
+  ],'Each count covers incidents involving that category. The same incident can involve several categories.','Security finds');
+  break;
+ }
+ case 'workforce':{
+  add('wf_staff','Total staff','Users',[
+   ['wf_officers','Officers'],['wf_support','Support staff'],['wf_admin','Admin officers']
+  ],'Payroll counts use full-time equivalents. The selected grades account for part of the total workforce.','Staff in post');
+  add('wf_adjusted','Officer staffing','BriefcaseBusiness',[
+   ['wf_target','Planned FTE'],['wf_gap','Gap to plan']
+  ],'The staffing plan uses a 39-hour week for officers in bands 3–5. Overtime and detached duty are excluded.','Staffing against plan');
+  add('wf_sickness','Sickness','Activity',[
+   ['wf_lost','Working days lost'],['wf_average_staff','Average staff']
+  ],'Working days lost to sickness are divided by average staffing over the same 12 months.','Sickness per staff member');
+  add('perf_resignation','Resignations','UserRound',[
+   ['perf_resignation_target','Target'],['perf_resignation_rating','Grade']
+  ],'This annual measure covers resignations by officers in bands 3–5. Other departures are excluded.','Officer resignation rate');
+  const surveyNote='The date is the staff survey publication date. Each percentage uses the responses to that question.';
+  add('wf_survey_morale','High morale','MessageSquareText',[
+   ['wf_survey_morale_n','Responses'],['wf_survey_wellbeing','Wellbeing support'],['wf_survey_manager','Manager support']
+  ],surveyNote,'Staff survey');
+  if(!has('wf_sickness'))add('perf_sickness','Sickness','Activity',[
+   ['perf_sickness_target','Target'],['perf_sickness_rating','Grade']
+  ],'The annual assessment records average working days lost to sickness. Its period can differ from the quarterly staffing return.','Sickness in the annual assessment');
+  add('wf_survey_wellbeing','Wellbeing','HeartPulse',[
+   ['wf_survey_manager','Manager support'],['wf_survey_morale','High morale'],['wf_survey_priorities','Clear priorities']
+  ],surveyNote,'Support for staff wellbeing');
+  add('wf_survey_skills','Staff skills','GraduationCap',[
+   ['wf_survey_priorities','Clear priorities'],['wf_survey_manager','Manager support']
+  ],surveyNote,'Confidence in skills');
+  add('wf_survey_manager','Manager support','UserRoundCheck',[
+   ['wf_survey_priorities','Clear priorities'],['wf_survey_morale','High morale']
+  ],surveyNote,'Line manager support');
+  add('wf_officers','Officers','BriefcaseBusiness',[
+   ['wf_prison_officer','Prison officers'],['wf_supervisors','Supervisors'],['wf_custodial','Custodial managers']
+  ],'These payroll figures cover bands 3–5. The staffing plan uses a separate calculation adjusted for hours.','Officers on payroll');
+  add('wf_gap','Staffing gap','Scale',[
+   ['wf_adjusted','Adjusted officers'],['wf_target','Planned officers']
+  ],'A negative figure shows a shortfall against the staffing plan.','Officer staffing against plan');
+  break;
+ }
+ case 'performance':
+  add('perf_youth_expectations','Indicators met','ClipboardCheck',[
+   ['perf_youth_assaults','Assaults'],['perf_youth_harm','Self-harm'],['perf_youth_delivery','Education']
+  ],'The percentage covers applicable indicators meeting expectations under the youth custody framework.','Youth custody assessment');
+  if(youth)break;
+  add('perf_rating','Overall rating','ClipboardCheck',[
+   ['perf_score','Weighted score'],['perf_safety_audit','Safety audit'],['perf_security','Security audit']
+  ],'Ratings run from 1 to 4, with 4 the strongest. Moderation can change the final rating.','Annual assessment');
+  add('perf_score','Weighted score','ChartColumn',[
+   ['perf_rating','Final rating'],['perf_irs_quality','Data quality'],['perf_omic','Case management']
+  ],'The score combines several measures. The measures and their weights can change between assessment years.','Performance score');
+  add('perf_harm','Self-harm rate','HeartPulse',[
+   ['perf_harm_target','Target'],['perf_harm_rating','Grade'],['perf_irs_harm','Reporting checks']
+  ],'The annual assessment counts incidents per 1,000 prisoners. A lower rate is preferable.','Self-harm in the annual assessment');
+  add('perf_keywork','Key work quality','ClipboardList',[
+   ['perf_keywork_target','Target'],['perf_keywork_rating','Grade'],['perf_keywork_invalid','Invalid notes']
+  ],'Key work quality and the share of invalid notes are assessed separately. The quality scoring method changed in 2025–26.','Key work assessment');
+  add('perf_security','Security audit','ShieldCheck',[
+   ['perf_safety_audit','Safety audit'],['perf_irs_quality','Data quality'],['perf_omic','Case management']
+  ],'Each grade reflects an audit used in this assessment. The underlying visits may have taken place in different years.','Audit grades');
+  add('perf_staff_assaults','Staff assaults','ShieldAlert',[
+   ['perf_staff_assaults_target','Target'],['perf_staff_assaults_rating','Grade'],['perf_irs_assaults','Reporting checks']
+  ],'The annual assessment counts assaults on staff per 1,000 prisoners. A lower rate is preferable.','Assaults on staff');
+  add('perf_mqpl_safety','Survey safety','MessageSquareText',[
+   ['perf_mqpl_respect','Respect'],['perf_mqpl_activity','Activity']
+  ],'These grades come from the prison life survey used in the annual performance assessment.','Prison life survey');
+  break;
+ case 'outcomes':{
+  const children=child||(!site.cohort&&has('reoff_youth_cohort')&&!has('reoff_cohort'));
+  if(!children){
+   add('perf_housed','Night 1 housing','BedDouble',[
+    ['perf_housed_target','Target'],['perf_housed_rating','Grade'],['perf_employment_6w','Work at 6 weeks']
+   ],'This share covers eligible releases with housing on the first night. Employment measures use their own eligible groups.','Housing on the first night');
+   add('perf_employment_6m','Work at 6 months','BriefcaseBusiness',[
+    ['perf_employment_6m_target','Target'],['perf_employment_6m_rating','Grade'],['perf_employment_6w','Work at 6 weeks']
+   ],'The six-week and six-month measures can cover different release groups. Their difference does not measure job retention.','Employment after release');
+   add('perf_activity','Half-time or more','Clock3',[
+    ['perf_activity_target','Target'],['perf_activity_rating','Grade']
+   ],'This is the share of prisoners in at least half-time purposeful activity. The measure began in 2025–26.','Purposeful activity');
+  }
+  const prefix=children?'reoff_youth_':'reoff_';
+  const context='The date refers to release. Reoffending is tracked for one year, with another six months for proof. The figures are unadjusted for case mix.';
+  add(prefix+'rate','Reoffending','Repeat2',[
+   [prefix+'cohort','Release cohort'],[prefix+'people','Reoffenders'],[prefix+'offences','Reoffences']
+  ],context,children?'Proven reoffending among children':'Proven reoffending among adults');
+  add('op_releases','Releases','CalendarDays',[],
+   'Quarterly totals include determinate and indeterminate sentences. They may already include releases under the SDS40 scheme.','Quarterly releases');
+  if(!children){
+   add('perf_attendance','Attendance','GraduationCap',[],
+    'Classroom attendance covers the stated education service and reporting period. Contracts and reporting windows can change.','Education attendance');
+   add('perf_employment_6w','Work at 6 weeks','BriefcaseBusiness',[
+    ['perf_employment_6w_target','Target'],['perf_employment_6w_rating','Grade'],['perf_employment_6m','Work at 6 months']
+   ],'Each measure covers eligible releases at its own follow-up point.','Employment after release');
+   add('perf_family','Family support','Users',[
+    ['perf_family_target','Target'],['perf_family_rating','Grade']
+   ],'The assessment uses a score for family support. Read it alongside the target for that year.','Family support');
+  }
+  if(!has(prefix+'rate'))add(prefix+'cohort','Release cohort','Users',[
+   [prefix+'people','Reoffenders'],[prefix+'offences','Reoffences']
+  ],context,'Reoffending study');
+  add('op_sds40','SDS40 releases','CalendarDays',[],
+   'These monthly releases can also appear in the quarterly total. September 2024 covers only the period from 10 September.','SDS40 releases');
+  break;
+ }
+ case 'cost':{
+  const a=['perf_cost_overall','Total spending'],b=['perf_cost_direct','Direct spending'];
+  const p=['perf_cost_population','Average population'],c=['perf_cost_cna','Normal places'];
+  const person=['perf_cost_prisoner','Per prisoner'],place=['perf_cost_place','Per place'];
+  add(a[0],a[1],'PoundSterling',[b,person,place],
+   'Overall spending includes direct and allocated costs. These cash figures reflect the funding and contract arrangements in each year.','Annual spending');
+  add(person[0],person[1],'UserRound',[a,p,['perf_cost_prisoner_direct','Direct per person']],
+   'The annual average prison population is the denominator. A smaller population can raise the cost per prisoner even if spending falls.','Cost per prisoner');
+  add(place[0],place[1],'BedDouble',[a,c,['perf_cost_place_direct','Direct per place']],
+   'The cost per place uses certified normal accommodation for the year. Operational capacity can differ from this figure.','Cost per place');
+  add(b[0],b[1],'Landmark',[a,['perf_cost_prisoner_direct','Direct per person'],['perf_cost_place_direct','Direct per place']],
+   'Direct spending excludes allocated costs. The overall figure includes both components.','Direct costs');
+  add(p[0],'Avg. population','Users',[c,person,place],
+   'This annual average is used to calculate the cost per prisoner. The cost per place uses normal accommodation instead.','Population used for costing');
+  const first=costIds[costBasis]?.[1];
+  specs.sort((x,y)=>Number(y.id===first)-Number(x.id===first));
+  break;
+ }
+ case 'inspections':{
+  // Never mix a visit score with the separate annual assessment series.
+  const annual=!ids.some(id=>id.startsWith('wf_hmip_')&&has(id));
+  const prefix=annual?'perf_hmip_':'wf_hmip_';
+  const domains=[['safety','Safety','ShieldCheck'],['respect','Respect','Users'],['care','Care','HeartPulse'],
+   ['activity','Activity','GraduationCap'],['release','Release planning','ClipboardCheck'],['resettlement','Resettlement','Building2']]
+   .filter(([k])=>has(prefix+k));
+  const note=annual?'This is the assessment year. An earlier inspection can inform more than one annual return.':
+   'The inspectorate scores each area from 1 (poor) to 4 (good). The date is the inspection date.';
+  for(const [k,title,icon] of domains){
+   const related=domains.filter(([key])=>key!==k).slice(0,3).map(([key,name])=>[prefix+key,name]);
+   add(prefix+k,title,icon,related,note,annual?'Scores in the annual return':'Judgements at this inspection');
+  }
+  break;
+ }
+ }
+ return specs;
+}
+
+// Topic panels share the overview's cursor, keyboard navigation and range controls.
+// A publication date can refer to several sites or two management periods. Only
+// compare a single return for the selected site, and never merge handover rows.
+function tpDated(id){
+ const dates=new Map();
+ for(const row of rows(id)){
+  const [date,label]=slot(id,row);
+  const one={date,label,row,value:row[1]};
+  if(dates.has(date))dates.set(date,{date,label,multiple:true});
+  else dates.set(date,one)
+ }
+ return [...dates.values()].sort((a,b)=>a.date.localeCompare(b.date))
+}
+function tpReading(id,point,compact=false){
+ if(!point)return 'No return';
+ if(point.multiple)return 'Separate returns';
+ if(!point.row)return 'No return';
+ const value=point.value;
+ if(!num(value))return value==null||value===''?'No return':fmt(id,value);
+ const grade=assessment(id,value);
+ return grade&&!compact?esc(grade)+' ('+value+'/4)':fmt(id,value,compact)
+}
+function tpDateLabel(id,p){
+ return p.row?labelPeriod(id,p.row):esc(p.label)
+}
+function tpFocusWindow(id,points,end,key){
+ const irregular=/^wf_(hmip|survey)_/.test(id);
+ // Use the publication calendar, not the intervals between this site's returns.
+ const dates=[...new Set(M[id].slots.map(s=>stMonth(s[0])))].sort((a,b)=>a-b);
+ const gaps=dates.slice(1).map((m,i)=>m-dates[i]);
+ const step=irregular?0:[1,3,12].find(n=>gaps.length&&gaps.filter(d=>d===n).length>=gaps.length*.6)||0;
+ const upper=stMonth(end.date);
+ const lower=key==='All'?-Infinity:upper-12*parseInt(key)+(step&&step<12?step:0);
+ const visible=points.filter(p=>p.date<=end.date&&stMonth(p.date)>=lower);
+ const result=[];
+ for(const p of visible){
+  const prev=result.at(-1);
+  if(step&&prev){
+   for(let m=stMonth(prev.date)+step;m<stMonth(p.date);m+=step){
+    const dt=new Date(Date.UTC(Math.floor((m-1)/12),(m-1)%12,1));
+    const label=dt.toLocaleDateString('en-GB',{month:'short',year:'numeric',timeZone:'UTC'});
+    result.push({date:dt.toISOString().slice(0,10),label})
+   }
+  }
+  result.push(p)
+ }
+ return {series:result,step}
+}
+function tpFocusHistory(spec,end,points,key){
+ const {id}=spec;
+ // These measures need the same scales, accompanying series and aligned peer
+ // means as the overview, without changing the overview's selected period.
+ if(Object.hasOwn(lvFocusSpecs,id)&&num(end.value)&&points.length>1){
+  let refs=[];
+  if((id.endsWith('assault_rate')||id==='wf_sickness')&&A[selected].kind==='Current'){
+   cmSetup();
+   const stats=cmPeriod(id,end.row[0],[selected]);
+   refs=[{name:'Peers',value:stats.records[0].peer.value},{name:'National',value:stats.national.value}].filter(r=>num(r.value))
+  }
+  return lvFocusChart(id,end.row,key,refs,'tpRange')
+ }
+ const {series,step}=tpFocusWindow(id,points,end,key);
+ const title=spec.title||M[id].label;
+ const ranges=['1Y','3Y','5Y','All'].map(k=>`<button type="button" data-act="tpRange" data-v="${k}" aria-pressed="${k===key}">${k}</button>`).join('');
+ const head=`<div class="lvHead"><h2>${btn('detail',esc(title),'','',id,'View history and source for '+M[id].label)}</h2>
+ ${points.length>1?'<div class="lvRanges" role="group" aria-label="Chart range">'+ranges+'</div>':''}</div>`;
+ const ordinal=M[id].unit==='rating',unit=M[id].unit,n=series.length;
+ const tips=series.map(p=>readable(tpDateLabel(id,p)+' · '+tpReading(id,p)));
+ const changed=end.row&&series.some(p=>p.row&&!comparable(id,p.row,end.row));
+ const frequency=/^wf_hmip_/.test(id)?'Inspection dates':/^wf_survey_/.test(id)?'Survey publications':({1:'Monthly',3:'Quarterly',12:'Annual'})[step]||'Dated returns';
+ const missing=series.some(p=>!num(p.value));
+ const label=ordinal?'Rating out of 4':unit==='£'?'Cash prices':unit==='%'?'Percentage':unit==='count'?'Count':unit;
+ const annotation=changed?'Reporting basis changed':!step&&n>1?'Dates shown at equal intervals':n===1?'One return in this window':frequency+' figures';
+ const legend=`<div class="lvLegend"><span><i></i>${esc(label)}</span>${missing?'<span>— No numeric result</span>':''}<span class="lvStamp">${annotation}</span></div>`;
+ const values=series.map(p=>p.value).filter(num);
+ const namedScale=ordinal&&!!assessment(id,4)&&n>1;
+ const slider=`class="lvHistory tpHistory${ordinal&&n>1?' tpOrdinal':''}${namedScale?' tpNamedScale':''}" role="slider" tabindex="0" aria-label="${esc(title)} · use arrow keys to explore dates" aria-valuemin="0" aria-valuemax="${n-1}" aria-valuenow="${n-1}" aria-valuetext="${esc(tips.at(-1))}" data-tips="${esc(JSON.stringify(tips))}"`;
+ let content='';
+ if(n===1||!values.length||['rank','text','date'].includes(unit)){
+  // Avoid inventing a trajectory for a single observation or a suppressed series.
+  const rating=ordinal&&num(end.value)?`<div class="tpGrades">${[1,2,3,4].map(i=>`<span class="${end.value===i?'tpChosen':''}">${i}</span>`).join('')}</div>`:'';
+  content=`<div class="tpOne"><span>${tpDateLabel(id,end)}</span><strong>${tpReading(id,end)}</strong>${rating}${n>1?'<small>Use the arrow keys to inspect earlier returns.</small>':''}</div>`
+ }else{
+  // Discrete columns keep individual years separate, including when methods
+  // change. Ordinal grades use labelled points on a fixed four-level scale.
+  const high=Math.max(0,...values),low=Math.min(0,...values);
+  const raw=(high-low||1)/4,base=10**Math.floor(Math.log10(raw));
+  let inc=[1,1.5,2,2.5,3,5,10].map(x=>x*base).find(x=>x>=raw)||raw;
+  if(['count','people','places'].includes(unit))inc=Math.max(1,Math.ceil(inc));
+  const min=ordinal?1:Math.floor(low/inc)*inc;
+  const max=ordinal?4:unit==='%'&&low>=0&&high<=100&&high>=60?100:Math.max(min+inc,Math.ceil(high/inc)*inc);
+  const tickStep=ordinal?1:max===100&&unit==='%'&&min===0?25:inc;
+  const at=v=>100*(max-v)/(max-min);
+  const x=i=>100*i/(n-1);
+  const tickLabel=v=>{
+   const f=Math.abs(v)>=1e6?1e6:Math.abs(v)>=1e3?1e3:1;
+   return (unit==='£'?'£':'')+number(+(v/f).toFixed(4),3)+(f===1e6?'m':f===1e3?'k':'')+(unit==='%'?'%':'')
+  };
+  const ticks=Array.from({length:Math.round((max-min)/tickStep)+1},(_,i)=>min+i*tickStep);
+  const grid=ticks.map(v=>`<div class="lvTick" style="top:${at(v)}%"><span>${namedScale?'<em>'+esc(assessment(id,v))+'</em>':''}${tickLabel(v)}</span></div>`).join('');
+  const marks=series.map((p,i)=>{
+   const left='left:'+x(i)+'%;';
+   if(!num(p.value))return `<span class="tpBlank" style="${left}">—</span>`;
+   const top=at(p.value);
+   if(ordinal)return `<span class="tpDot" style="${left}top:${top}%">${p.value}</span>`;
+   return `<i class="tpColumn" style="${left}top:${Math.min(top,at(0))}%;height:${Math.abs(top-at(0))}%"></i>`
+  }).join('');
+  const count=Math.min(step===12?6:5,n);
+  const labels=Array.from({length:count},(_,j)=>{
+   const i=Math.round((n-1)*j/(count-1));
+   const label=series[i].label.replace(/ (19|20)(\d\d)$/,' $2');
+   return `<span class="lvX ${!i?'lvFirst':i===n-1?'lvLast':'lvInner'}" style="left:${x(i)}%">${esc(label)}</span>`
+  }).join('');
+  content=grid+marks+labels
+ }
+ return `<div class="lvTrend">${head}${legend}<div ${slider}><div class="lvPlot" aria-hidden="true" style="--tpColumnWidth:${60/Math.max(1,n-1)}%">${content}<output hidden></output></div></div></div>`
+}
+function tpFocusSummary(spec,end,points){
+ const {id}=spec,title=spec.heading||'Period breakdown',unit=M[id].unit;
+ const optionsList=points.slice().reverse().map(p=>[p.date,readable(tpDateLabel(id,p))]);
+ const picker=points.length>1?`<label class="lvDate">${tpDateLabel(id,end)} ${ico('ChevronDown')}<select data-tp-period aria-label="End period for ${esc(spec.title||M[id].label)}">${options(optionsList,end.date)}</select></label>`:tpDateLabel(id,end);
+ const atEnd=p=>p.date===end.date&&p.label===end.label;
+ const details=[];
+ if(end.row){
+  for(const [other,label] of spec.related||[]){
+   if(!M[other]||other===id)continue;
+   const match=tpDated(other).find(atEnd);
+   if(!match?.row)continue;
+   if(/^wf_(hmip|survey)_/.test(id)&&slot(id,end.row)[2]!==slot(other,match.row)[2])continue;
+   details.push([other,label||M[other].label,match])
+  }
+ }
+ const past=points.filter(p=>p.date<end.date);
+ const prior=past.findLast(p=>stMonth(p.date)===stMonth(end.date)-12);
+ const eligible=num(end.value)&&num(prior?.value)&&!isRecord(id)&&!/^wf_(survey|hmip)_/.test(id)&&
+  stEarlier(id,end.row,1).old===prior.row&&previous(id,end.row)===prior.row;
+ let change='',caption='';
+ if(eligible){
+  const diff=+(end.value-prior.value).toFixed(2);
+  const signed=diff?(diff>0?'+':'−')+(unit==='£'?'£':'')+number(Math.abs(diff),2)+(unit==='%'?' pp':''):'Unchanged';
+  change=`${signed} vs ${period(id,prior.row)}`;
+  if(!details.length)details.push([id,'A year earlier',prior])
+ }
+ if(!details.length&&!end.multiple&&past.length){
+  const p=past.at(-1);
+  if(p.row&&end.row&&comparable(id,end.row,p.row)&&(!prior||prior!==p||isRecord(id))){
+   details.push([id,'Earlier return · '+readable(tpDateLabel(id,p)),p])
+  }
+ }
+ if(num(end.value)){
+  caption=assessment(id,end.value)||(!['%','£','rating','count','number','rank','score'].includes(unit)?unit:'')
+ }
+ const detail=(key,body,name)=>btn('detail',body,'','',key,name+' · History and source');
+ const values=details.map(([key,label,p])=>{
+  const value=tpReading(key,p,true);
+  const grade=assessment(key,p.value);
+  const item=`<span>${esc(label)}</span><b>${value}</b>${grade?'<small>'+esc(grade)+'</small>':''}`;
+  return detail(key,item,M[key].label)
+ }).join('');
+ const keys=values?`<div class="lvKeys" style="--tpKeys:${Math.min(details.length,3)}">${values}</div>`:'';
+ const bar=unit==='%'&&num(end.value)&&end.value>=0&&end.value<=100?`<div class="lvBar" aria-hidden="true"><i style="width:${end.value}%;background:var(--lvPart0)"></i></div>`:'';
+ let note=spec.note||M[id].note||'';
+ if(end.multiple)note='This period contains separate returns. Open the source and history to inspect each record.';
+ else if(id.startsWith('perf_cost')&&end.date==='2025-03-31'&&Object.hasOwn(transitionCosts,selected))note=transitionCosts[selected]+' Unit costs may not be comparable with earlier years.';
+ else if(!num(end.value)&&(!end.value||symbolLabel(id,end.value)))note='No numeric figure was published for this period. '+note;
+ const value=tpReading(id,end,true);
+ return `<div class="lvBreakdown"><div class="lvHead"><h2>${esc(title)}</h2>${picker}</div>
+ <div class="lvBig"><strong class="${num(end.value)?'':'tpTextValue'}">${value}</strong><span>${esc(caption)}</span><b>${change}</b></div>
+ ${bar}${keys}<p>${esc(note)}</p>
+ <div class="tpLinks">${btn('detail','Source and history','FileText','lvLink',id)}${end.row?btn('tpAcross','Across sites '+ico('ArrowRight'),'','lvLink',id,'Explore this period across establishments'):''}</div></div>`
+}
+function tpFocus(spec,windowKey='3Y',endDate=''){
+ if(!spec||!M[spec.id])return '';
+ const {id}=spec,points=tpDated(id);
+ if(!points.length)return '';
+ const end=points.find(p=>p.date===endDate)||points.at(-1);
+ const key=['1Y','3Y','5Y','All'].includes(windowKey)?windowKey:'3Y';
+ return `<section class="lvFocus tpFocus" data-metric="${esc(id)}" data-period="${esc(end.date)}" data-window="${key}" aria-label="${esc(spec.title||M[id].label)}">
+ ${tpFocusHistory(spec,end,points,key)}${tpFocusSummary(spec,end,points)}</section>`
+}
+
+// Topic pages keep a linked selection above one supporting section and the full measure browser.
+const tpPages=['population','safety','workforce','performance','outcomes','cost','inspections'];
+let tpKey='',tpWindow='',tpEnd='',tpPane='',tpChoices=[];
+function tpReset(){
+ tpKey=tpWindow=tpEnd=tpPane='';tpChoices=[]
+}
+function tpRestore(p){
+ if(!tpPages.includes(view))return;
+ tpKey=p.get('focus')||'';
+ tpWindow=navRanges.includes(p.get('windowFocus'))?p.get('windowFocus'):'';
+ tpEnd=p.get('focusDate')||(['op_nat_total','op_releases'].includes(tpKey)?p.get(tpKey):'')||'';
+ tpPane=p.get('panel')||(['q','filter','sort'].some(k=>p.has(k))||p.get('section')==='measureBrowser'?'measures':'')
+}
+function tpSave(p){
+ if(!tpPages.includes(view))return;
+ if(tpKey)p.set('focus',tpKey);
+ if(tpWindow)p.set('windowFocus',tpWindow);
+ if(tpEnd)p.set('focusDate',tpEnd);
+ if(tpPane)p.set('panel',tpPane)
+}
+function tpDefault(id){
+ if(!id)return '';
+ if(id.startsWith('wf_hmip_')||id.startsWith('wf_survey_'))return 'All';
+ if(['population','occupancy','in_use_cna','operational_capacity','above','difference'].includes(id)||id.endsWith('_month'))return '1Y';
+ if(id.startsWith('perf_')||id.startsWith('reoff_')||id==='saf_crowding'||id==='saf_deaths'||id.startsWith('saf_find_'))return '5Y';
+ return '3Y'
+}
+function tpChoicesFor(ids){
+ // Visit scores and survey dates are specific to a prison. Always show their own publication date.
+ const list=tpSpecs(ids);
+ const available=list.filter(({id},i)=>ids.includes(id)&&list.findIndex(x=>x.id===id)===i&&num(last(id)?.[1])&&!handover(id,last(id),selected)).slice(0,5);
+ if(available.length||A[selected].kind==='Current')return available;
+ // Some closed or combined units appear only in older editions. Keep those
+ // series separate from measures introduced under a later definition.
+ const archived={
+  baseline_cna:'Baseline places',saf_deaths_sep:'Deaths',saf_absconds:'Absconds',
+  saf_rotl:'Release failures',saf_escape_site:'Escapes',saf_release_error:'Release errors',
+  perf_legacy_obp:'Programmes',perf_earlier_housing:'Settled housing',
+  perf_earlier_jobs:'Jobs on release',perf_earlier_training:'Learning on release',
+  perf_hours:'Planned hours',reoff_legacy_long_rate:'Reoffending'
+ };
+ return Object.keys(archived).filter(id=>ids.includes(id)&&num(last(id)?.[1])).slice(0,5)
+  .map(id=>({id,title:archived[id],icon:pages[view][2],heading:'Historical return',note:M[id].note}))
+}
+function tpAmount(id,v){
+ const unit=M[id].unit;
+ if(unit==='£'&&Math.abs(v)>=1e6)return '£'+number(v/1e6,2)+'m';
+ const suffix=unit.startsWith('per ')?'/ '+unit.slice(4):['FTE','days','places','hours'].includes(unit)?unit:'';
+ return fmt(id,v,true)+(suffix?' <small>'+esc(suffix)+'</small>':'')
+}
+function tpTile({id,title,icon}){
+ const r=last(id),v=r[1],m=M[id],grade=m.unit==='rating';
+ const irregular=/^wf_(hmip|survey)_/.test(id),stamp=esc(labelPeriod(id,r));
+ const earlier=stEarlier(id,r,1),old=earlier.old,shift=old?+(v-old[1]).toFixed(2):null;
+ let label=old?shift===0?'No yearly change':(m.unit==='%'?number(Math.abs(shift),2)+' pp':m.unit==='£'?tpAmount(id,Math.abs(shift)):number(Math.abs(shift),2))+' in a year':'No yearly comparison';
+ if(!old&&earlier.reason==='Method changed')label='Method changed';
+ if(grade)label=esc(assessment(id,v)||'Published rating');
+ else if(irregular)label='Survey response';
+ else if(pastReturn(id)||A[selected].kind==='Historical')label='Last reported';
+ else if(!old&&rows(id).length===1)label='One published period';
+ const symbol=grade||irregular||pastReturn(id)||A[selected].kind==='Historical'||!shift?'':ico(shift>0?'ArrowUpRight':'ArrowDownRight')+'<span class="obSr">'+(shift>0?'Up':'Down')+'</span>';
+ let graphic='';
+ if(grade){
+  graphic='<span class="tpGrade" aria-hidden="true">'+[1,2,3,4].map(i=>'<i'+(i<=v?' class="filled"':'')+'></i>').join('')+'</span>'
+ }else if(!irregular){
+  const series=obHistory(id,13),breaks=new Set();
+  series.forEach((q,i)=>{
+   if(i&&(!comparable(id,series[i-1],q)||stEarlier(id,q,1).reason==='Reporting unit changed'))breaks.add(i)
+  });
+  const values=series.map(q=>handover(id,q,selected)?null:q[1]);
+  const plot=obPlot('tpSpark'+id,values,'var(--tone)',65,30,undefined,undefined,5,5,breaks);
+  if(plot)graphic='<svg class="trend" aria-hidden="true" viewBox="0 0 76 40" width="76" height="40">'+plot+'</svg>'
+ }
+ if(!graphic&&m.unit==='%'&&v>=0&&v<=100)graphic='<span class="tpPortion" aria-hidden="true"><i style="width:'+v+'%"></i></span>';
+ return `<button type="button" class="tile" data-act="tpMetric" data-v="${id}" aria-pressed="${tpKey===id}" aria-controls="tpDetail" title="${esc(m.label)} · ${stamp} · ${esc(readable(fmt(id,v)))}">
+  <span class="row top">${ico(icon)} ${esc(title)}<span class="push">${stamp}</span></span>
+  <strong>${tpAmount(id,v)}</strong><span class="sm">${symbol}${label}</span>${graphic}</button>`
+}
+function tpLinked(){
+ const spec=tpChoices.find(s=>s.id===tpKey);
+ if(!spec)return '';
+ if(!rows(spec.id).some(r=>slot(spec.id,r)[0]===tpEnd))tpEnd='';
+ return tpFocus(spec,tpWindow,tpEnd)
+}
+function tpGroupFor(id){
+ switch(view){
+  case 'population':return id.startsWith('op_nat')?'nationality':/crowd|cna/.test(id)?'places':'pressure';
+  case 'safety':
+   if(/deaths|self_inflicted|natural/.test(id))return 'deaths';
+   if(/_find_|_drug_|phones|sims/.test(id))return 'finds';
+   if(/force|separation|mmpr|youth_harm/.test(id))return 'youth';
+   if(id.endsWith('_month'))return 'monthly';
+   return 'incidents';
+  case 'workforce':return id.startsWith('wf_survey_')?'survey':/sick|gap|adjusted|target/.test(id)?'staffing':/resignation/.test(id)?'pressure':'roles';
+  case 'performance':return /rating|score|expectations/.test(id)?'changes':/security|keywork/.test(id)?'ratings':'targets';
+  case 'outcomes':return /^op_/.test(id)?'releases':/activity|attendance|reoff|progress|vocational/.test(id)?'learning':'targets';
+  case 'cost':return id==='perf_cost_prisoner'?'changes':/overall|place/.test(id)?'ledger':'spending';
+  case 'inspections':return id.startsWith('perf_')?'annual':'visits';
+ }
+}
+function tpSections(ids,browser){
+ const groups=[];
+ const add=(key,name,html)=>{if(html)groups.push({key,name,html})};
+ const op=operationsAnalysis(view,ids);
+ const base=topicInsight(view,ids);
+ const comparison=progressPanel(view);
+ const pressure=pressurePanel(view);
+ const custody=operationalPanel(view);
+ switch(view){
+  case 'population':
+   add('pressure','Capacity & crowding',pressure);
+   add('places','Accommodation',op.spaces);
+   add('gap','Monthly pressure',op.gap);
+   add('nationality','Nationality',custody);
+   break;
+  case 'safety':
+   add('incidents','Incidents',incidentsPanel()||base);
+   if(base&&groups[0]?.html!==base)add('annual','Annual totals',base);
+   add('monthly','Monthly figures',op.adult);
+   add('youth','Youth safety',op.youth);
+   add('finds','Security finds',op.finds);
+   add('control','Order & control',op.control);
+   add('deaths','Deaths in custody',op.deaths);
+   break;
+  case 'workforce':
+   add('roles','Staff by role',op.grades);
+   add('mix','Staffing mix',base);
+   add('staffing','Staffing & absence',op.staffing);
+   add('pressure','Targets',pressure);
+   add('survey','Staff survey',op.experience);
+   break;
+  case 'performance':
+   add('changes','Rating changes',comparison);
+   add('ratings','Ratings & context',outcomesAnalysis(view,ids));
+   add('targets','Selected targets',base);
+   break;
+  case 'outcomes':
+   add('targets','Release targets',comparison);
+   add('learning','Education & reoffending',outcomesAnalysis(view,ids));
+   add('releases','Release volumes',custody);
+   add('activity','Activity & outcomes',base);
+   break;
+  case 'cost':{
+   const cost=costAnalysis();
+   add('spending','Cost breakdown',cost.cards);
+   add('changes','Change per prisoner',comparison);
+   add('ledger','Spending history',cost.ledger);
+   break
+  }
+  case 'inspections':{
+   const scores=inspectionAnalysis(ids);
+   add('visits','Inspection history',scores.visits);
+   add('annual','Annual returns',scores.returns);
+   add('summary','Latest judgements',base);
+   break
+  }
+ }
+ add('extra','Further breakdowns',supportingPanels(ids,groups.map(g=>g.html).join('')));
+ add('measures','All '+ids.length+' '+(ids.length===1?'measure':'measures'),browser);
+ return groups
+}
+function tpTopic(ids,browser){
+ tpChoices=tpChoicesFor(ids);
+ if(!tpChoices.some(s=>s.id===tpKey)){
+  tpKey=tpChoices[0]?.id||'';tpWindow='';tpEnd=''
+ }
+ if(!tpWindow)tpWindow=tpDefault(tpKey);
+ const groups=tpSections(ids,browser);
+ const has=k=>groups.some(g=>g.key===k);
+ if(!has(tpPane))tpPane=has(tpGroupFor(tpKey))?tpGroupFor(tpKey):groups[0].key;
+ const title=chooseSite().replace('<div class="row siteTools">','<div class="row siteTools">'+(ids.length?btn('jumpMeasures','Browse '+ids.length+' measures','Table2','btn'):''));
+ const caution=view==='cost'?returnHistory(['perf_cost_prisoner'])+costCaution('perf_cost_prisoner',last('perf_cost_prisoner')?.[0]):view==='workforce'?returnHistory(['wf_sickness']):'';
+ const strip=tpKey?`<div class="ob tpLinked"><div class="tiles" style="--tiles:${tpChoices.length}" role="group" aria-label="Select a measure to update the analysis">${tpChoices.map(tpTile).join('')}</div>
+  <div id="tpDetail" aria-live="polite">${tpLinked()}</div></div>`:'';
+ const links=groups.map(g=>`<button type="button" data-act="tpPane" data-v="${g.key}" aria-pressed="${g.key===tpPane}" aria-controls="tp-${g.key}">${g.key==='measures'?ico('Table2'):''}${esc(g.name)}</button>`).join('');
+ const bar=groups.length>1?`<div class="tpSections" role="group" aria-label="Supporting analysis">${links}</div>`:'';
+ return title+jointNote()+caution+strip+bar+groups.map(g=>`<div class="tpPane" id="tp-${g.key}" role="region" aria-label="${esc(g.name)}"${tpPane===g.key?'':' hidden'}>${g.html}</div>`).join('')
+}
+function tpOpen(key){
+ const area=$('tp-'+key);
+ if(!area)return;
+ tpPane=key;
+ for(const pane of document.querySelectorAll('.tpPane'))pane.hidden=pane!==area;
+ for(const b of document.querySelectorAll('.tpSections button'))b.setAttribute('aria-pressed',String(b.dataset.v===key));
+ redraw()
+}
+function tpReveal(el){
+ const area=el?.closest('.tpPane');
+ if(area?.hidden)tpOpen(area.id.slice(3))
+}
+// Only these two supporting panels use the same reporting period as their chart.
+// The separate monthly SDS40 series is grouped by calendar year.
+function tpSyncCustody(){
+ if(!['op_nat_total','op_releases'].includes(tpKey))return;
+ const day=document.querySelector('.tpFocus')?.dataset.period;
+ const picker=document.querySelector('select[data-custody="'+tpKey+'"]');
+ if(!picker||!day||picker.value===day||![...picker.options].some(o=>o.value===day))return;
+ picker.value=day;
+ picker.closest('.custodyPanel').querySelector('.custodyBody').innerHTML=custodyBody(tpKey,day)
+}
+function tpChange(act,value){
+ navSection='';
+ if(act==='tpPane'){tpOpen(value);return}
+ if(act==='tpMetric'){
+  if(!tpChoices.some(s=>s.id===value))return;
+  tpKey=value;tpWindow=tpDefault(value);tpEnd='';
+  for(const b of document.querySelectorAll('.tpLinked .tile'))b.setAttribute('aria-pressed',String(b.dataset.v===tpKey));
+  if(view==='cost'&&$('costHistory')){
+   costBasis=value.includes('place')||value.endsWith('_cna')?'place':/prisoner|population/.test(value)?'prisoner':'overall';
+   $('costHistory').innerHTML=costLedger()
+  }
+  const key=tpGroupFor(value);
+  tpOpen($('tp-'+key)?key:document.querySelector('.tpPane').id.slice(3))
+ }
+ if(act==='tpRange')tpWindow=value;
+ if(act==='tpDate')tpEnd=value;
+ $('tpDetail').innerHTML=tpLinked();
+ tpSyncCustody();
+ if(act==='tpRange')document.querySelector('#tpDetail [data-act=tpRange][aria-pressed=true]')?.focus({preventScroll:true});
+ if(act==='tpDate')document.querySelector('#tpDetail [data-tp-period]')?.focus({preventScroll:true})
+}
+// Carry the exact return into the estate view, including the worksheet when
+// separate releases have a reporting date in common.
+function tpAcross(){
+ const day=document.querySelector('.tpFocus')?.dataset.period;
+ const row=rows(tpKey).find(r=>slot(tpKey,r)[0]===day);
+ if(!row)return;
+ const s=M[tpKey].slots[row[0]];
+ go('explore',null,new URLSearchParams({metric:tpKey,day:s[0],period:s[1],edition:F[s[2]][7],sheet:s[3]||''}))
+}
+document.addEventListener('change',e=>{
+ if(e.target.matches('[data-tp-period]'))tpChange('tpDate',e.target.value);
+ if(e.target.matches('select[data-custody]')&&e.target.dataset.custody===tpKey&&tpKey!=='op_sds40'){
+  tpEnd=e.target.value;
+  $('tpDetail').innerHTML=tpLinked()
+ }
+});
+
+// A focus changes only the linked evidence. Search, publication and CSV scope
+// continue to come from the survey browser or the CQC directory.
+let teKey='',teOwner='';
+function teRestore(p){
+ teOwner=view+'|'+selected;
+ teKey=p.get('evidence')||''
+}
+function teSave(p){
+ if(!['survey','health'].includes(view))return;
+ const active=document.querySelector('.tePage [data-act=teSelect][aria-pressed=true]');
+ if(active)p.set('evidence',active.dataset.v)
+}
+function teLinked(cards,render){
+ const owner=view+'|'+selected;
+ if(teOwner!==owner){teKey='';teOwner=owner}
+ if(!cards.length)return '';
+ const choice=cards.find(c=>c.key===teKey)||cards[0];
+ const strip=cards.map(c=>`<button type="button" class="tile" data-act="teSelect" data-v="${c.key}" aria-controls="teDetail" aria-pressed="${c===choice}" title="${esc(c.hint||c.label)}">
+  <span class="row top">${ico(c.icon)} ${esc(c.label)}<span class="push">${esc(c.date)}</span></span>
+  <strong>${c.value}</strong><span class="sm">${esc(c.caption)}</span>
+  ${c.row?'<span class="teMini" aria-hidden="true">'+proportionBar(c.row[3])+'</span>':''}
+ </button>`).join('');
+ return `<div class="tiles" role="group" aria-label="Select evidence" style="--tiles:${cards.length}">${strip}</div>
+ <div class="tePanel" id="teDetail" aria-live="polite">${render(choice)}</div>`
+}
+function teCard(key,label,icon,row,s,pairs){
+ const before=pairs.get(row);
+ return {key,label,icon,row,value:evPercent(row),date:dateText(s.published),hint:[row[1],row[2]].filter(Boolean).join(' '),
+  caption:before?evChange(row,before)+' since earlier survey':evCount(row[4],'valid response')}
+}
+function teEvidence(row,s,prior,pairs){
+ const earlier=pairs.get(row);
+ const line=(r,survey)=>`<div class="teBar"><div class="between"><span>${dateText(survey.published)}</span><b>${evPercent(r)}</b></div>
+  ${proportionBar(r[3])}<small>${evCount(r[4],'valid response')} · Worksheet row ${r[5]}</small></div>`;
+ const note=earlier?`<span class="teDiff">${evChange(row,earlier)}</span> Change in percentage points. Different people may have responded.`:
+  prior?'No earlier answer with matching wording, topic and prompt.':'Based on valid responses to this question.';
+ return `<div class="teReading"><h2>${esc([row[1],row[2]].filter(Boolean).join(' '))}</h2>
+  ${line(row,s)}${earlier?line(earlier,prior):''}<p class="teNote">${note}</p></div>`
+}
+function teRows(title,rows){
+ return (title?'<h2>'+esc(title)+'</h2>':'')+rows.map(r=>`<div class="teItem"><div>${esc(r[2])}<small>${evCount(r[4],'valid response')} · Row ${r[5]}</small></div>
+ <span>${r[4]?proportionBar(r[3]):''}</span><b>${evPercent(r)}</b></div>`).join('')
+}
+function teSurveyView(s,prior,pairs){
+ const choices=[['unsafe','Feel unsafe now','ShieldAlert'],['respect','Staff respect','Users'],
+  ['first-night','Safe on first night','BedDouble'],['quality','Good healthcare','HeartPulse']];
+ const cards=evSurveyQuestions.flatMap((q,i)=>{
+  const row=s.rows.find(r=>!r[1]&&r[2]===q&&r[4]>0);
+  return row?[teCard(...choices[i],row,s,pairs)]:[]
+ });
+ return teLinked(cards,({row})=>{
+  const matching=s.rows.filter(r=>r[0]===row[0]);
+  const other=matching.filter(r=>r!==row&&!r[1]&&r[4]>0).slice(0,3);
+  const open=`<button type="button" class="teLink" data-act="teTopic" data-v="${esc(row[0])}">Browse ${evCount(matching.length,'answer')} in this topic ${ico('ArrowRight')}</button>`;
+  return `<div class="teSplit">${teEvidence(row,s,prior,pairs)}<div>${teRows(row[0],other)}${open}</div></div>`
+ })
+}
+function teHealthView(s,comparison){
+ const records=db.health[selected]||[],cards=[];
+ if(s&&comparison.questions.length){
+  const {questions,pairs,prior}=comparison;
+  const usable=questions.filter(r=>r[4]>0);
+  const quality=usable.filter(r=>/^Do you think the quality of the health service/i.test(r[1]));
+  const access=usable.filter(r=>/^Is it .*easy to see/i.test(r[1]));
+  const delays=usable.filter(r=>/^Since arriving .*delays/i.test(r[1]));
+  const overall=usable.find(r=>!r[1]&&/^Do you think the overall quality of the health services/i.test(r[2]));
+  const add=(key,label,icon,focus,related)=>{
+   if(focus)cards.push({...teCard(key,label,icon,focus,s,pairs),related})
+  };
+  const doctor=group=>group.find(r=>/^Doctor\??$/i.test(r[2]));
+  const medicine=delays.find(r=>/medication/i.test(r[2]));
+  add('quality',overall?'Good healthcare':'Service quality','HeartPulse',overall||doctor(quality)||quality[0],quality);
+  add('access',doctor(access)?'Easy to see a doctor':'Access to care','UserRound',doctor(access)||access[0],access);
+  add('delays',medicine?'Medication delays':'Delays in care','Clock3',medicine||delays[0],delays);
+  cards.push({key:'questions',label:'Health questions',icon:'MessageSquareText',value:number(questions.length),
+   date:dateText(s.published),caption:prior?evCount(questions.filter(r=>pairs.has(r)).length,'matching item'):'No matched earlier survey'});
+ }
+ const date=dateText(db.healthDate||'2026-12-23');
+ cards.push({key:'services',icon:'Building2',label:'CQC registrations',date,
+  value:records.length?number(records.length):'—',caption:records.length?evCount(new Set(records.map(r=>r.provider)).size,'provider'):A[selected].country==='Wales'?'England only':'No registration linked'});
+ return teLinked(cards,({key,row,related})=>{
+  if(key==='services')return evDirectory();
+  if(key==='questions'){
+   const groups=new Map();
+   for(const item of comparison.questions){
+    if(comparison.pairs.has(item))continue;
+    const title=item[1]||'Individual questions';
+    if(!groups.has(title))groups.set(title,[]);
+    groups.get(title).push(item)
+   }
+   const sections=[...groups].map(([prompt,answers])=>`<details class="evExcerpt"><summary><span>${esc(prompt)}</span><small>${evCount(answers.length,'item')}</small>${ico('ChevronDown')}</summary><div class="teResponses">${teRows('',answers)}</div></details>`).join('');
+   return evCareChanges(s,comparison)+(sections?'<h2>Questions without an earlier match</h2>'+sections:'')
+  }
+  const evidence=teEvidence(row,s,comparison.prior,comparison.pairs);
+  const context=related.length?teRows(related[0][1],related):teRows('Other health questions',comparison.questions.filter(r=>r!==row&&!r[1]).slice(0,3));
+  return `<div class="teSplit">${evidence}<div>${context}</div></div>`
+ })
+}
+document.addEventListener('click',e=>{
+ const control=e.target.closest('.tePage [data-act]');
+ if(!control)return;
+ const {act,v}=control.dataset;
+ if(act==='teSelect'){
+  teKey=v;
+  if(view==='survey')evidenceSurveyRows();
+  if(view==='health')$('evExperience').innerHTML=evPatientView(+($('evPatient')?.value||0));
+  document.querySelector('.tePage .tile[aria-pressed=true]')?.focus({preventScroll:true})
+ }
+ if(act==='teTopic'&&view==='survey'){
+  $('filter').value=filter=v;$('query').value=term='';page=0;
+  if($('evShared'))$('evShared').checked=false;
+  evidenceSurveyRows();syncButton();$('teAnswers').open=true;
+  $('filter').focus({preventScroll:true});$('filter').scrollIntoView({block:'center'})
  }
 });
 

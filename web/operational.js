@@ -1,5 +1,5 @@
-// The selected date only affects this panel. The measure browser and saved
-// highlights always describe their own latest published period.
+// The quarterly panel and its active chart share a date. The measure browser
+// and saved highlights always describe their own latest published period.
 function operationalPanel(topic){
  const ids=topic==='population'?['op_nat_total']:topic==='outcomes'?['op_releases','op_sds40']:[];
  const panels=ids.filter(id=>last(id)).map(id=>{

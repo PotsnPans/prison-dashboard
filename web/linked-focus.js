@@ -34,7 +34,7 @@ function lvFocusSeries(id,end,rangeKey){
  }
  return result
 }
-function lvFocusChart(id,end,rangeKey,refs){
+function lvFocusChart(id,end,rangeKey,refs,rangeAction='lvRange'){
  const [title,name,,,step,,otherName]=lvFocusSpecs[id];
  const data=lvFocusSeries(id,end,rangeKey),n=data.length;
  const second=otherName&&data.some(p=>num(p.other));
@@ -71,7 +71,7 @@ function lvFocusChart(id,end,rangeKey,refs){
  const rolling=name==='Rolling year',frequency=step===12?'Annual':step===3?'Quarterly':'Monthly';
  const text=data.map(p=>(rolling?'Year to ':'')+p.label+' · '+name+' '+show(p.v)+(second?' · '+otherName+' '+show(p.other):''));
  const lastY=y(end[1]),below=lastY>65&&lastY<90||lastY<12;
- const buttons=['1Y','3Y','5Y','All'].map(key=>`<button type="button" data-act="lvRange" data-v="${key}" aria-pressed="${rangeKey===key}">${key}</button>`).join('');
+ const buttons=['1Y','3Y','5Y','All'].map(key=>`<button type="button" data-act="${rangeAction}" data-v="${key}" aria-pressed="${rangeKey===key}">${key}</button>`).join('');
  const broken=data.some((v,i)=>i&&v.split);
  const key=broken?'Method or reporting unit changed':frequency+' figures';
  const datesText=esc((n>1?data[0].label+' – ':'')+data.at(-1).label);

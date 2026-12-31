@@ -26,7 +26,7 @@ function spendSplit(v,peak){
 }
 function costAnalysis(){
  const v=costSeries('overall')[0];
- if(!v)return '';
+ if(!v)return {};
  const {amount,part,p,total,r,direct,sub}=v;
  const change=num(v.old?.[1])?`<small>${changeLabel(total,amount,v.old[1])} since ${period(total,v.old)}</small>`:'';
  const split=costBreakdown(v)?`${spendSplit(v,amount)}
@@ -44,7 +44,7 @@ function costAnalysis(){
  ${costFigure(total,r,`<strong>${fmt(total,amount)}</strong>${change}`,'acTotal')}${split}
  <p class="note">Allocated costs are the difference between overall and direct spending. All amounts are in cash terms.</p></section>
  ${unitCards?`<section class="panel">${miniHead('How unit costs are calculated',p)}${unitCards}<p class="note">The same spending is divided by people or by places. These figures use annual cost returns.</p></section>`:''}</div>`;
- return cards+`<section id="costHistory" class="panel">${costLedger()}</section>`;
+ return {cards,ledger:`<section id="costHistory" class="panel">${costLedger()}</section>`};
 }
 function costLedger(){
  const basis=costBasis,options=Object.keys(costIds).filter(k=>costSeries(k).length);
@@ -96,7 +96,7 @@ function inspectionAnalysis(ids){
   return `<section class="panel acScore">${miniHead(title,note,link)}<div class="acLegend">${legend}</div>${grid(list.slice(0,5))}
   ${list.length>5?`<details><summary>Earlier ${annual?'returns':'visits'} (${list.length-5})</summary>${grid(list.slice(5))}</details>`:''}</section>`;
  }
- return matrix(scores('wf_hmip_'),false)+matrix(scores('perf_hmip_'),true);
+ return {visits:matrix(scores('wf_hmip_'),false),returns:matrix(scores('perf_hmip_'),true)};
 }
 
 

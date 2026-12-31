@@ -240,6 +240,7 @@ function dxJump(key){
  const head=key==='top'?$('main').querySelector('h1'):Array.from($('main').querySelectorAll('h2[data-jump]')).find(h=>h.dataset.jump===key);
  if(!head)return;
  lvReveal(head);
+ tpReveal(head);
  navSection=key==='top'?'':key;
  head.tabIndex=-1;head.focus({preventScroll:true});
  if(key==='top')window.scrollTo(0,0);else head.scrollIntoView({block:'start'})

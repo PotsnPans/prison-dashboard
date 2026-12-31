@@ -281,19 +281,8 @@ function overview(){
 }
 function topic(){
  const ids=getIds(),groups=[...new Set(ids.map(id=>M[id].group))].sort();
- let insight=view==='population'?pair(capacityPanel(),crowdPanel())+(points('population').filter(p=>num(p[1])).length>=4?trend('population'):''):view==='all'?'':topicInsight(view,ids);
- if(view==='inspections')insight+=inspectionAnalysis(ids);
- if(view==='safety')insight=incidentsPanel()+insight;
- insight=pressurePanel(view)+progressPanel(view)+insight;
- insight+=operationalPanel(view);
- if(view==='cost')insight=returnHistory(['perf_cost_prisoner'])+costCaution('perf_cost_prisoner',last('perf_cost_prisoner')?.[0])+insight;
- if(view==='workforce')insight=returnHistory(['wf_sickness'])+insight;
- if(['population','safety','workforce'].includes(view))insight+=operationsAnalysis(view,ids);
- if(['performance','outcomes'].includes(view))insight+=outcomesAnalysis(view,ids);
- insight+=supportingPanels(ids,insight);
- const jump=insight&&ids.length?btn('jumpMeasures','Browse '+ids.length+' measures','Table2','btn'):'';
- const title=chooseSite().replace('<div class="row siteTools">','<div class="row siteTools">'+jump);
- return title+jointNote()+insight+`<section class="panel" id="measureBrowser">${miniHead(view==='all'?'All measures':view==='cost'?'Cost measures':view==='inspections'?'Inspection records':pages[view][1]+' measures',number(ids.length)+' measures · Select a result for history, definitions and sources.',measureSwitch(ids.length))}${ids.length?tableFilters(groups,filter,'Search measures and definitions','<select aria-label="Values to include" id="sort">'+options([['','All entries'],['numeric','Numeric latest value'],['record','Ratings and references'],['change','Year comparison available'],['missing','Missing or withheld']],order)+'</select>'):''}<div id="results"></div></section>`;
+ const browser=`<section class="panel" id="measureBrowser">${miniHead(view==='all'?'All measures':view==='cost'?'Cost measures':view==='inspections'?'Inspection records':pages[view][1]+' measures',number(ids.length)+' measures · Select a result for history, definitions and sources.',measureSwitch(ids.length))}${ids.length?tableFilters(groups,filter,'Search measures and definitions','<select aria-label="Values to include" id="sort">'+options([['','All entries'],['numeric','Numeric latest value'],['record','Ratings and references'],['change','Year comparison available'],['missing','Missing or withheld']],order)+'</select>'):''}<div id="results"></div></section>`;
+ return view==='all'?chooseSite()+jointNote()+browser:tpTopic(ids,browser);
 }
 function listMeasures(box){
  const all=getIds(),ids=all.filter(id=>{

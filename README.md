@@ -68,18 +68,22 @@ The **Performance trajectory** panel places the selected establishments in colum
 
 ## Exploring the analysis sections
 
-Hover over the left navigation rail or move keyboard focus into it to reveal labels. Select the top control to pin it open. On smaller touchscreens, open the menu in the header.
+Use the topic bar below the establishment name to switch pages. On a phone, use the header menu. Each topic shows the measures available for that establishment. A historical unit may have fewer headlines.
 
-Select **Browse measures** to jump to the visual index for a topic. Switch to **Table** for exact values or **Trends** for dated comparisons. All three layouts use the same filters, stars and source links. In **Further breakdowns**, expand a subject for additional figures grouped by their reporting period. Missing entries and withheld counts remain distinct from zero.
+Select a headline to update its history, related figures and supporting section together. For example, open [Safety & security at Wandsworth](https://potsnpans.github.io/prison-dashboard/?page=safety&site=wandsworth) and choose **Staff assaults**. Change the end month to see the figures for that month, then use **Across sites** to compare that same period. **Source and history** opens the complete series and its definition.
 
-- **Population** shows how the numbers of people and places change together. Annual crowding counts and percentages can move in opposite directions. **Safety** uses complete quarters for year-on-year comparisons and shows denominators for incident severity. Rolling youth returns overlap.
-- **Workforce** distinguishes rounded full-time equivalents from the published gap and pairs comparable survey questions. **Performance** shows which grades rose or fell, alongside unchanged grades and results that cannot be compared.
-- **Learning & release** shows each year’s target alongside its result. A narrower gap can reflect a lower target. Planned education hours and attendance are separate measures. Programme milestones are distinct from completions. **Costs** shows how spending and average population affect cost per prisoner.
-- **Population** shows nationality counts and shares, including unrecorded nationality. **Learning & release** compares quarterly releases with the same quarter one year earlier and shows monthly SDS40 releases separately. These series overlap and must never be added. Withheld cells keep their original codes.
+The headlines retain their latest dates. Supporting sections are dated separately where their reporting periods differ. The nationality and quarterly release controls stay in step with their charts. Select **Browse measures** to see the full topic in the visual index, table or trends view. All three share filters, stars and source links. A topic CSV includes the full histories even when only one section is visible.
+
+- **Population** separates occupancy against operational capacity from annual cell sharing. Nationality shows counts and shares, including unrecorded nationality.
+- **Safety & security** distinguishes rates from incident counts. Compare shaded months within each row. Rolling youth returns overlap.
+- **Workforce** separates staffing by role from targets, absence and staff survey results. Rounded staffing figures may differ from the published gap.
+- **Performance** shows individual grades, changes and matched targets. A change in the gap can reflect a change in the target.
+- **Learning & release** separates education, employment, housing and reoffending. Quarterly releases may include monthly SDS40 releases. Do not add the two totals.
+- **Costs** distinguishes total spending, cost per prisoner and cost per place. Use spending history to check the population or places behind a unit cost.
+- **Inspections** separates visit judgements from annual ratings. Switch to reports to filter extracts by publication or subject.
+- **Prisoner surveys** shows valid response counts. Comparisons require matching wording, prompt and topic, with valid responses in both publications.
+- **Healthcare** separates patient responses from registered services. A registration describes the service and does not assess its quality. The survey and service lists have separate exports.
 - **[Data updates](https://potsnpans.github.io/prison-dashboard/?page=freshness)** lists key periods, most recent successful checks, changes recorded since tracking began and indicators needing review. Overlapping periods are reconciled on supported new releases. Check the file link and worksheet for the specific figure you use.
-- Performance shows individual assessments, evidence dates and matched targets. Learning and release distinguishes course plans, programme outcomes and release cohorts.
-- Costs lets you switch between total spending, cost per person and cost per place. Inspection scores separates actual visits from annual assessment years.
-- Inspection reports can be filtered by publication or subject. Survey comparisons require matching wording, prompt and topic, with valid responses in both publications. **Health survey CSV** saves patient responses separately from the care registration export.
 
 ## Data checks
 

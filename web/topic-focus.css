@@ -1,0 +1,62 @@
+/* The chart and cursor share the geometry of the linked overview. Discrete
+   observations use separate marks so no value is implied between returns. */
+.tpFocus{margin-top:14px;min-width:0}
+.tpFocus .tpHistory{padding-left:63px;padding-right:30px}
+.tpFocus .tpHistory .lvTick span{left:-63px}
+.tpFocus .tpHistory .lvPlot{isolation:isolate}
+.tpFocus .tpHistory .lvPlot output{z-index:2}
+.tpFocus :is(.tpBlank,.tpColumn,.tpDot){position:absolute;transform:translateX(-50%);pointer-events:none}
+.tpFocus .tpBlank{bottom:0;color:var(--muted)}
+.tpFocus .tpColumn{display:block;width:min(40px,var(--tpColumnWidth));min-height:2px;border-radius:2px 2px 0 0;background:var(--lvTeal);opacity:.76}
+.tpFocus .tpColumn:last-of-type{opacity:1}
+.tpFocus .tpDot{
+ transform:translate(-50%,-50%);display:grid;place-items:center;
+ width:min(44px,var(--tpColumnWidth));height:23px;border-radius:4px;
+ font-size:13px;font-weight:600;line-height:1;color:var(--bg);background:var(--lvTeal)
+}
+.tpFocus .tpOrdinal{padding-top:18px;padding-bottom:38px}
+.tpFocus .tpOrdinal .lvPlot{height:125px}
+.tpFocus .tpOrdinal .lvX{top:calc(100% + 18px)}
+.tpFocus .tpOrdinal .lvTick{border-top:0}
+.tpFocus .tpOrdinal .lvTick:before{content:"";position:absolute;left:-22px;right:-22px;top:-12px;height:24px;border-radius:4px;background:var(--soft);opacity:.52}
+.tpFocus .tpNamedScale{padding-left:171px}
+.tpFocus .tpNamedScale .lvTick span{left:-171px;display:flex;align-items:center;width:135px;justify-content:space-between}
+.tpFocus .tpNamedScale .lvTick em{font-style:normal;font-size:12px}
+.tpFocus .tpOne{height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:9px;text-align:center}
+.tpFocus .tpOne strong{font-size:24px;line-height:1.2;font-weight:600;color:var(--ink)}
+.tpFocus .tpGrades{display:flex;align-items:center;gap:6px;margin-top:6px}
+.tpFocus .tpGrades span{width:38px;height:25px;background:var(--soft);color:var(--muted);border-radius:3px;display:grid;place-items:center}
+.tpFocus .tpGrades .tpChosen{background:var(--lvTeal);color:var(--bg);font-weight:600}
+.tpFocus .lvBreakdown{display:flex;flex-direction:column;align-items:stretch}
+.tpFocus .lvBreakdown .lvBar{height:9px;margin-bottom:5px;background:var(--soft);flex:none}
+.tpFocus .lvKeys{grid-template-columns:repeat(var(--tpKeys),minmax(0,1fr));gap:8px 12px}
+.tpFocus .lvKeys b{font-variant-numeric:tabular-nums;font-size:16px}
+.tpFocus .lvKeys small{display:block;font-size:12px;margin-top:2px}
+.tpFocus .lvKeys span,.tpFocus .lvKeys b,.tpFocus .lvBig strong{overflow-wrap:anywhere}
+.tpFocus .lvBig .tpTextValue{font-size:22px;letter-spacing:-.4px}
+.tpFocus .lvBig b{color:var(--muted);font-size:13px;font-weight:500}
+.tpFocus .tpLinks{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 12px;margin-top:auto;padding-top:5px}
+.tpFocus .lvBreakdown p{font-size:13.5px}
+.tpFocus .lvBreakdown .lvDate{max-width:100%}
+.tpFocus .tpHistory .lvX{font-size:12px}
+.tpFocus .tpHistory .lvX.lvFirst{transform:translateX(-12px)}
+.tpFocus .tpHistory .lvX.lvLast{transform:translateX(calc(12px - 100%))}
+@container (max-width:1200px){
+ .tpFocus .lvKeys{gap:8px}
+ .tpFocus .lvKeys b{font-size:14px}
+}
+@container (max-width:720px){
+ .tpFocus .tpHistory .lvX.lvInner{display:none}
+ .tpFocus .tpNamedScale{padding-left:52px}
+ .tpFocus .tpNamedScale .lvTick span{left:-52px;width:auto}
+ .tpFocus .tpNamedScale .lvTick em{display:none}
+}
+@container (max-width:480px){
+ .tpFocus .lvKeys{grid-template-columns:repeat(auto-fit,minmax(min(115px,100%),1fr))}
+ .tpFocus .lvKeys b{font-size:15px}
+ .tpFocus .tpHistory{padding-right:18px;padding-left:54px}
+ .tpFocus .tpHistory .lvTick span{left:-54px}
+ .tpFocus .tpHistory .tpDot{max-width:30px;font-size:11px;height:18px}
+ .tpFocus .tpOrdinal .lvTick:before{left:-14px;right:-14px}
+ .tpFocus .tpHistory .lvX{font-size:11px}
+}
