@@ -265,6 +265,7 @@ function render(route){
  hideTip();graphDefs=[];header();rowsExport=[];
  document.title=(estatePages.includes(view)?pages[view][1]:full(selected)+' · '+pages[view][1])+' | Debriefed';
  $('main').innerHTML=({overview,explore:dxPage,national,highlights,directory:siteDirectory,compare:siteComparison,survey:evidenceSurvey,sources,library:sources,freshness:freshnessPage,health:evidenceHealth,reports:evidenceReports}[view]||topic)();
+ lvPlaceNav();
  if(route)navInputs(route);
  ctWatch();dxIndexSections();
  filtered();syncButton();updateStars();redraw();
@@ -279,7 +280,7 @@ function go(v='overview',comparisonPeriod=null,route=null){
  if(v==='national'&&!db.national)v='overview';
  if($('dialog').open)$('dialog').close();
  overviewSet='core';costBasis='overall';page=0;scope='Current';order='';term='';filter='';report=0;view=v;range='3Y';$('layout').classList.remove('open');
- navSection='';
+ navSection='';lvSection='';lvFocusDate='';
  if(view==='explore')dxRestore(route||new URLSearchParams());
  if(route)navOptions(route);
  if(compare===selected)compare=selected==='brixton'?'wandsworth':'brixton';
@@ -290,6 +291,8 @@ function go(v='overview',comparisonPeriod=null,route=null){
  if(!route){$('main').focus({preventScroll:true});navRecord()}
 }
 function click(act,v){
+ if(act==='lvMetric'||act==='lvRange'){lvChange(act,v);return}
+ if(act==='lvSection'){navSection='';lvOpen(lvSection===v?'':v,true);return}
  if(act==='obGroup'){obGroup(v);return}
  if(act==='obCalendar'){go('safety',null,new URLSearchParams());dxJump('jump-monthly-safety-incidents');return}
  if(act.startsWith('dx')){dxAction(act,v);return}

@@ -1,0 +1,80 @@
+.lvFocus{
+ --lvTeal:#9fbfc3;--lvPart0:#92b7bd;--lvPart1:#c6aa81;--lvPart2:#485c70;
+ display:grid;grid-template-columns:minmax(0,60.48%) minmax(0,1fr);gap:28px;
+ min-height:286px;padding:16px 21px 11px;border:1px solid var(--line);border-radius:10px;
+ background:var(--surface);color:var(--ink);font-size:14px;line-height:1.4
+}
+html[data-theme=light] .lvFocus{--lvTeal:var(--mint);--lvPart0:#438285;--lvPart1:#af8444;--lvPart2:#657892}
+.lvFocus .lvTrend{padding-right:24px;border-right:1px solid var(--line);min-width:0}
+.lvFocus .lvHead{display:flex;align-items:center;justify-content:space-between;min-height:30px;gap:8px;flex-wrap:wrap}
+.ob .lvFocus h2{font-size:18px;letter-spacing:-.4px;line-height:1.22;font-weight:600;color:var(--ink)}
+.lvFocus h2 button{font:inherit;text-align:left;letter-spacing:inherit}
+.lvFocus button:hover{color:var(--mint);text-decoration:underline}
+.lvFocus .lvRanges{display:flex;align-items:center;gap:2px;border-radius:6px;background:var(--bg);color:var(--muted);padding:3px;margin:-2px 0}
+.lvFocus .lvRanges button{font-weight:400;font-size:12.5px;line-height:1.4;padding:4px 10px;border-radius:4px}
+.lvFocus .lvRanges [aria-pressed=true]{background:#344355;color:white;font-weight:600}
+.lvFocus .lvLegend,.lvFocus .lvLegend span{display:flex;align-items:center;gap:7px}
+.lvFocus .lvLegend{flex-wrap:wrap;gap:6px 20px;margin:9px 0 10px;color:var(--ink2);font-size:12.5px}
+.lvFocus .lvLegend i{width:16px;height:0;border-top:2px solid var(--mint)}
+.lvFocus .lvLegend .lvRef0{border-top:2px dashed var(--amber)}
+.lvFocus .lvLegend .lvRef1{border-top:2px dashed var(--purple)}
+.lvFocus .lvLegend .lvStamp{margin-left:auto;color:var(--muted)}
+.lvFocus .lvHistory{padding:11px 18px 29px 42px;cursor:crosshair;user-select:none;line-height:1.2;color:var(--muted);font-size:12.5px}
+.lvFocus .lvPlot{position:relative;height:141px}
+.lvFocus .lvTick{position:absolute;left:0;right:0;border-top:1px solid var(--hair)}
+.lvFocus .lvTick span{position:absolute;left:-42px;transform:translateY(-55%)}
+.lvFocus .lvX{position:absolute;top:calc(100% + 11px);white-space:nowrap;transform:translateX(-50%)}
+.lvFocus .lvX.lvLast{transform:translateX(-100%)}.lvFocus .lvX.lvFirst{transform:none}
+.lvFocus .lvPlot svg{position:absolute;inset:0;display:block;width:100%;height:100%;overflow:visible}
+.lvFocus .lvPlot path{vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.lvFocus .lvCurve{stroke:var(--lvTeal);stroke-width:2.5;fill:none}
+.lvFocus .lvGuide{stroke:var(--amber);stroke-width:1.85;stroke-dasharray:6 5;fill:none}
+.lvFocus .lvGuide.lvRef1{stroke:var(--purple);stroke-dasharray:2 5}
+.lvFocus .lvPin{position:absolute;transform:translate(-50%,-50%);width:8px;height:8px;border-radius:50%;background:var(--lvTeal);border:1.4px solid var(--surface)}
+.lvFocus .lvPin:last-of-type{box-shadow:0 0 0 5px color-mix(in srgb,var(--lvTeal) 17%,transparent)}
+.lvFocus .lvEnd{position:absolute;transform:translateX(calc(-100% - 9px));color:var(--mint);font-weight:600}
+.lvFocus .lvPlot output{position:absolute;top:0;pointer-events:none;background:var(--raised);border:1px solid var(--border);border-radius:5px;color:var(--ink);padding:7px 9px;width:max-content;max-width:100%;line-height:1.4}
+.lvFocus .lvBreakdown{min-width:0}
+.lvFocus .lvDate{display:flex;align-items:center;gap:8px;position:relative;color:var(--muted);font-size:13px}
+.lvFocus .lvDate:focus-within{outline:2px solid var(--focus);outline-offset:2px}
+.lvFocus .lvDate:hover{color:var(--ink)}
+.lvFocus .lvDate svg{height:16px;width:16px}
+.lvFocus .lvDate select{position:absolute;inset:0;opacity:0;width:100%;height:100%}
+.lvFocus .lvBig{display:flex;align-items:baseline;gap:5px 10px;flex-wrap:wrap;margin:13px 0 10px}
+.lvFocus .lvBig strong{font-size:32px;letter-spacing:-1.35px;font-weight:600;line-height:1.2}
+.lvFocus .lvBig span{font-size:14px;color:var(--ink2)}
+.lvFocus .lvBig b{font-size:14px;margin-left:auto;font-weight:600}
+.lvFocus .lvBig small{font-size:13px}
+.lvFocus .lvBar{display:flex;gap:2px;height:17px;border-radius:4px;overflow:hidden;background:var(--bg)}
+.lvFocus .lvKeys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:12px 0 14px;margin-bottom:10px;border-bottom:1px solid var(--line)}
+.lvFocus .lvKeys>*{display:block;text-align:left;padding-right:4px;align-self:start}
+.lvFocus .lvKeys span{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--muted)}
+.lvFocus .lvKeys i{width:8px;height:8px;border-radius:2px;flex:none}
+.lvFocus .lvKeys b{display:block;margin-top:3px;font-size:17px;line-height:1.3;font-weight:600}
+.lvFocus .lvKeys span:has(i)+b{padding-left:14px}
+.lvFocus .lvBreakdown p{font-size:14px;color:var(--ink2);line-height:1.55;margin:0}
+.lvFocus .lvBreakdown p b{font-weight:600;color:var(--ink)}
+.lvFocus .lvLink{display:flex;color:var(--mint);gap:8px;font-size:13px;font-weight:600;margin-top:7px}
+.lvFocus .lvLink svg{width:15px}
+@container (max-width:1170px){
+ .lvFocus{grid-template-columns:minmax(0,1.45fr) minmax(360px,1fr);gap:20px}
+ .lvFocus .lvTrend{padding-right:20px}
+ .lvFocus .lvLegend .lvStamp{margin-left:0}
+ .lvFocus .lvX.lvInner:nth-child(even){display:none}
+}
+@container (max-width:930px){
+ .lvFocus{grid-template-columns:minmax(0,1fr);gap:15px}
+ .lvFocus .lvTrend{padding:0 0 15px;border-right:0;border-bottom:1px solid var(--line)}
+}
+@container (max-width:550px){
+ .lvFocus{padding:15px 14px}
+ .lvFocus .lvRanges{margin:2px 0}
+ .lvFocus .lvRanges button{padding:6px 12px}
+ .lvFocus .lvX.lvInner{display:none}
+ .lvFocus .lvLegend{column-gap:12px}
+ .lvFocus .lvKeys span{font-size:12px}
+ .lvFocus .lvKeys b{font-size:15px}
+ .lvFocus .lvBig b{margin-left:0}
+ .lvFocus .lvBig{margin:8px 0}
+ .lvFocus .lvDate{min-height:30px}
+}

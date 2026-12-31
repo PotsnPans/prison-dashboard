@@ -239,6 +239,7 @@ function dxIndexSections(){
 function dxJump(key){
  const head=key==='top'?$('main').querySelector('h1'):Array.from($('main').querySelectorAll('h2[data-jump]')).find(h=>h.dataset.jump===key);
  if(!head)return;
+ lvReveal(head);
  navSection=key==='top'?'':key;
  head.tabIndex=-1;head.focus({preventScroll:true});
  if(key==='top')window.scrollTo(0,0);else head.scrollIntoView({block:'start'})
@@ -252,7 +253,7 @@ function dxOverviewLinks(ids){
   ['reports','Inspection reports',reports.length,reports.length?'Latest · '+latest(reports,'day'):''],
   ['health','Healthcare services',health.length,'CQC registrations']
  ].filter(r=>r[2]);
- if(links.length<2)return '';
- return `<section class="panel dxEvidence"><div class="between"><h2>Evidence for this site</h2>${btn('go','Find data','FileSearch','textlink','explore')}</div>
+ if(!links.length)return '';
+ return `<section class="panel dxEvidence"><div class="between"><h2>Evidence for this site</h2><div class="row">${btn('go','Site sources','Database','textlink','sources')}${btn('go','Find data','FileSearch','textlink','explore')}</div></div>
  <div>${links.map(([key,title,n,note])=>`<button type="button" data-act="go" data-v="${key}"><strong>${number(n)}</strong><span>${title}<small>${esc(note)}</small></span>${ico('ChevronRight')}</button>`).join('')}</div></section>`
 }

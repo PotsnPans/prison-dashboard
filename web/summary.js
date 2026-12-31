@@ -261,7 +261,7 @@ function overview(){
  const young=A[selected].cohort==='Children';
  const ids=metricList(),cap=capacityPanel(),rating=young?'':performancePanel(),inspect=inspectionPanel(),facts=overviewFacts(young);
  const crowd=!young&&!facts&&!rating?crowdPanel():'';
- const incidents=incidentCalendar(young),outcomes=outcomesPanel(young);
+ const incidents=incidentCalendar(young),heat=young?'':obHeat(),outcomes=outcomesPanel(young);
  rowsExport=exportMeasures(ids);
  const groups=Object.entries(readingSets).map(([key,list])=>[key,available(list).filter(i=>!i.startsWith('saf_')||!A[selected].cohort||i.startsWith('saf_youth_')===young)]).filter(([key,a])=>a.length>0);
  const active=groups.find(([k])=>k===overviewSet)||groups[0];
@@ -271,7 +271,13 @@ function overview(){
  const timeline=points('population').filter(p=>num(p[1])).length>=4?trend('population'):'';
  const showInspect=cap&&!rating&&!crowd;
  const strengths=strengthPanel();
- return obOverview()+pair(cap,rating||crowd||(showInspect?inspect:''))+facts+costCaution('perf_cost_prisoner',last('perf_cost_prisoner')?.[0])+returnHistory(['perf_cost_prisoner','wf_sickness'])+strengths+dxOverviewLinks(ids)+pair(incidents,outcomes,'overviewMiddle')+summary+pair(timeline,showInspect?'':inspect,'historyGrid');
+ return obOverview()+lvMore([
+  ['strengths','Strengths & risks',strengths],
+  ['figures','Key figures',summary+facts+costCaution('perf_cost_prisoner',last('perf_cost_prisoner')?.[0])+returnHistory(['perf_cost_prisoner','wf_sickness'])],
+  ['incidents',young?'Safety trends':'Monthly incidents',(heat?'<div class="ob">'+heat+'</div>':'')+incidents],
+  ['profile','Site performance',pair(cap,rating||crowd||(showInspect?inspect:''))+pair(timeline,showInspect?'':inspect,'historyGrid')+outcomes],
+  ['evidence','Evidence & sources',dxOverviewLinks(ids)]
+ ])
 }
 function topic(){
  const ids=getIds(),groups=[...new Set(ids.map(id=>M[id].group))].sort();

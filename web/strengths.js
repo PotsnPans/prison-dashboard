@@ -25,6 +25,7 @@ function stReset(){
 }
 function stJump(){
  const panel=$('strengths');
+ lvReveal(panel);
  if(panel){panel.tabIndex=-1;panel.focus({preventScroll:true});panel.scrollIntoView({block:'start'})}
 }
 function stLabel(id){return stNames[id]||M[id].label.replace(/^Youth · /,'')}

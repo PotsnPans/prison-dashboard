@@ -2,13 +2,17 @@
 
 [Open a prison](https://potsnpans.github.io/prison-dashboard/) · [National figures](https://potsnpans.github.io/prison-dashboard/?page=national) · [Update history](https://github.com/PotsnPans/prison-dashboard/actions/workflows/refresh.yml) · [Measure audit](measure-audit.csv)
 
-Press **/** to find an establishment. Select any figure for its reporting period, definition, publication and history. Stars save a selection in your browser under **Highlights**. CSV exports include the relevant source links. The separate England and Wales view covers national figures that cannot be assigned to one establishment.
+Press **/** to find an establishment. Select a measure heading for its reporting period, definition, publication and history. Stars save a selection in your browser under **Highlights**. CSV exports include the relevant source links. The separate England and Wales view covers national figures that cannot be assigned to one establishment.
 
-## Operations overview
+## Linked Views
 
-The opening cards link to each measure’s full history and source. Use the assault chart controls to change the time window and the arrow keys to inspect a month. The dashed lines show the peer and national site means for the latest labelled period. The monthly incident grid uses a separate colour scale for each row. Select a cell for the underlying series.
+Select a headline on **Overview** to update the chart and breakdown together. Wandsworth opens with population and operational capacity. Other establishments show the latest measures available for that site. The topic bar opens each analysis page, including **Inspections** for both scores and reports. On phones, use the menu at the top left.
 
-Select a benchmark row for the distribution across reporting sites. The performance trajectory uses both benchmarks and shares its one-year or three-year setting with the full assessment below. Select a group to filter that assessment. **See all** restores the complete list. The original population, staffing, performance, inspection, survey, cost and release analyses follow the summary.
+- Set a time window and an end date above the chart. The date changes the central panel only. The headline figures keep their own latest reporting dates. Use the arrow keys on the chart to inspect individual periods. Select its heading for the definition, full history and source.
+- **Performance trajectory** compares results with similar prisons and the national mean. Select a row to explore that measure across sites. Open the full list for strengths, risks, one-year and three-year changes, and comparison settings.
+- **Release outcomes** shows each result against its published target. Choose an annual return to check earlier years. The difference is measured in percentage points.
+- The supporting sections below the overview open one at a time. **Monthly incidents** keeps the heatmap and its links to the underlying series. Shading compares months within each row. **Key figures**, **Site performance** and **Evidence & sources** hold the detailed returns.
+- **Export CSV** on Overview includes all site histories. **Compare sites** opens multi-site analysis. The header settings button switches between dark and light themes.
 
 ## Find a figure and check its context
 
@@ -23,7 +27,7 @@ The header menu on long pages jumps to individual sections. **Evidence for this 
 
 ## Strengths and areas for improvement
 
-Select **Strengths** on [Overview](https://potsnpans.github.io/prison-dashboard/?page=overview#strengths). The default view shows up to three strengths and three areas for improvement, with mixed or incomplete results kept separate. Select a row to see the same period in **Compare sites**, or use **Show all** to expand the list.
+Select **Strengths & risks** on [Overview](https://potsnpans.github.io/prison-dashboard/?page=overview#strengths). The default view shows up to three strengths and three areas for improvement, with mixed or incomplete results kept separate. Select a row to see the same period in **Compare sites**, or use **Show all** to expand the list.
 
 - **Rank against** uses both benchmarks by default. A strength performs better than both the peer and national site averages. An area for improvement performs worse than both. You can also rank against one average at a time. **Similar prisons** can use a fixed MoJ list, peers at the time, or the same registered function. With no saved preference, sites without a current MoJ list start with the same function.
 - The ranking divides each absolute gap by the standard deviation across all current reporting prisons and YOIs for that measure and period. When using both benchmarks, the smaller of the two scaled gaps determines the order within strengths or areas for improvement. The larger gap orders mixed results. These comparisons describe relative performance without adjusting for case mix or assessing statistical significance.

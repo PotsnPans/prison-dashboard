@@ -69,6 +69,12 @@ function navURL(includeDetail=true){
  if($('measureBrowser'))p.set('layout',measureMode);
  if(view==='cost'&&costBasis!=='overall')p.set('basis',costBasis);
  if(view==='overview'){
+  if(lvMetric)p.set('focus',lvMetric);
+  if(lvWindow!==lvDefault(lvMetric))p.set('windowFocus',lvWindow);
+  const end=document.querySelector('[data-lv-period]')?.value;
+  if(end!=null&&+end!==last(lvMetric)[0])p.set('focusDate',M[lvMetric].slots[+end][0]);
+  if($('lvReleaseYear')?.selectedIndex>0)p.set('releaseDate',$('lvReleaseYear').value);
+  if(lvSection)p.set('panel',lvSection);
   if(overviewSet!=='core')p.set('set',overviewSet);
   if($('strengths')){
    if(stScope!=='both')p.set('rank',stScope);
@@ -115,6 +121,11 @@ function navOptions(p){
  }
  if(view==='overview'){
   stReset();
+  lvMetric=p.get('focus')||'';
+  lvWindow=navRanges.includes(p.get('windowFocus'))?p.get('windowFocus'):lvDefault(lvMetric);
+  lvFocusDate=p.get('focusDate')||'';
+  lvReleaseSite=selected;lvReleaseDate=p.get('releaseDate')||'';
+  lvSection=p.get('panel')||(p.has('set')?'figures':'');
   if(Object.hasOwn(readingSets,p.get('set')))overviewSet=p.get('set');
   if(Object.hasOwn(stScopes,p.get('rank')))stScope=p.get('rank');
   if(Object.hasOwn(stTrendText,p.get('trend'))||['sustained','risk','recovery','priority'].includes(p.get('trend')))stFilter=p.get('trend');
@@ -188,6 +199,7 @@ function navRestore(event){
   if(Object.hasOwn(A,site))selected=site;
   go(Object.hasOwn(pages,name)?name:'overview',name==='compare'?cmOpenLink():null,p);
   const section=p.has('strengths')?'strengths':p.get('section');
+  if(view==='overview'&&lvSection&&!section)lvOpen(lvSection,true);
   if(section?.startsWith('jump-'))dxJump(section);
   if(view==='national'&&section?.startsWith('nat-')&&$(section)?.querySelector('details'))click('nationalItem',section.slice(4));
   if(['strengths','measureBrowser','cmMatrix','cmFocus','cmTrajectory'].includes(section)&&$(section)){
@@ -229,6 +241,7 @@ function navStart(){
   navRecord(true)
  },true);
  window.addEventListener('change',e=>{
+  if(e.target.matches('[data-lv-period]')){navSection='';navRecord();return}
   const id=e.target.id;
   if(e.target.matches('select[data-custody]')){navSection=e.target.dataset.custody;navRecord();return}
   if(!id||id==='query'||$('dialog').open)return;

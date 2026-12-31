@@ -100,6 +100,7 @@ const base=new URL(process.argv[2]||pathToFileURL(path.resolve(__dirname,'../ind
   }),false);
   for(const site of ['usk','grendon']){
    await load(site);
+   await page.locator('[data-act=lvSection][data-v=figures]').click();
    assert.equal(await page.locator('.overviewFacts [data-v=perf_cost_prisoner]').count(),0);
    assert.match(await page.locator('.reportHistory').innerText(),/Historical/);
    if(site==='usk'){
@@ -112,40 +113,56 @@ const base=new URL(process.argv[2]||pathToFileURL(path.resolve(__dirname,'../ind
    }
   }
   await load('wandsworth');
-  // The operations summary and the full reports must use the same live returns.
-  assert(await run(()=>[...document.querySelectorAll('.ob .tile')].length===4&&
-   [...document.querySelectorAll('.ob .tile')].every(b=>currentReturn(b.dataset.v)&&num(last(b.dataset.v)[1]))));
+  // Linked headlines and benchmark rows must agree with the underlying reports.
+  const headlines=await run(()=>[...document.querySelectorAll('.ob .tile')].map(b=>b.dataset.v));
+  assert.deepEqual(headlines,['population','saf_assault_rate','wf_adjusted','saf_crowding','wf_sickness']);
+  assert(await run(()=>lvMetric==='population'&&lvWindow==='1Y'&&[...document.querySelectorAll('.tile')].every(b=>currentReturn(b.dataset.v)&&num(last(b.dataset.v)[1]))));
   const boardParity=()=>run(()=>{
-   const items=stResults(selected,'both',stYears);
-   return [...document.querySelectorAll('.ob .trendrow')].every(b=>
-    Number(b.querySelector('.box').textContent)===items.filter(x=>stQuadrant(x)===b.dataset.v).length)&&
-    [...document.querySelectorAll('.ob button.bench')].every(b=>{
-     const x=items.find(y=>y.id===b.dataset.v);
-     const display=n=>num(n)?number(n,2)+(M[x.id].unit==='%'?'%':''):'—';
-     return x&&[x.value,x.peer.value,x.national.value].every((v,i)=>b.children[i+1].textContent===display(v));
-    });
+   const items=stResults(selected,'both',stYears), shown=[...document.querySelectorAll('.lvWatch tbody tr')];
+   return shown.length===4&&shown.every(b=>{
+    const x=items.find(y=>y.id===b.dataset.v);
+    return x&&[x.value,x.peer.value,x.national.value].every((v,i)=>b.cells[[1,3,4][i]].textContent===readable(fmt(x.id,v,true)))&&
+     b.cells[2].textContent===(x.old?cmGap(x.id,x.value,x.old[1]):'—');
+   });
   });
   assert(await boardParity());
-  await page.selectOption('#obYears','3');
-  assert.equal(await page.inputValue('#stYears'),'3');
-  assert(await boardParity());
-  await page.selectOption('#stYears','1');
-  assert.equal(await page.inputValue('#obYears'),'1');
-  await page.locator('.obGraph [data-v="1Y"]').click();
-  assert.equal(await page.getAttribute('.obHistory','aria-valuemax'),'11');
-  await page.locator('.obHistory').press('ArrowLeft');
-  assert.equal(await page.getAttribute('.obHistory','aria-valuenow'),'10');
-  await page.locator('.obGraph [data-v="3Y"]').click();
+  for(const id of headlines){
+   await page.locator('.tile[data-v="'+id+'"]').click();
+   assert.equal(await page.getAttribute('.lvFocus','data-metric'),id);
+   assert.equal(await page.getAttribute('.tile[aria-pressed=true]','data-v'),id);
+   assert.equal(await page.getAttribute('.lvHead [data-act=detail]','data-v'),id);
+  }
+  await page.locator('.tile[data-v=population]').click();
+  assert.equal(await page.getAttribute('.lvHistory','aria-valuemax'),'11');
+  await page.locator('.lvHistory').press('ArrowLeft');
+  assert.equal(await page.getAttribute('.lvHistory','aria-valuenow'),'10');
+  const earlier=(await page.locator('[data-lv-period] option').nth(1).getAttribute('value'));
+  await page.selectOption('[data-lv-period]',earlier);
+  await page.locator('[data-act=lvRange][data-v="3Y"]').click();
+  assert.equal(await page.getAttribute('.lvFocus','data-period'),earlier);
+  await page.selectOption('#lvReleaseYear','2025-03-31');
+  assert(await run(()=>[...document.querySelectorAll('.lvReleaseRow')].every(b=>{
+   const id=b.dataset.v,r=rows(id).find(r=>slot(id,r)[0]==='2025-03-31');
+   return r&&b.querySelector('b').textContent===fmt(id,r[1]);
+  })));
+  await page.reload();await page.waitForSelector('.lvFocus');
+  assert.equal(await page.getAttribute('.lvFocus','data-period'),earlier);
+  assert.equal(await page.getAttribute('.lvFocus','data-window'),'3Y');
+  assert.equal(await page.inputValue('#lvReleaseYear'),'2025-03-31');
+  await page.locator('[data-act=lvSection][data-v=incidents]').click();
   assert.equal(await page.locator('.obHeat .cell').count(),48);
   await page.locator('.obHeat .cell').first().click();
   assert.equal(await run(()=>detailKey),'saf_assaults_month');
   await page.keyboard.press('Escape');
   await page.waitForFunction(()=>!$('dialog').open&&!new URLSearchParams(location.hash.slice(1)).has('detail'));
-  await page.locator('.obTraj .trendrow').first().click();
-  assert(await run(()=>stFilter===document.querySelector('.obTraj .trendrow').dataset.v));
-  await page.locator('.obTraj [data-v=all]').click();
+  await page.locator('.lvWatch [data-act=obGroup]').click();
   assert.equal(await run(()=>stFilter),'all');
-  console.log('Operations overview, peer and national parity, timelines and monthly incident history passed.');
+  assert.equal(await page.locator('.lvExtra:visible').count(),1);
+  await page.selectOption('#stYears','3');
+  assert(await boardParity());
+  await page.selectOption('#stYears','1');
+  assert(await boardParity());
+  console.log('Linked headlines, peer and national parity, targets, timelines and monthly incidents passed.');
   assert.equal(await page.locator('.stTrajectory button').count(),4);
   await page.locator('.stTrajectory button:enabled').first().click();
   assert(await run(()=>[...document.querySelectorAll('.stCard')].every(b=>stQuadrant(stResults().find(x=>x.id===b.dataset.v))===stFilter)));
@@ -208,7 +225,7 @@ const base=new URL(process.argv[2]||pathToFileURL(path.resolve(__dirname,'../ind
   if(!await revised('op_releases','2026-06-30')&&!await revised('op_releases','2025-06-30'))assert.match(await page.locator('.custodyBody').first().innerText(),/29\s+fewer/);
   assert(await run(()=>['op_nat_total','op_sds40','op_releases'].every(id=>!cmDirection(id)&&cmPeriod(id,0,[selected]).national.value===null)));
   await load('leicester','safety');
-  await page.locator('#nav [data-v=population]').click();
+  await page.locator('.lvTopics [data-v=population]').click();
   await page.goBack();await page.waitForSelector('#measureBrowser');
   assert.deepEqual(await run(()=>[view,selected]),['safety','leicester']);
   await page.goForward();await page.waitForSelector('[data-custody=op_nat_total]');

@@ -1881,295 +1881,345 @@ html[data-theme=light]{--cmGood:#066045;--cmBad:#a01d38}
 @container(max-width:865px){.prTargets,.prCosts{grid-template-columns:minmax(0,1fr)}.prCost{grid-template-columns:minmax(0,1fr) auto;align-items:center}.prCost small,.prCost .prAxis{grid-column:1/-1}.prCost strong{font-size:18px}}
 @container(max-width:480px){.prGrades{grid-template-columns:minmax(0,1fr)}.prSummary{display:grid}.prSummary button{justify-content:space-between}.prSummary b{font-size:15px}.prPair{font-size:13px}.prTargets>div,.prCost{padding:11px}.prPanel small,.prNote{font-size:12px}}
 
-/* Operations workspace. Shared theme tokens also cover the existing analytics. */
-html{--shell:#101821;--brand:#58e6ca;--rail:226px;--pad:29px;--gap:16px;--r:6px;--card:11px;--shadow:none}
+/* Linked Views. A neutral canvas shared by overview, analysis and comparison pages. */
+html{--shell:#131d26;--brand:#a8c6ca;--rail:226px;--pad:30px;--gap:16px;--r:6px;--card:10px;--shadow:none;scroll-padding-top:80px}
 html[data-theme=dark]{
- --bg:#0a1017;--surface:#121b25;--raised:#131e28;--soft:#202f3e;--ink:#f4f7fc;--ink2:#d6deea;--muted:#9cabbc;
- --line:#2b3946;--border:#354351;--hair:#2e3945;--menu:var(--shell);--column:#101923;
- --hi:#58e6ca;--accent:#58e6ca;--mint:#58e6ca;--amber:#ffc575;--pink:#ff987d;--blue:#83baff;--purple:#b6a2ff;
- --focus:#86c7ff;--primary:var(--mint);--positive:#58e6ca;--negative:#ff987d;--cmGood:#58e6ca;--cmBad:#ff987d;
- --heat:#ffc575;--quiet:#9cabbc;--violet:#b6a2ff;--cs2r-chart-grid:#2b3945;--cr-lavender:#58e6ca;
+ --bg:#101921;--surface:#18232d;--raised:#1e2c39;--soft:#243343;--ink:#f2f5f8;--ink2:#d3dbe5;--muted:#a7b7c4;
+ --line:#30404d;--border:#40505f;--hair:var(--line);--menu:var(--shell);--column:#141e28;
+ --hi:#a8c6ca;--accent:#91accc;--mint:#a8c6ca;--amber:#d6b785;--pink:#dba399;--blue:#91accc;--purple:#b1afc8;
+ --focus:#b0cde5;--primary:#355660;--positive:#9ec0b3;--negative:#dba399;--cmGood:var(--positive);--cmBad:var(--negative);
+ --heat:var(--amber);--quiet:var(--muted);--violet:var(--purple);--cs2r-chart-grid:var(--line);--cr-lavender:var(--mint);
  --cr-surface:var(--surface);--cr-surface-raised:var(--raised);--cr-surface-muted:var(--soft);--cr-canvas:var(--bg);
- --cr-blue-soft:#17354a;--cr-border:var(--border);--cr-ink:var(--ink);--cr-ink-secondary:var(--ink2);--cr-ink-muted:var(--muted)
+ --cr-blue-soft:#243849;--cr-border:var(--border);--cr-ink:var(--ink);--cr-ink-secondary:var(--ink2);--cr-ink-muted:var(--muted);
+ --lvActive:#213640;--lvStroke:#182330;--lvChange:#c2cdd6
 }
-html[data-theme=light]{--bg:#edf3f6;--surface:#fff;--raised:#f7fafb;--soft:#e3edf2;--ink:#101c27;--ink2:#2d4052;--muted:#506475;--line:#d6e1e9;--hair:var(--line);--border:#bbcdd7;--menu:#fff;--hi:#006d60;--accent:#098875;--mint:#007563;--amber:#92550b;--pink:#b5341e;--blue:#145eab;--purple:#6850bd;--column:#f4f7fa;--primary:#007563;--focus:#1574aa}
+html[data-theme=light]{
+ --bg:#edf2f5;--surface:#fff;--raised:#f7fafb;--soft:#e3edf2;--ink:#142431;--ink2:#304554;--muted:#506475;
+ --line:#d6e1e9;--hair:var(--line);--border:#bbcdd7;--menu:#fff;--hi:#2a606d;--accent:#325d78;--mint:#29676d;--amber:#845817;
+ --pink:#963f37;--blue:#3d628b;--purple:#665e8e;--column:#f4f7fa;--primary:#315962;--focus:#245f81;
+ --positive:#296b58;--negative:var(--pink);--lvActive:#e0ebef;--lvStroke:white;--lvChange:var(--ink2)
+}
 body{font:15px "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
 button,input,select{font-family:inherit}
 .btn.primary,.btn.primary:hover{color:white;background:var(--primary);box-shadow:none}
-html[data-theme=dark] .btn.primary,html[data-theme=dark] .btn.primary:hover{color:#051f1e}
 .panel{border-color:var(--line);box-shadow:none}
-#header,#header:has(#dxSections),html[data-theme=light] #header{height:68px;min-height:68px;padding:0 30px;gap:30px;background:var(--shell);color:#f4f7fc;border-color:#2e3945;position:sticky;top:0;z-index:7}
-html{scroll-padding-top:80px}
+#layout .main{margin:0}
+#layout #header{height:66px;min-height:66px;padding:0 30px;gap:52px;justify-content:flex-start;background:var(--shell);color:#f4f7fc;border-color:#30404d;position:sticky;top:0;z-index:7}
 #header .obLogo,.brand strong{color:white;font:italic 800 24px/1.1 Inter,"Segoe UI",sans-serif;letter-spacing:-1px;display:inline-block}
-#header .obLogo{position:relative;top:2px;margin-right:10px}
-#header .obLogo:after,.brand strong:after{content:"";display:block;width:28px;height:3px;margin-top:4px;background:#995aff;transform:skewX(-15deg)}
+#header .obLogo{position:relative;top:2px}
+#header .obLogo:after,.brand strong:after{content:"";display:block;width:28px;height:3px;margin-top:4px;background:#9380bb;transform:skewX(-15deg)}
 .obTabs,.obTools,.obSearch{display:flex;align-items:center}
-.obTabs{gap:30px}.obTab{font-size:14px;font-weight:600;color:#b2bdca;height:68px;white-space:nowrap}
-.obTab.on{color:#fff;border-bottom:2px solid var(--brand)}
+.obTabs{gap:29px}.obTab{font-size:14px;font-weight:500;color:#b7c4d3;height:66px;white-space:nowrap;border-bottom:2px solid transparent;padding:2px 2px 0}
+.obTab.on{color:#fff;border-color:var(--brand);font-weight:600}
 .obTab:hover,#header button:hover{color:white}
-.obTools{gap:18px;margin-left:auto;flex-shrink:0}
-#header .icon{color:#f4f7fc;width:18px;height:34px}#header .obTools .icon,#header .obTools .icon svg{width:16px}
-#header .obTools .obSearch{margin-right:12px}
+.obTools{gap:21px;margin-left:auto;flex-shrink:0}.obTools>i{height:19px;width:1px;background:#3b4655}
+#header .icon{color:#d3dbe5;width:18px;height:34px}
 #header .icon:hover{color:var(--brand);background:transparent}
-#header .obSearch{gap:11px;color:#a9bac9;background:#0b1219;border:1px solid #34424f;border-radius:6px;width:264px;padding:8px 12px;font-size:14px}
-.obSearch kbd{padding:1px 6px;border:1px solid #2e3945;border-radius:4px;font:13px Consolas}
-#header .obSearch .dxLaunch{font-size:14px;width:auto;flex:1;justify-content:start}
+#header .obSearch{gap:10px;color:#a7b7c4;background:#111720;border:1px solid #324252;border-radius:6px;width:256px;padding:0 10px;height:36px;line-height:1.4}
+.obSearch kbd{border:1px solid #30404d;border-radius:4px;font:12px/18px "Segoe UI",sans-serif;width:19px}
+#header .obSearch .dxLaunch{font-size:13.5px;width:auto;flex:1;justify-content:start;white-space:nowrap;color:inherit;font-weight:400}
 .obTools .dxLaunch svg{display:none}
 #header .crumb strong,#header #dxSections{color:#d5e1eb;border-color:#34424f}
-#header [data-act=export]{background:#131e28;color:white;border-color:#354351}
+#header [data-act=export]{background:#1c2936;color:white;border-color:#354351}
 #header [data-act=export] span{display:none}
 #layout[data-page=overview] #main{padding-top:0}
-#sidebar .navitem.active{box-shadow:none;background:#133832;color:#58e6ca}
-#sidebar .navitem.active svg{color:#58e6ca}
-.navitem svg{width:20px;height:20px}
+#sidebar .navitem.active{box-shadow:none;background:var(--lvActive);color:var(--hi)}
+#sidebar .navitem.active svg{color:var(--hi)}
 #sidebar .brand{background:var(--shell);color:white}
 #sidebar .brand button{color:#d4dfed}
-@media(min-width:761px){
- #layout .main{margin-left:0}
- #layout #main{padding-left:calc(var(--pad) + var(--rail));max-width:calc(1700px + var(--rail))}
- #layout #sidebar{top:68px;z-index:6;border-right-color:var(--hair)}
- #layout #sidebar .brand{order:3;min-height:64px;border:0;justify-content:flex-start;padding:0 20px;flex-direction:row}
- #layout #sidebar .brand strong{display:none}
- #layout #sidebar #collapse:hover{background:#203044}
- #layout #sidebar .brand #collapse svg{width:20px;height:20px}
- #layout:not(.compact) #sidebar .brand #collapse:after,#layout #sidebar:is(:hover,:focus-within) .brand #collapse:after{content:'Pin menu';white-space:nowrap;font-size:14px}
- #layout:not(.compact) #sidebar .brand #collapse:after{content:'Unpin menu'}
- #layout #sidebar:is(:hover,:focus-within) .brand #collapse,#layout:not(.compact) #sidebar .brand #collapse{width:100%;justify-content:start}
- #layout.compact #sidebar:focus-within{width:226px}
- #layout.compact #sidebar:focus-within :is(.navitem span,.stamp){visibility:visible}
- #layout.compact #sidebar:not(:hover,:focus-within) #nav{padding:22px 15px 0 15px;scrollbar-width:none}
- #layout.compact #sidebar:not(:hover,:focus-within) .navitem{padding:0;justify-content:center;width:42px;height:42px;margin:0 0 9px;border-radius:8px}
- #layout.compact #sidebar:not(:hover,:focus-within) .navitem span{display:none}
- #layout.compact #sidebar:not(:hover,:focus-within) .navhead,#layout.compact #sidebar:not(:hover,:focus-within) .bottom,
- #layout.compact #sidebar:not(:hover,:focus-within) .navitem:is([data-v=explore],[data-v=directory],[data-v=national],[data-v=compare],[data-v=highlights],[data-v=reports],[data-v=library],[data-v=freshness]){display:none}
- #layout.compact #sidebar:not(:hover,:focus-within) .navitem[data-v=all]{margin-top:24px;position:relative}
- #layout.compact #sidebar:not(:hover,:focus-within) .navitem[data-v=all]:before{content:'';position:absolute;top:-17px;width:32px;height:1px;background:var(--hair)}
- #sidebar .navitem[data-v=overview]{margin-top:14px}
- #layout.compact #sidebar:hover .navhead,#layout.compact #sidebar:focus-within .navhead{height:0;visibility:hidden;margin:0}
- #layout.compact #sidebar:is(:hover,:focus-within) #nav{padding-top:8px}
-}
-@media(max-width:1340px){#header,#header:has(#dxSections),html[data-theme=light] #header{gap:16px;padding:0 20px}.obTabs{gap:17px}#header .obSearch{width:218px}.obTools{gap:14px}}
-@media(max-width:1190px){.obTabs{display:none}#layout.compact #sidebar:not(:hover,:focus-within) .navitem:is([data-v=directory],[data-v=national],[data-v=compare],[data-v=reports],[data-v=freshness]){display:flex}}
-@media(max-width:760px){
- #header,#header:has(#dxSections),html[data-theme=light] #header{gap:10px;padding:0 14px;height:58px;min-height:58px}
- #header .obLogo{font-size:20px;margin:0}
- #header .obTools{gap:10px}
- #header .obTools .obSearch{margin-right:0}#header .obSearch{width:auto;padding:0;border:none;gap:10px;background:none}
- #header .obTools .dxLaunch svg{display:block;color:#f4f7fc}
- #header .obTools :is(.obKey,[data-act=about]),#header .obSearch .dxLaunch span{display:none}
- #header .icon,#header .obSearch button{min-width:26px;min-height:34px}
- #header .crumb{display:none}
- #header .obTools [data-act=export]{padding:0;width:32px}
- #layout .main #main .obJump{flex-wrap:wrap}
-}
-@media(max-width:440px){#header .obTools [data-v=highlights]{display:none}}
-@media(max-width:365px){#header .obLogo{font-size:16px}#header .obTools,#header .obSearch{gap:5px}}
-.obJump{margin:26px 0 16px}.obJump select{max-width:min(100%,320px)}
-.ob{container-type:inline-size;--blue:#83baff}
-html[data-theme=light] .ob{--blue:#145eab}
-.ob .push{margin-left:auto}.ob .sm{font-size:13px}.ob .dots{border-radius:50%;display:inline-block;width:8px;height:8px;background:currentColor}
-.ob h2{line-height:normal;letter-spacing:normal}.ob h2 button{font:inherit;letter-spacing:inherit}
-.ob .btn{color:var(--ink);font-size:14px;font-weight:600;padding:0 17px;gap:9px;box-shadow:none}
-.ob .btn svg{width:17px;height:18px}
-.ob .pageTitle{height:107px}
-.ob .pageTitle h1{font-size:32px;letter-spacing:-1.1px;line-height:1.18}
-.ob .pageTitle h1 svg{margin-left:12px;color:var(--muted);width:22px;height:22px}
-.ob .meta{margin-top:7px;display:flex;align-items:center;color:var(--muted);font-size:14px;gap:9px}
-.ob .meta svg{height:15px;width:15px}
-.ob .btn{border:1px solid var(--border);background:var(--raised);border-radius:6px;height:39px}
-.ob .mint{color:var(--mint)}
-.ob .fill{background:var(--mint);border-color:var(--mint);color:#051f1e;font-weight:700}
-.ob .status{margin-right:12px;font-size:13px;gap:8px;color:#b0bfce}
-.ob .status .dots{box-shadow:0 0 0 4px #18382f}
-.ob .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.ob .card{border:1px solid var(--line);border-radius:11px;background:var(--surface);padding:21px 22px;min-width:0}
-.ob .tile{padding:18px 20px;height:139px;position:relative}
-.ob .tile .top{gap:8px;color:var(--ink2);font-size:14px;font-weight:600}
-.ob .tile .top svg{color:var(--color);width:17px}
+@media(min-width:761px){#layout #sidebar{display:none}}
+.lvTopics{padding:0;display:flex;align-items:stretch;justify-content:space-between;height:45px;position:relative;border-bottom:1px solid var(--line);margin-bottom:17px;gap:21px;overflow-x:auto;scrollbar-width:thin}
+.lvTopics button{font-size:14px;line-height:1.4;font-weight:500;color:var(--ink2);white-space:nowrap;border-bottom:2px solid transparent;padding:0 2px}
+html[data-theme=dark] .lvTopics button{color:#b6c6d5}
+.lvTopics button:last-child{color:var(--hi)}
+.lvTopics button svg{width:15px}
+.lvTopics button:focus-visible{outline-offset:-3px}
+.lvTopics button[aria-current],.lvTopics button:hover,html[data-theme=dark] .lvTopics button[aria-current]{border-color:var(--hi);color:var(--ink);font-weight:600}
+#main>.lvTopics:first-child{margin-top:-14px}
+.lvInspection{margin-bottom:18px}
+.ob{container-type:inline-size;--obStroke:var(--lvStroke);font-size:14px;line-height:1.4}
+.ob .push{margin-left:auto}.ob .sm{font-size:13px}.ob .dots{border-radius:50%;display:inline-block;width:7px;height:7px;background:var(--amber)}
+.ob .dots.ok{background:var(--positive)}
+.ob h2{font-size:18px;line-height:1.22;letter-spacing:-.4px;font-weight:600}
+.ob .btn{color:var(--ink);font-size:14px;font-weight:600;padding:0 16px;gap:8px;box-shadow:none;background:var(--surface);border-radius:6px;height:38px;border:1px solid var(--line)}
+.ob .btn svg{width:16px}
+.ob .pageTitle{min-height:91px;gap:14px;padding:12px 0}
+.ob .pageTitle h1{font-size:31px;letter-spacing:-.95px;line-height:1.22;font-weight:650}
+.ob .pageTitle h1 svg{margin-left:10px;color:var(--muted);width:19px;height:19px}
+.ob .pageTitle h1 button{display:inline-block;font:inherit;letter-spacing:inherit;text-align:left}
+.ob .meta{margin-top:6px;color:var(--muted);font-size:14px;gap:9px;text-align:left}
+.ob .meta .dot{margin:0;width:4px;height:4px}
+.ob .meta svg{height:15px;width:16px}
+.ob .fill{background:var(--primary);border-color:#516d74;color:#f6f8fb}
+.ob .status{margin-right:12px;font-size:12.5px;gap:8px;color:var(--muted)}
+.ob .pageTitle button:hover{color:var(--hi)}.ob .pageTitle .fill:hover{color:white;filter:brightness(1.12)}
+.ob .pageTitle>div.row{gap:10px}
+#obPanels{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.ob .tiles{display:grid;grid-template-columns:repeat(var(--tiles,5),minmax(0,1fr));border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--surface)}
+.ob .tile{--tone:var(--blue);padding:15px 19px;min-height:120px;position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:start;gap:0;text-align:left;color:var(--ink)}
+html[data-theme=dark] .tile{--tone:#a2b7cf}
+.ob .tile.warn{--tone:var(--amber)}
+.ob .tile[aria-pressed=true]{--tone:var(--mint);background:var(--lvActive);box-shadow:inset 0 3px 0 var(--tone)}
+.ob .tile:focus-visible{outline-offset:-4px}
+.ob .tile:hover{background:var(--soft)}
+.ob .tile+.tile{border-left:1px solid var(--line)}
+.ob .tile .top{gap:6px;font-size:14px;font-weight:600;line-height:1.4}
+.ob .tile .top svg{color:var(--tone);width:16px}
 .ob .tile .top .push{color:var(--muted);font-size:12px;font-weight:400}
-.ob .tile strong{display:block;letter-spacing:-1px;font-size:34px;font-weight:600;margin:9px 0 4px;line-height:1.25}
-.ob .tile small{font-size:14px;font-weight:400;letter-spacing:0;color:var(--muted)}
-.ob .tile .trend{position:absolute;right:19px;bottom:28px}
-.ob .tile .sm{color:var(--color)}
-.ob .tile .sm svg{width:15px;margin-right:4px}
-.ob .cols{display:grid;grid-template-columns:1.85fr 1fr;gap:16px;margin-top:16px}
-.ob .left,.ob .right{display:grid;gap:16px;grid-template-rows:318px 272px}
-.ob .card h2{font-weight:600;font-size:18px;letter-spacing:-.3px}
-.ob .legend{gap:19px;min-height:41px;color:var(--ink2);font-size:13px}
-.ob .legend i{display:inline-block;width:18px;border-top:2px solid var(--mint);margin-right:7px;vertical-align:middle}
-.ob .tabs{display:flex;align-items:center;background:var(--bg);padding:3px;border-radius:6px;color:var(--muted);font-size:12px;font-weight:600}
-.ob .tabs button{padding:4px 12px}
-.ob .tabs .active{background:var(--soft);border-radius:4px;color:white}
-.ob .lineplot{width:100%;height:203px;display:block}
-.ob .sm svg{width:16px}
-.ob .space{margin-top:6px}
-.ob .heat{display:grid;grid-template-columns:131px repeat(12,1fr);align-items:center;gap:5px;font-size:13px;margin:16px 0 11px}
-.ob .heat .mo{color:var(--muted);text-align:center;font-size:12px}
-.ob .cell{height:29px;display:flex;align-items:center;justify-content:center;border-radius:4px;font-size:14px;font-weight:550}
-.ob .scale i{width:15px;height:10px;border-radius:1px;display:inline-block}
-.ob .legendend{font-size:12px;color:var(--muted)}
-.ob .right .card{padding:21px 22px}
-.ob .bench{display:grid;grid-template-columns:1.85fr .78fr .75fr .85fr;text-align:right;border-bottom:1px solid var(--hair);align-items:center;height:40px;font-size:14px}
-.ob .bench>*:first-child{text-align:left}
-.ob .bench b{font-weight:600}
-.ob .bench.head{font-size:12px;height:31px;margin-top:13px;color:var(--muted)}
-.ob .bench span{color:var(--ink2)}
-.ob .tagline{display:flex;gap:16px;color:var(--muted);font-size:12px;margin-top:15px}
-.ob .tagline i{margin-right:6px}
-.ob .right .trendrow{display:grid;grid-template-columns:32px auto 16px;gap:13px;align-items:center;margin-top:12px}
-.ob .box{font-size:16px;background:#1d302f;color:var(--mint);width:32px;height:32px;border-radius:6px;text-align:center;line-height:32px;font-weight:600}
-.ob .trendrow b{font-weight:600;font-size:14px}
-.ob .trendrow .sm{margin-top:2px;color:var(--muted)}
-.ob .right .more{margin-top:14px;padding-top:13px;border-top:1px solid var(--hair);font-size:13px}
-.ob .more svg{width:15px;margin-left:4px}
-.ob .right svg{color:#91a7bc}
-.ob .right h2+span{font-size:12px;color:var(--muted)}
-
-.ob .pageTitle{min-height:107px;height:auto;gap:14px;padding:14px 0}
-.ob .pageTitle h1{line-height:1.18;font-weight:700}
-.ob .pageTitle h1 button{display:inline-block;font:inherit;letter-spacing:inherit;gap:0;text-align:left}
-.ob .meta{font-weight:400;line-height:normal;text-align:left}
-.ob .status{font-weight:400}.ob .mint{color:var(--mint)}
-.ob .tiles{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
-.ob .tile{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;text-align:left;color:var(--ink);font-size:15px}
-.ob .tile .top{flex-wrap:nowrap}.ob .tile strong small{font-size:14px}
-.ob .tile .trend{width:min(36%,108px)}
-.ob .tile .sm{display:block;max-width:64%}
-.ob .cols{grid-template-columns:minmax(0,1.85fr) minmax(390px,1fr)}
-.ob .cols>div:only-child{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(470px,100%),1fr));grid-template-rows:auto}
-.ob .left,.ob .right{min-width:0;grid-template-rows:minmax(318px,auto) minmax(272px,auto)}
-.ob .left:has(>:only-child),.ob .right:has(>:only-child){grid-template-rows:auto}
-.ob .left:has(>:only-child) .obGraph{align-self:start}
-.ob .tabs button{font:inherit}.ob .tabs .active{color:var(--ink)}
-.ob .legend{display:flex;align-items:center;flex-wrap:wrap;gap:6px 19px;padding:0;margin:0}
-.ob .legend span{display:inline;font:inherit;white-space:nowrap}
-.ob .legend i{height:0;background:none;position:relative;top:1.5px}
-.ob .obHeat .cell{font-size:14px;padding:0;min-height:0;min-width:0;color:#f4f7fc;background:var(--soft)}
-.ob .obHeatScroll{overflow:auto}
-.ob .heat{min-width:640px}
-.ob .mo{font-weight:400}
-.ob .scale{display:inline-block;white-space:nowrap}
-.ob .bench,.ob .trendrow{width:100%;gap:0;justify-content:normal;font-size:14px}
-.ob .bench.head{font-size:12px}
-.ob button.bench{min-height:40px;height:auto;padding-block:5px}
-.ob .bench div{overflow-wrap:anywhere}
-.ob .right h2+.icon{height:18px;width:18px}
-.ob .right .trendrow{text-align:left;font-size:15px}.ob .right .card:first-child{padding-bottom:12px}
-.ob .trendrow .sm{display:block}
-.ob .right .more{flex-wrap:wrap}.ob .more button{font:inherit;gap:0;display:inline}
-.ob .more .mint svg{color:#91a7bc}
-.ob .priority .box{background:#382728;color:#ff987d}.ob .risk .box{background:#473527;color:#ffc575}
-.ob .recovery .box{background:#1b3046;color:#83baff}.ob .sustained .box{background:#133632;color:#58e6ca}
-.ob .obYears{display:block;font-size:12px;color:var(--muted);position:relative}
-.ob .obYears select{position:absolute;inset:0;opacity:0;width:100%;height:100%}
-.ob .obYears:focus-within{outline:2px solid var(--focus)}
-.ob .obHistory{position:relative;cursor:crosshair}
-.ob .obHistory output{position:absolute;top:2px;pointer-events:none;background:var(--raised);border:1px solid var(--border);border-radius:6px;padding:8px;color:var(--ink);white-space:nowrap;font-size:13px}
-.ob button:hover{color:var(--hi)}.ob .tile:hover{border-color:var(--accent)}
-.ob .btn.fill:hover,.ob button.cell:hover{filter:brightness(1.16);color:inherit}
-.ob .btn.fill:hover{background:var(--mint);color:var(--bg)}
+.ob .tile strong{display:block;letter-spacing:-1px;font-size:29px;font-weight:600;margin:7px 0 4px;line-height:1.2}
+.ob .tile strong small{font-size:14px;font-weight:400;letter-spacing:0;color:var(--muted)}
+.ob .tile .trend{position:absolute;right:13px;bottom:20px}
+.ob .tile .sm{color:var(--lvChange);display:flex;align-items:center;gap:6px;font-weight:500}
+.ob .tile.warn .sm{color:var(--amber)}
+.ob .tile .sm svg{height:15px;width:15px}
 .obSr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
-@container(max-width:1180px){
- .ob .cols{grid-template-columns:minmax(0,1.6fr) minmax(365px,1fr)}
- .ob .card,.ob .right .card{padding:18px 16px}
- .ob .tile .top{flex-wrap:wrap;gap:5px}.ob .tile .trend{width:28%}
- .ob .tile{height:155px}.ob .tile .sm{max-width:70%}
- .ob .legend{gap:4px 10px;padding:8px 0}.ob .tagline{gap:8px;flex-wrap:wrap}
- .ob .pageTitle{flex-wrap:wrap}
- .ob .left,.ob .right{grid-template-rows:auto}
- .ob .legendend{flex-wrap:wrap}
-}
-@container(max-width:1040px){
- .ob .cols{display:flex;flex-direction:column}
- .ob .right{grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));grid-template-rows:auto}
- .ob .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
- .ob .tile{height:139px}.ob .tile .trend{width:31%}
- .ob .pageTitle .status{margin-right:0}
-}
-@container(max-width:720px){
- .ob .pageTitle h1{font-size:26px}.ob .pageTitle{gap:10px;padding:18px 0}
- .ob .tiles,.ob .cols,.ob .left,.ob .right{gap:10px}
- .ob .tile{height:auto;padding:14px}.ob .tile .top{gap:6px}
- .ob .tile strong{font-size:25px}.ob .tile strong small{font-size:12px}
- .ob .tile .top .push{flex-basis:100%;font-size:12px}
- .ob .tile .trend{display:none}.ob .tile .sm{max-width:100%;font-size:12px}
- .ob .btn{padding:0 10px}.ob .card h2{font-size:16px}
- .ob .legend .push{margin-left:0}.ob .legend{gap:6px 12px}
- .ob .lineplot{height:auto;min-height:165px;font-size:18px}
- .ob .obGraph>.between,.ob .obHeat>.between{flex-wrap:wrap}
- .ob .heat>div:nth-child(13n+1){position:sticky;left:0;background:var(--surface);height:100%;display:flex;align-items:center}
- .ob .legendend{gap:8px}
-}
-@container(max-width:490px){
- .ob .card,.ob .right .card{padding:14px 12px}
- .ob .tile .top{font-size:13px}.ob .tile .top svg{width:14px}.ob .tile strong{font-size:22px}
- .ob .tile .sm svg{display:none}
- .ob .bench{font-size:13px;grid-template-columns:1.52fr 1fr 1fr 1fr}
- .ob .lineplot{font-size:26px;overflow:visible;min-height:125px}
- .ob .lineplot :is(.obTick1,.obTick3,.obTick5){display:none}
- .ob .lineplot text[x="0"]{transform:translateX(-18px)}
- .ob .pageTitle .status{width:100%;justify-content:flex-start}
- .ob .obYears{white-space:nowrap}
- .ob .right .more button{font-size:12px}
-}
-@container(max-width:335px){
- .ob .tile .top svg{display:none}.ob .btn svg{display:none}.ob .tile strong small{display:block}
- .ob .right .trendrow{gap:7px}.ob .bench{font-size:12px}
-}
+.obJump{margin:26px 0 16px;gap:14px;flex-wrap:wrap}
+.obJump button{color:var(--ink2);gap:8px;padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:var(--surface);font-weight:500}
+.obJump button:hover,.obJump button[aria-expanded=true]{background:var(--lvActive);color:var(--hi)}
+.obJump button svg{width:15px}.obJump button[aria-expanded=true] svg{transform:rotate(180deg)}
+.obJump select{max-width:min(100%,300px)}.obSites{margin-top:14px}
+.lvExtra>.ob:has(+*){margin-bottom:16px}
+.ob .obHeat{padding:20px;border:1px solid var(--line);background:var(--surface);border-radius:10px}
+.ob .obHeatScroll{overflow:auto;scrollbar-width:thin}
+.ob .heat{display:grid;grid-template-columns:131px repeat(12,1fr);min-width:640px;align-items:center;gap:5px;font-size:13px;margin:16px 0 11px}
+.ob .heat .mo{color:var(--muted);text-align:center;font-size:12px}
+.ob .cell{height:32px;border-radius:4px;font-size:14px;font-weight:600;color:white;background:#475260}
+.ob .cell:hover{filter:brightness(1.15)}
+.ob .scale{white-space:nowrap}.ob .scale i{width:15px;height:10px;border-radius:1px;display:inline-block}
+.ob .legendend{font-size:12px;color:var(--muted);flex-wrap:wrap}
 
-/* Keep the reference palette on the dark canvas and use stronger contrast on paper. */
-html[data-theme=dark] #sidebar :is(.navitem:not(.active) svg,#collapse){color:#a0b2c5}
-html[data-theme=dark] .ob{--obNational:#ab9ced;--obStroke:#121b22;--obGlow:#58e6ca33}
-html[data-theme=light] .ob{--obNational:#6850bd;--obStroke:#fff;--obGlow:#00756333}
-html[data-theme=dark] .ob .lineplot{fill:#9eafc0}
-html[data-theme=dark] .ob .lineplot path[stroke="var(--hair)"]{stroke:#2b3945}
-html[data-theme=dark] .ob .legend{color:#c4cfdf}
-html[data-theme=dark] .ob .legend>span:nth-child(3) i{border-color:#a694ee!important}
-html[data-theme=dark] .ob .tabs{background:#0c131b}
-html[data-theme=dark] .ob .tabs .active{background:#2c3947;color:white}
-html[data-theme=dark] .ob .heat .mo{color:#abbbce}
-html[data-theme=dark] .ob .tile .top .push{color:#92a4b9}
-html[data-theme=dark] .ob .tile small{color:#9faec1}
-html[data-theme=dark] .ob .bench span{color:#bdcad9}
-html[data-theme=dark] .ob .tagline{color:#a7b7ca}
-html[data-theme=light] .ob .status{color:var(--muted)}
-html[data-theme=light] .ob .fill{color:white}
-html[data-theme=light] .ob button.cell{background:var(--border)}
-#header .obTools .obKey{flex-shrink:0}
-#header .obSearch .dxLaunch{white-space:nowrap}
-
+@media(max-width:1310px){
+ #layout #header{gap:22px;padding:0 20px}.obTools{gap:14px}.obTabs{gap:16px}#header .obSearch{width:219px}
+ html{--pad:20px}.lvTopics{gap:18px}
+}
+@media(max-width:1130px){
+ .obTabs{gap:11px}.obTab{font-size:13px}#layout #header{gap:14px}
+ #layout #header:has(.crumb) .obSearch{width:auto;border:0;background:none;padding:0}
+ #header:has(.crumb) .obSearch :is(.obKey,.dxLaunch span){display:none}
+ #header:has(.crumb) .dxLaunch svg{display:block}
+ .lvTopics{flex-wrap:wrap;gap:0 18px;height:auto;justify-content:flex-start}
+ .lvTopics button{height:38px}
+}
+@media(max-width:940px){
+ #layout #header{padding:0 14px}#header .obSearch{width:auto;border:0;padding:0;background:none}#header .obKey,#header .dxLaunch span,.obTools>i{display:none}
+ .obTools .dxLaunch svg{display:block;color:#d3dbe5}#header .obLogo{font-size:20px}
+ #layout #header:has(.crumb) .obTabs{display:none}
+}
 @media(max-width:760px){
  html{--pad:14px}
- #header .obTools .icon{width:26px}
- .ob .meta{flex-wrap:nowrap}
- .ob .pageTitle .row{justify-content:flex-start}
- #layout .main #main .obJump .row{gap:6px}
- .obJump .btn{padding-inline:8px;font-size:13px;gap:4px}
- .obJump .btn svg{display:none}
- .ob .obHistory .lineplot text{font-family:'Segoe UI',sans-serif}
- .ob .obHeatScroll{scrollbar-width:thin}
-}
-@media(min-width:761px){
- #layout #sidebar .brand{padding-left:20.5px}
- #layout #sidebar #collapse{margin-bottom:22px}
- #layout.compact #sidebar:not(:hover,:focus-within) #nav{padding-left:15.5px}
-}
-
-.obSites{margin-top:14px}
-@media(min-width:1191px){
- /* Keep the icons under the pointer when their labels open. */
- #layout.compact #sidebar:is(:hover,:focus-within) #nav{display:flex;flex-direction:column;padding:22px 15px 0}
- #layout.compact #sidebar:is(:hover,:focus-within) .navhead{display:none}
- #layout.compact #sidebar:is(:hover,:focus-within) .navitem{padding-left:11px;min-height:42px;height:42px;margin:0 0 9px;flex-shrink:0}
- #layout.compact #sidebar:is(:hover,:focus-within) .navitem[data-v=all]{margin-top:15px}
- #layout.compact #sidebar:is(:hover,:focus-within) .navitem:is([data-v=explore],[data-v=directory],[data-v=national],[data-v=compare],[data-v=highlights],[data-v=reports],[data-v=library],[data-v=freshness]){order:2;min-height:34px;height:34px;margin-bottom:2px}
- #layout.compact #sidebar:is(:hover,:focus-within) .navitem[data-v=reports]{order:1}
-}
-@media(max-width:760px){
+ #layout #header{gap:10px;height:58px;min-height:58px}
+ .obTabs,#header .crumb,.lvTopics,#header .obTools [data-act=about]{display:none}
+ #header .obTools{gap:10px}
+ #header .icon,#header .obSearch button{min-width:26px;min-height:34px}
+ #header .obTools [data-act=export]{padding:0;width:32px}
  #header:has(#dxSections) .crumb{display:flex}
  #header:has(#dxSections) .obLogo{display:none}
  #header:has(#dxSections) #dxSections{width:auto;max-width:calc(100vw - 240px)}
  #header:has(#dxSections) [data-v=highlights]{display:none}
+ .obJump{margin:16px 0}.obJump .row{gap:6px}.obJump button{font-size:13px;padding:8px}
+}
+@media(max-width:440px){#header .obTools [data-v=highlights]{display:none}}
+@media(max-width:365px){#header .obLogo{font-size:16px}#header .obTools,#header .obSearch{gap:5px}}
+@container(max-width:1295px){
+ .ob .tile{padding:15px 13px}.ob .tile .top{gap:5px}.ob .tile .trend{right:9px;width:26%}.ob .tile strong{font-size:26px}
+}
+@container(max-width:1150px){
+ .ob .tile .top .push{flex-basis:100%;margin:0}
+ .ob .tile .top{row-gap:3px}
+ .ob .tile .trend{bottom:44px;width:22%}
+ .ob .tile strong small{font-size:12px}
+ .ob .pageTitle{flex-wrap:wrap}
+}
+@container(max-width:1000px){
+ .ob .tiles{grid-template-columns:repeat(auto-fit,minmax(min(175px,100%),1fr))}
+ .ob .tile{padding:12px 10px}.ob .tile .trend{display:none}
+ .ob .tile .sm{font-size:12px}.ob .tile strong{font-size:24px}
+ .ob .status{margin-right:0}
+}
+@container(max-width:890px){
+ .ob .tiles{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .ob .tile{grid-column:span 2;border-bottom:1px solid var(--line)}
+ .ob .tile:nth-child(n+4),.ob .tile:nth-child(2):last-child,.ob .tile:first-child:nth-last-child(2){grid-column:span 3}
+ .ob .tile:only-child{grid-column:1/-1}
+ .ob .tile .trend{display:block;bottom:18px;width:24%}
+}
+@container(max-width:720px){
+ .ob .pageTitle h1{font-size:26px}.ob .pageTitle{gap:10px;padding:16px 0}
+ .ob .tile .top{font-size:13px}.ob .tile .top svg{width:14px}.ob .tile strong{font-size:22px}
+ .ob .tile .trend{display:none}
+ .ob .btn{padding:0 10px}.ob .obHeat{padding:12px}.ob .obHeat>.between{flex-wrap:wrap}
+ .ob .heat>div:nth-child(13n+1){position:sticky;left:0;background:var(--surface);height:100%;display:flex;align-items:center}
+}
+@container(max-width:535px){
+ .ob .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ob .tiles .tile:nth-child(n){grid-column:span 1;padding:10px 11px;min-height:106px}
+ .ob .tiles .tile:last-child:nth-child(odd){grid-column:span 2;min-height:0;display:grid;grid-template-columns:auto 1fr;gap:4px 8px;align-items:center}
+ .ob .tiles .tile:last-child:nth-child(odd) .top{grid-row:span 2;width:124px}
+ .ob .tiles .tile:last-child:nth-child(odd) strong{margin:0}
+ .ob .meta{font-size:12.5px;gap:5px}
+ .ob .pageTitle .status{width:100%;justify-content:flex-start}
+ .ob .tile .sm svg{width:12px}.ob .tile .sm{gap:3px}
+}
+@container(max-width:350px){.ob .tile .top svg,.ob .btn svg{display:none}.ob .tile strong{font-size:20px}.ob .tile .sm{font-size:11.5px}}
+
+.lvFocus{
+ --lvTeal:#9fbfc3;--lvPart0:#92b7bd;--lvPart1:#c6aa81;--lvPart2:#485c70;
+ display:grid;grid-template-columns:minmax(0,60.48%) minmax(0,1fr);gap:28px;
+ min-height:286px;padding:16px 21px 11px;border:1px solid var(--line);border-radius:10px;
+ background:var(--surface);color:var(--ink);font-size:14px;line-height:1.4
+}
+html[data-theme=light] .lvFocus{--lvTeal:var(--mint);--lvPart0:#438285;--lvPart1:#af8444;--lvPart2:#657892}
+.lvFocus .lvTrend{padding-right:24px;border-right:1px solid var(--line);min-width:0}
+.lvFocus .lvHead{display:flex;align-items:center;justify-content:space-between;min-height:30px;gap:8px;flex-wrap:wrap}
+.ob .lvFocus h2{font-size:18px;letter-spacing:-.4px;line-height:1.22;font-weight:600;color:var(--ink)}
+.lvFocus h2 button{font:inherit;text-align:left;letter-spacing:inherit}
+.lvFocus button:hover{color:var(--mint);text-decoration:underline}
+.lvFocus .lvRanges{display:flex;align-items:center;gap:2px;border-radius:6px;background:var(--bg);color:var(--muted);padding:3px;margin:-2px 0}
+.lvFocus .lvRanges button{font-weight:400;font-size:12.5px;line-height:1.4;padding:4px 10px;border-radius:4px}
+.lvFocus .lvRanges [aria-pressed=true]{background:#344355;color:white;font-weight:600}
+.lvFocus .lvLegend,.lvFocus .lvLegend span{display:flex;align-items:center;gap:7px}
+.lvFocus .lvLegend{flex-wrap:wrap;gap:6px 20px;margin:9px 0 10px;color:var(--ink2);font-size:12.5px}
+.lvFocus .lvLegend i{width:16px;height:0;border-top:2px solid var(--mint)}
+.lvFocus .lvLegend .lvRef0{border-top:2px dashed var(--amber)}
+.lvFocus .lvLegend .lvRef1{border-top:2px dashed var(--purple)}
+.lvFocus .lvLegend .lvStamp{margin-left:auto;color:var(--muted)}
+.lvFocus .lvHistory{padding:11px 18px 29px 42px;cursor:crosshair;user-select:none;line-height:1.2;color:var(--muted);font-size:12.5px}
+.lvFocus .lvPlot{position:relative;height:141px}
+.lvFocus .lvTick{position:absolute;left:0;right:0;border-top:1px solid var(--hair)}
+.lvFocus .lvTick span{position:absolute;left:-42px;transform:translateY(-55%)}
+.lvFocus .lvX{position:absolute;top:calc(100% + 11px);white-space:nowrap;transform:translateX(-50%)}
+.lvFocus .lvX.lvLast{transform:translateX(-100%)}.lvFocus .lvX.lvFirst{transform:none}
+.lvFocus .lvPlot svg{position:absolute;inset:0;display:block;width:100%;height:100%;overflow:visible}
+.lvFocus .lvPlot path{vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.lvFocus .lvCurve{stroke:var(--lvTeal);stroke-width:2.5;fill:none}
+.lvFocus .lvGuide{stroke:var(--amber);stroke-width:1.85;stroke-dasharray:6 5;fill:none}
+.lvFocus .lvGuide.lvRef1{stroke:var(--purple);stroke-dasharray:2 5}
+.lvFocus .lvPin{position:absolute;transform:translate(-50%,-50%);width:8px;height:8px;border-radius:50%;background:var(--lvTeal);border:1.4px solid var(--surface)}
+.lvFocus .lvPin:last-of-type{box-shadow:0 0 0 5px color-mix(in srgb,var(--lvTeal) 17%,transparent)}
+.lvFocus .lvEnd{position:absolute;transform:translateX(calc(-100% - 9px));color:var(--mint);font-weight:600}
+.lvFocus .lvPlot output{position:absolute;top:0;pointer-events:none;background:var(--raised);border:1px solid var(--border);border-radius:5px;color:var(--ink);padding:7px 9px;width:max-content;max-width:100%;line-height:1.4}
+.lvFocus .lvBreakdown{min-width:0}
+.lvFocus .lvDate{display:flex;align-items:center;gap:8px;position:relative;color:var(--muted);font-size:13px}
+.lvFocus .lvDate:focus-within{outline:2px solid var(--focus);outline-offset:2px}
+.lvFocus .lvDate:hover{color:var(--ink)}
+.lvFocus .lvDate svg{height:16px;width:16px}
+.lvFocus .lvDate select{position:absolute;inset:0;opacity:0;width:100%;height:100%}
+.lvFocus .lvBig{display:flex;align-items:baseline;gap:5px 10px;flex-wrap:wrap;margin:13px 0 10px}
+.lvFocus .lvBig strong{font-size:32px;letter-spacing:-1.35px;font-weight:600;line-height:1.2}
+.lvFocus .lvBig span{font-size:14px;color:var(--ink2)}
+.lvFocus .lvBig b{font-size:14px;margin-left:auto;font-weight:600}
+.lvFocus .lvBig small{font-size:13px}
+.lvFocus .lvBar{display:flex;gap:2px;height:17px;border-radius:4px;overflow:hidden;background:var(--bg)}
+.lvFocus .lvKeys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:12px 0 14px;margin-bottom:10px;border-bottom:1px solid var(--line)}
+.lvFocus .lvKeys>*{display:block;text-align:left;padding-right:4px;align-self:start}
+.lvFocus .lvKeys span{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--muted)}
+.lvFocus .lvKeys i{width:8px;height:8px;border-radius:2px;flex:none}
+.lvFocus .lvKeys b{display:block;margin-top:3px;font-size:17px;line-height:1.3;font-weight:600}
+.lvFocus .lvKeys span:has(i)+b{padding-left:14px}
+.lvFocus .lvBreakdown p{font-size:14px;color:var(--ink2);line-height:1.55;margin:0}
+.lvFocus .lvBreakdown p b{font-weight:600;color:var(--ink)}
+.lvFocus .lvLink{display:flex;color:var(--mint);gap:8px;font-size:13px;font-weight:600;margin-top:7px}
+.lvFocus .lvLink svg{width:15px}
+@container (max-width:1170px){
+ .lvFocus{grid-template-columns:minmax(0,1.45fr) minmax(360px,1fr);gap:20px}
+ .lvFocus .lvTrend{padding-right:20px}
+ .lvFocus .lvLegend .lvStamp{margin-left:0}
+ .lvFocus .lvX.lvInner:nth-child(even){display:none}
+}
+@container (max-width:930px){
+ .lvFocus{grid-template-columns:minmax(0,1fr);gap:15px}
+ .lvFocus .lvTrend{padding:0 0 15px;border-right:0;border-bottom:1px solid var(--line)}
+}
+@container (max-width:550px){
+ .lvFocus{padding:15px 14px}
+ .lvFocus .lvRanges{margin:2px 0}
+ .lvFocus .lvRanges button{padding:6px 12px}
+ .lvFocus .lvX.lvInner{display:none}
+ .lvFocus .lvLegend{column-gap:12px}
+ .lvFocus .lvKeys span{font-size:12px}
+ .lvFocus .lvKeys b{font-size:15px}
+ .lvFocus .lvBig b{margin-left:0}
+ .lvFocus .lvBig{margin:8px 0}
+ .lvFocus .lvDate{min-height:30px}
+}
+
+.lvResults{display:grid;grid-template-columns:minmax(0,830fr) minmax(0,536fr);gap:14px;font-size:14px;line-height:1.4}
+.lvResults>section{min-width:0;min-height:280px;display:flex;flex-direction:column;padding:16px 21px 7px;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.lvResults .lvResultsHead,.lvResultsFoot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px 12px}
+.lvResults .lvResultsHead{min-height:30px}
+.lvResults :is(.lvWatch,.lvTargets) h2{font-size:18px;letter-spacing:-.4px;font-weight:600;line-height:1.22}
+.lvResults b{font-weight:600}
+.lvPicker{position:relative;display:inline-flex;gap:8px;align-items:center;min-height:30px;color:var(--muted);font-size:13px}
+.lvPicker svg{height:16px;width:16px}
+.lvPicker select{position:absolute;inset:0;height:100%;width:100%;opacity:0}
+.lvPicker:focus-within{outline:2px solid var(--focus);outline-offset:2px}
+.lvPicker:has(select):hover{color:var(--ink)}
+.lvResults .lvResultsFoot{color:var(--muted);border-top:1px solid var(--hair);font-size:12.5px;margin-top:auto;padding-top:12px}
+.lvResults .lvEndLink{display:inline-flex;align-items:center;gap:8px;color:var(--mint);font-weight:600;font-size:13px}
+.lvResults .lvEndLink:hover{text-decoration:underline}
+.lvEndLink svg,.lvPosition svg{height:15px;width:15px}
+.lvNoResults{color:var(--muted);margin:auto 0;padding:20px 0}
+.lvNoResults+.lvEndLink{align-self:flex-start;margin-bottom:10px}
+.lvResults [data-tone=better]{color:var(--positive)}
+.lvResults [data-tone=worse]{color:var(--pink)}
+.lvResults [data-tone=watch]{color:var(--amber)}
+.lvResults [data-tone=recovery]{color:var(--blue)}
+.lvWatch th{text-transform:none}
+.lvWatch table{width:100%;margin:9px 0 12px;table-layout:fixed;border-collapse:collapse;font-size:13.5px}
+.lvWatch :is(th,td){text-align:right;padding:0;min-width:0;letter-spacing:normal;background:none;border:0}
+.lvWatch th{height:28px;color:var(--muted);font-weight:400;font-size:12.5px}
+.lvWatch td{height:36px;border-top:1px solid var(--hair)}
+.lvWatch :is(th,td):first-child{width:24%;text-align:left}
+.lvWatch :is(th,td):last-child{width:22%;text-align:left;padding-left:36px}
+.lvWatch .lvMeasure{display:block;text-align:left;overflow-wrap:anywhere;font:inherit;padding-block:3px}
+.lvWatch .lvMeasure small{font-size:12px;color:var(--muted);margin:0}
+.lvPosition{display:flex;align-items:center;gap:8px;font-weight:500}
+.lvTargetKey{display:flex;gap:20px;align-items:center;font-size:12.5px;color:var(--muted);margin:14px 0}
+.lvTargetKey span{display:flex;align-items:center;gap:7px}
+.lvTargetKey span:last-child{margin-left:auto;white-space:nowrap}
+.lvTargetKey i{width:16px;height:9px;border-radius:2px;background:#88a9cb;flex-shrink:0}
+.lvTargetKey span:nth-child(2) i,.lvMeter em{width:2px;height:14px;background:#ded3b8}
+.lvResults .lvReleaseRow{display:grid;grid-template-columns:146px minmax(0,1fr) 53px 69px;gap:12px;align-items:center;width:100%;min-height:47px;font-size:14px;text-align:left}
+.lvResults button.lvReleaseRow:hover{background:color-mix(in srgb,var(--soft) 60%,transparent)}
+.lvReleaseRow b,.lvReleaseRow span:last-child{text-align:right}
+.lvReleaseRow span:last-child{font-size:13px}
+.lvMeter{position:relative;background:#2c3b48;border-radius:2px;height:10px}
+.lvMeter i{display:block;height:100%;border-radius:2px;background:#89a6c6}
+.lvMeter em{position:absolute;height:21px;top:-6px}
+.lvTargets .lvResultsFoot{margin-top:6px;padding-top:13px}
+html[data-theme=light] .lvMeter{background:var(--soft)}
+html[data-theme=light] :is(.lvMeter i,.lvTargetKey i){background:#567fa6}
+html[data-theme=light] :is(.lvMeter em,.lvTargetKey span:nth-child(2) i){background:#643b02}
+@container (max-width:1220px){
+ .lvResults>section{padding-inline:15px}
+ .lvWatch :is(th,td):last-child{padding-left:18px}
+ .lvResults .lvReleaseRow{grid-template-columns:132px minmax(0,1fr) 51px 70px;gap:8px}
+}
+@container (max-width:1070px){
+ .lvResults{grid-template-columns:minmax(0,1fr)}
+ .lvResults>section{min-height:0;padding-bottom:15px}
+}
+@container (max-width:650px){
+ .lvWatch thead{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+ .lvWatch table,.lvWatch tbody{display:block}
+ .lvWatch tr{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:5px 6px;padding:9px 0;border-top:1px solid var(--hair);align-items:center}
+ .lvWatch td,.lvWatch td:first-child,.lvWatch td:last-child{display:block;height:auto;width:auto;padding:0;border:0;text-align:left}
+ .lvWatch td:first-child{grid-area:1/1/2/3}
+ .lvWatch td:last-child{grid-area:1/3/2/5;justify-self:end}
+ .lvWatch td::before{display:block;color:var(--muted);font-size:12px}
+ .lvWatch td:nth-child(2)::before{content:"Site"}
+ .lvWatch td:nth-child(3)::before{content:attr(data-label)}
+ .lvWatch td:nth-child(4)::before{content:"Peers"}
+ .lvWatch td:nth-child(5)::before{content:"National"}
+}
+@container (max-width:480px){
+ .lvResults>section{padding:14px 12px}
+ .lvResults :is(.lvWatch,.lvTargets) h2{font-size:16px}
+ .lvResults .lvReleaseRow{grid-template-columns:1fr 52px 71px;gap:7px;padding:9px 0;font-size:13px}
+ .lvReleaseRow .lvMeter{grid-area:2/1/3/-1;margin:5px 0;height:7px}
+ .lvReleaseRow .lvMeter em{height:17px}
+ .lvTargetKey{flex-wrap:wrap;gap:5px 12px}
+ .lvWatch .lvPosition,.lvWatch td{font-size:12.5px}
 }
 </style>
 </head>
@@ -2474,6 +2524,7 @@ function render(route){
  hideTip();graphDefs=[];header();rowsExport=[];
  document.title=(estatePages.includes(view)?pages[view][1]:full(selected)+' · '+pages[view][1])+' | Debriefed';
  $('main').innerHTML=({overview,explore:dxPage,national,highlights,directory:siteDirectory,compare:siteComparison,survey:evidenceSurvey,sources,library:sources,freshness:freshnessPage,health:evidenceHealth,reports:evidenceReports}[view]||topic)();
+ lvPlaceNav();
  if(route)navInputs(route);
  ctWatch();dxIndexSections();
  filtered();syncButton();updateStars();redraw();
@@ -2488,7 +2539,7 @@ function go(v='overview',comparisonPeriod=null,route=null){
  if(v==='national'&&!db.national)v='overview';
  if($('dialog').open)$('dialog').close();
  overviewSet='core';costBasis='overall';page=0;scope='Current';order='';term='';filter='';report=0;view=v;range='3Y';$('layout').classList.remove('open');
- navSection='';
+ navSection='';lvSection='';lvFocusDate='';
  if(view==='explore')dxRestore(route||new URLSearchParams());
  if(route)navOptions(route);
  if(compare===selected)compare=selected==='brixton'?'wandsworth':'brixton';
@@ -2499,6 +2550,8 @@ function go(v='overview',comparisonPeriod=null,route=null){
  if(!route){$('main').focus({preventScroll:true});navRecord()}
 }
 function click(act,v){
+ if(act==='lvMetric'||act==='lvRange'){lvChange(act,v);return}
+ if(act==='lvSection'){navSection='';lvOpen(lvSection===v?'':v,true);return}
  if(act==='obGroup'){obGroup(v);return}
  if(act==='obCalendar'){go('safety',null,new URLSearchParams());dxJump('jump-monthly-safety-incidents');return}
  if(act.startsWith('dx')){dxAction(act,v);return}
@@ -3375,7 +3428,7 @@ function overview(){
  const young=A[selected].cohort==='Children';
  const ids=metricList(),cap=capacityPanel(),rating=young?'':performancePanel(),inspect=inspectionPanel(),facts=overviewFacts(young);
  const crowd=!young&&!facts&&!rating?crowdPanel():'';
- const incidents=incidentCalendar(young),outcomes=outcomesPanel(young);
+ const incidents=incidentCalendar(young),heat=young?'':obHeat(),outcomes=outcomesPanel(young);
  rowsExport=exportMeasures(ids);
  const groups=Object.entries(readingSets).map(([key,list])=>[key,available(list).filter(i=>!i.startsWith('saf_')||!A[selected].cohort||i.startsWith('saf_youth_')===young)]).filter(([key,a])=>a.length>0);
  const active=groups.find(([k])=>k===overviewSet)||groups[0];
@@ -3385,7 +3438,13 @@ function overview(){
  const timeline=points('population').filter(p=>num(p[1])).length>=4?trend('population'):'';
  const showInspect=cap&&!rating&&!crowd;
  const strengths=strengthPanel();
- return obOverview()+pair(cap,rating||crowd||(showInspect?inspect:''))+facts+costCaution('perf_cost_prisoner',last('perf_cost_prisoner')?.[0])+returnHistory(['perf_cost_prisoner','wf_sickness'])+strengths+dxOverviewLinks(ids)+pair(incidents,outcomes,'overviewMiddle')+summary+pair(timeline,showInspect?'':inspect,'historyGrid');
+ return obOverview()+lvMore([
+  ['strengths','Strengths & risks',strengths],
+  ['figures','Key figures',summary+facts+costCaution('perf_cost_prisoner',last('perf_cost_prisoner')?.[0])+returnHistory(['perf_cost_prisoner','wf_sickness'])],
+  ['incidents',young?'Safety trends':'Monthly incidents',(heat?'<div class="ob">'+heat+'</div>':'')+incidents],
+  ['profile','Site performance',pair(cap,rating||crowd||(showInspect?inspect:''))+pair(timeline,showInspect?'':inspect,'historyGrid')+outcomes],
+  ['evidence','Evidence & sources',dxOverviewLinks(ids)]
+ ])
 }
 function topic(){
  const ids=getIds(),groups=[...new Set(ids.map(id=>M[id].group))].sort();
@@ -5422,6 +5481,7 @@ function stReset(){
 }
 function stJump(){
  const panel=$('strengths');
+ lvReveal(panel);
  if(panel){panel.tabIndex=-1;panel.focus({preventScroll:true});panel.scrollIntoView({block:'start'})}
 }
 function stLabel(id){return stNames[id]||M[id].label.replace(/^Youth · /,'')}
@@ -5922,6 +5982,12 @@ function navURL(includeDetail=true){
  if($('measureBrowser'))p.set('layout',measureMode);
  if(view==='cost'&&costBasis!=='overall')p.set('basis',costBasis);
  if(view==='overview'){
+  if(lvMetric)p.set('focus',lvMetric);
+  if(lvWindow!==lvDefault(lvMetric))p.set('windowFocus',lvWindow);
+  const end=document.querySelector('[data-lv-period]')?.value;
+  if(end!=null&&+end!==last(lvMetric)[0])p.set('focusDate',M[lvMetric].slots[+end][0]);
+  if($('lvReleaseYear')?.selectedIndex>0)p.set('releaseDate',$('lvReleaseYear').value);
+  if(lvSection)p.set('panel',lvSection);
   if(overviewSet!=='core')p.set('set',overviewSet);
   if($('strengths')){
    if(stScope!=='both')p.set('rank',stScope);
@@ -5968,6 +6034,11 @@ function navOptions(p){
  }
  if(view==='overview'){
   stReset();
+  lvMetric=p.get('focus')||'';
+  lvWindow=navRanges.includes(p.get('windowFocus'))?p.get('windowFocus'):lvDefault(lvMetric);
+  lvFocusDate=p.get('focusDate')||'';
+  lvReleaseSite=selected;lvReleaseDate=p.get('releaseDate')||'';
+  lvSection=p.get('panel')||(p.has('set')?'figures':'');
   if(Object.hasOwn(readingSets,p.get('set')))overviewSet=p.get('set');
   if(Object.hasOwn(stScopes,p.get('rank')))stScope=p.get('rank');
   if(Object.hasOwn(stTrendText,p.get('trend'))||['sustained','risk','recovery','priority'].includes(p.get('trend')))stFilter=p.get('trend');
@@ -6041,6 +6112,7 @@ function navRestore(event){
   if(Object.hasOwn(A,site))selected=site;
   go(Object.hasOwn(pages,name)?name:'overview',name==='compare'?cmOpenLink():null,p);
   const section=p.has('strengths')?'strengths':p.get('section');
+  if(view==='overview'&&lvSection&&!section)lvOpen(lvSection,true);
   if(section?.startsWith('jump-'))dxJump(section);
   if(view==='national'&&section?.startsWith('nat-')&&$(section)?.querySelector('details'))click('nationalItem',section.slice(4));
   if(['strengths','measureBrowser','cmMatrix','cmFocus','cmTrajectory'].includes(section)&&$(section)){
@@ -6082,6 +6154,7 @@ function navStart(){
   navRecord(true)
  },true);
  window.addEventListener('change',e=>{
+  if(e.target.matches('[data-lv-period]')){navSection='';navRecord();return}
   const id=e.target.id;
   if(e.target.matches('select[data-custody]')){navSection=e.target.dataset.custody;navRecord();return}
   if(!id||id==='query'||$('dialog').open)return;
@@ -6744,6 +6817,7 @@ function dxIndexSections(){
 function dxJump(key){
  const head=key==='top'?$('main').querySelector('h1'):Array.from($('main').querySelectorAll('h2[data-jump]')).find(h=>h.dataset.jump===key);
  if(!head)return;
+ lvReveal(head);
  navSection=key==='top'?'':key;
  head.tabIndex=-1;head.focus({preventScroll:true});
  if(key==='top')window.scrollTo(0,0);else head.scrollIntoView({block:'start'})
@@ -6757,8 +6831,8 @@ function dxOverviewLinks(ids){
   ['reports','Inspection reports',reports.length,reports.length?'Latest · '+latest(reports,'day'):''],
   ['health','Healthcare services',health.length,'CQC registrations']
  ].filter(r=>r[2]);
- if(links.length<2)return '';
- return `<section class="panel dxEvidence"><div class="between"><h2>Evidence for this site</h2>${btn('go','Find data','FileSearch','textlink','explore')}</div>
+ if(!links.length)return '';
+ return `<section class="panel dxEvidence"><div class="between"><h2>Evidence for this site</h2><div class="row">${btn('go','Site sources','Database','textlink','sources')}${btn('go','Find data','FileSearch','textlink','explore')}</div></div>
  <div>${links.map(([key,title,n,note])=>`<button type="button" data-act="go" data-v="${key}"><strong>${number(n)}</strong><span>${title}<small>${esc(note)}</small></span>${ico('ChevronRight')}</button>`).join('')}</div></section>`
 }
 
@@ -6975,12 +7049,12 @@ function progressPanel(view){
  return frame('What changed the cost per prisoner?',`<div class="prCosts">${cells}</div>`,'Cost per prisoner divides total spending by the average population. Bars show percentage changes from zero on the same scale. Figures use published rounded amounts in cash terms.')
 }
 
-// Operations workspace. The overview is a compact entry point to the existing
-// histories, sources, comparisons and performance assessment.
+// Linked views use published measures and a separate time window from the topic charts.
+let lvMetric='',lvWindow='1Y',lvSection='',lvFocusDate='';
 function obHeader(dark){
- const title=view==='overview'||['national','compare','directory','library'].includes(view)?'':`<div class="crumb"><strong>${esc(pages[view][1])}</strong></div>`;
- const links=[['directory','Establishments'],['compare','Compare sites'],['national','National data'],['library','Sources']];
- const current=view==='compare'||view==='national'?view:['library','sources','freshness'].includes(view)?'library':'directory';
+ const title=['overview','national','compare','directory','library'].includes(view)?'':`<div class="crumb"><strong>${esc(pages[view][1])}</strong></div>`;
+ const links=[['directory','Establishments'],['national','England &amp; Wales'],['library','Data catalogue']];
+ const current=view==='national'?view:['library','sources','freshness'].includes(view)?'library':'directory';
  const menu=links.filter(([k])=>k!=='national'||db.national).map(([k,t])=>btn('go',t,'','obTab'+(current===k?' on':''),k)).join('');
  return `${iconbtn('mobile','Menu','Open menu')}${btn('go','Debriefed','','obLogo','overview','Debriefed overview')}
  <div class="obTabs">${menu}</div>${title}
@@ -6988,32 +7062,48 @@ function obHeader(dark){
  ${btn('find','','Search','obFind','','Find an establishment')}
  ${btn('go','<span>Search data or prisons</span>','FileSearch','dxLaunch','explore','Find measures and evidence')}
  ${btn('find','<kbd>/</kbd>','','obKey','','Find an establishment with /')}</div>
- ${iconbtn('go','Star','Highlights','highlights')}${iconbtn('about','CircleHelp','About the data')}
+ ${iconbtn('go','Star','Highlights','highlights')}<i></i>${iconbtn('about','CircleHelp','About the data')}
  ${iconbtn('theme','Settings2',dark?'Use light theme':'Use dark theme')}
  ${view==='overview'?'':btn('export','<span>Export CSV</span>','Download','btn','','Export this view as CSV')}</div>`
+}
+function lvTopics(){
+ const topicKeys=['overview',...navGroups[1].slice(1).map(item=>item[0]).filter(k=>k!=='reports'),'all'];
+ const active=view==='reports'?'inspections':view;
+ const links=topicKeys.map(k=>`<button type="button" data-act="go" data-v="${k}"${active===k?' aria-current="page"':''}>${k==='all'?ico('Table2'):''}${esc(k==='inspections'?'Inspections':pages[k][1])}</button>`);
+ const reports=active==='inspections'?`<div class="row lvInspection">${btn('go','Inspection scores','ClipboardCheck','btn'+(view==='inspections'?' primary':''),'inspections')}${btn('go','Inspection reports','FileText','btn'+(view==='reports'?' primary':''),'reports')}</div>`:'';
+ return '<nav class="lvTopics" aria-label="Establishment topics">'+links.join('')+'</nav>'+reports
+}
+function lvPlaceNav(){
+ if(view!=='overview'){
+  const title=$('main').querySelector('.titlebar');
+  if(title)title.insertAdjacentHTML('afterend',lvTopics());
+  else $('main').insertAdjacentHTML('afterbegin',lvTopics())
+ }
+ const bar=$('main').querySelector('.lvTopics'),current=bar?.querySelector('[aria-current]');
+ if(current)bar.scrollLeft=current.offsetLeft-(bar.clientWidth-current.offsetWidth)/2
 }
 function obTitle(){
  const site=A[selected],where=site.hmpps_region==='London Group'&&site.country==='England'?'London, England':site.district?[site.district,site.country].filter(Boolean).join(', '):site.kind+' reporting unit';
  const meta=[where,site.operator?sector(site):'',site.cohort?.replace(' & Resettlement',' & resettlement')||''].filter(Boolean);
  return `<div class="between pageTitle"><div><h1><button type="button" data-act="find" title="Change establishment">${esc(full(selected))}${ico('ChevronDown')}</button></h1>
- ${btn('profile',meta.map(esc).join(' &nbsp; / &nbsp; '),'MapPin','meta','','Open site details · '+full(selected))}</div>
- <div class="row"><button type="button" class="row status" data-act="go" data-v="freshness"><i class="dots ${checkLabel().startsWith('Checked')?'mint':''}"></i> ${esc(checkLabel())}</button>
- ${btn('export','Export CSV','Download','btn') }${btn('go','Compare sites','GitCompareArrows','btn fill','compare')}</div></div>`
+ ${btn('profile',meta.map(esc).join('<span class="dot"></span>'),'MapPin','meta','','Open site details · '+full(selected))}</div>
+ <div class="row"><button type="button" class="row status" data-act="go" data-v="freshness"><i class="dots ${checkLabel().startsWith('Checked')?'ok':''}"></i> ${esc(checkLabel())}</button>
+ ${btn('export','Export CSV','Download','btn')}${btn('go','Compare sites','GitCompareArrows','btn fill','compare')}</div></div>`
 }
-function obPlot(key,values,col,width,height,lo,hi,left,top){
+function obPlot(key,values,col,width,height,lo,hi,left,top,breaks){
  const nums=values.filter(num);
  if(nums.length<2)return '';
  lo=lo??Math.min(...nums);hi=hi??Math.max(...nums);
  if(lo===hi){lo-=1;hi+=1}
  const pts=values.map((v,i)=>num(v)?[i*width/(values.length-1)+left,top+height-height*(v-lo)/(hi-lo)]:null);
- let svg=`<defs><linearGradient id="${key}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity="0.32"/><stop offset="1" stop-color="${col}" stop-opacity="0.01"/></linearGradient></defs>`;
+ let svg=`<defs><linearGradient id="${key}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity="0.18"/><stop offset="1" stop-color="${col}" stop-opacity="0.01"/></linearGradient></defs>`;
  let segment=[];
  for(const [i,p] of pts.entries()){
   if(!p)continue;
   segment.push(p);
-  if(pts[i+1])continue;
+  if(pts[i+1]&&!breaks.has(i+1))continue;
   const path='M'+segment.map(pair=>pair.join(',')).join(' L');
-  svg+=`<path d="${path}V${top+height}H${segment[0][0]}Z" fill="url(#${key})"/><path d="${path}" fill="none" stroke="${col}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${p[0]}" cy="${p[1]}" r="4" fill="${col}" stroke="var(--obStroke)" stroke-width="1.6"/>`;
+  svg+=`<path d="${path}V${top+height}H${segment[0][0]}Z" fill="url(#${key})"/><path d="${path}" fill="none" stroke="${col}" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${p[0]}" cy="${p[1]}" r="3.4" fill="${col}" stroke="var(--obStroke)" stroke-width="1.6"/>`;
   segment=[]
  }
  return svg
@@ -7023,84 +7113,9 @@ function obHistory(id,n){
  const start=Math.max(0,end[0]-n+1);
  return Array.from({length:end[0]-start+1},(_,i)=>{
   const t=start+i,r=bySlot.get(t);
-  return [t,r&&comparable(id,r,end)&&num(r[1])?r[1]:null]
+  return [t,num(r?.[1])?r[1]:null]
  })
 }
-function obTiles(young){
- const tiles=[
-  ['population','Users','Population','var(--blue)'],
-  [young?'saf_youth_assault_rate':'saf_assault_rate','Shield','Assault rate','var(--mint)'],
-  ['wf_gap','BriefcaseBusiness','Officer staffing','var(--amber)'],
-  ['wf_sickness','Activity','Sickness','var(--purple)'],
-  ['operational_capacity','BedDouble','Capacity','var(--amber)'],
-  ['occupancy','Users','Occupancy','var(--purple)']
- ].filter(([id])=>currentReturn(id)&&num(last(id)?.[1])).slice(0,4);
- if(!tiles.length)return '';
- return '<div class="tiles">'+tiles.map(([id,icon,name,col])=>{
-  const r=last(id),gap=id==='wf_gap',value=r[1],old=stEarlier(id,r,1).old;
-  const unit=gap?'FTE':id==='wf_sickness'?'days':id.includes('assault_rate')?young?'/ 100':'/ 1,000':id==='operational_capacity'?'places':id==='occupancy'?'%':'';
-  const diff=old?+(value-old[1]).toFixed(2):null;
-  const msg=gap?(value<0?'Below plan':value>0?'Above plan':'On plan'):!old?'No yearly comparison':diff===0?'No yearly change':number(Math.abs(diff),2)+(id==='wf_sickness'?' days':id==='occupancy'?' pp':'')+' in a year';
-  const arrow=gap?'CircleAlert':!diff?'Minus':diff<0?'ArrowDownRight':'ArrowUpRight';
-  const display=(value<0?'−':gap&&value>0?'+':'')+number(Math.abs(value),2);
-  const values=obHistory(id,gap?12:young&&id.includes('youth')?5:13).map(q=>q[1]);
-  return `<button type="button" class="card tile" data-act="detail" data-v="${id}" style="--color:${col}" title="${esc(M[id].label)} · History and source">
-   <span class="row top">${ico(icon)} ${name}<span class="push">${labelPeriod(id,r)}</span></span>
-   <strong>${display} <small>${unit}</small></strong><span class="sm">${ico(arrow)} ${diff&&!gap?'<span class="obSr">'+(diff<0?'Down':'Up')+'</span>':''}${msg}</span>
-   <svg class="trend" aria-hidden="true" viewBox="0 0 108 52" width="108" height="52">${obPlot('spark'+id,values,col,100,40,undefined,undefined,1,5)}</svg></button>`
- }).join('')+'</div>'
-}
-
-function obChart(young,items){
- const id=young?'saf_youth_assault_rate':'saf_assault_rate',item=items.find(x=>x.id===id);
- if(!currentReturn(id)||!num(last(id)?.[1]))return '';
- const series=obHistory(id,range==='All'?M[id].slots.length:(young?4:12)*parseInt(range));
- const values=series.map(q=>q[1]),nums=values.filter(num);
- if(nums.length<2)return `<section class="card obGraph"><div class="between"><h2>Assault rate</h2>${segment(range)}</div><p>Too few returns for a trend in this window.</p>${btn('detail','View the full history','History','btn',id)}</section>`;
- const refs=[['Peers',item?.peer.value,'var(--amber)'],['National',item?.national.value,'var(--obNational)']].filter(q=>num(q[1]));
- const all=nums.concat(refs.map(q=>q[1])),low=Math.min(...all),high=Math.max(...all);
- const raw=Math.max(1,(high-low)/4),pow=10**Math.floor(Math.log10(raw)),step=[1,1.5,2,2.5,3,4,5,10].map(n=>n*pow).find(n=>n>=raw)||raw;
- const lo=Math.floor(low/step)*step,hi=Math.max(lo+step,Math.ceil(high/step)*step);
- const y=n=>12+155*(hi-n)/(hi-lo);
- const ticks=Array.from({length:Math.round((hi-lo)/step)+1},(_,i)=>hi-step*i);
- const xs=[...new Set(Array.from({length:Math.min(7,series.length)},(_,i)=>Math.min(series.length-1,Math.round(series.length*i/Math.min(6,series.length-1)))))];
- const title='Assaults per '+(young?'100 young people':'1,000 prisoners');
- const short=s=>s.replace(/(19|20)(\d{2})$/,'$2'),end=values.at(-1);
- const axis=xs.map((idx,i)=>`<text class="obTick${i}" x="${i===xs.length-1?774:42+731*idx/(series.length-1)}" y="193" text-anchor="${i===0?'start':i===xs.length-1?'end':'middle'}">${short(period(id,series[idx]))}</text>`).join('');
- return `<section class="card obGraph"><div class="between"><h2>${btn('detail',title,'','',id)}</h2><div class="tabs">${['1Y','3Y','5Y','All'].map(t=>`<button type="button" data-act="range" data-v="${t}" aria-pressed="${t===range}" class="${range===t?'active':''}">${t}</button>`).join('')}</div></div>
- <div class="row legend"><span><i></i>${esc(A[selected].name)} · rolling year</span>
- ${refs.map(([name,v,c])=>`<span><i style="border-top:2px dashed ${c}"></i>${name} ${number(v,2)}</span>`).join('')}
- ${refs.length?`<span class="push muted">Benchmarks at ${period(id,last(id))}</span>`:''}</div>
- <div class="obHistory" tabindex="0" role="slider" aria-label="${title} · use arrow keys to explore dates" aria-valuemin="0" aria-valuemax="${series.length-1}" aria-valuenow="${series.length-1}" aria-valuetext="${labelPeriod(id,last(id))} · ${number(end,2)}" data-series="${id}" data-start="${series[0][0]}">
- <svg class="lineplot" viewBox="0 0 790 203" preserveAspectRatio="none" aria-hidden="true" font-size="13" fill="var(--muted)">
- ${ticks.map(n=>`<path d="M42 ${y(n)}H773" stroke="var(--hair)"/><text x="0" y="${y(n)+4}">${number(n,2)}</text>`).join('')}${axis}
- ${refs.map(([,v,c])=>`<path d="M42 ${y(v)}H773" stroke="${c}" stroke-width="1.4" stroke-dasharray="6 5"/>`).join('')}
- ${obPlot('obMain',values,'var(--mint)',731,155,lo,hi,42,12)}
- <circle cx="773" cy="${y(end)}" r="9" fill="var(--obGlow)"/><text text-anchor="end" x="776" y="${y(end)<44?y(end)+21:y(end)-16}" font-weight="600" fill="var(--mint)">${number(end,2)}</text></svg>
- <output hidden></output></div></section>`
-}
-function obCursor(el,index){
- const id=el.dataset.series,max=+el.getAttribute('aria-valuemax'),n=Math.max(0,Math.min(max,Math.round(index)));
- const t=+el.dataset.start+n,r=rows(id).find(q=>q[0]===t)||[t,null],out=el.querySelector('output');
- const text=labelPeriod(id,r)+' · '+(num(r[1])?number(r[1],2):'No return');
- el.setAttribute('aria-valuenow',n);el.setAttribute('aria-valuetext',text);
- out.hidden=false;out.textContent=text;
- out.style.left=(42+731*n/max)/790*100+'%';
- out.style.transform='translateX(-'+n/max*100+'%)'
-}
-document.addEventListener('pointermove',e=>{
- const el=e.target.closest('.obHistory');if(!el)return;
- const b=el.getBoundingClientRect();obCursor(el,((e.clientX-b.left)/b.width*790-42)/731*+el.getAttribute('aria-valuemax'))
-});
-for(const event of ['focusout','pointerout'])document.addEventListener(event,e=>{
- const el=e.target.closest('.obHistory');if(el&&!el.contains(e.relatedTarget))el.querySelector('output').hidden=true
-});
-document.addEventListener('keydown',e=>{
- const el=e.target.closest('.obHistory');if(!el)return;
- const i=+el.getAttribute('aria-valuenow'),n=({ArrowLeft:i-1,ArrowDown:i-1,ArrowUp:i+1,ArrowRight:i+1,Home:0,End:+el.getAttribute('aria-valuemax')})[e.key];
- if(num(n)){e.preventDefault();obCursor(el,n)}
- if(e.key==='Escape')el.querySelector('output').hidden=true
-});
 function obHeat(){
  const metrics=[['saf_assaults_month','All assaults'],['saf_staff_month','On staff'],['saf_prisoner_month','Between prisoners'],['saf_harm_month','Self-harm']];
  const id=metrics[0][0],slots=M[id].slots.slice(-12);
@@ -7111,69 +7126,415 @@ function obHeat(){
   return `<div>${name}</div>`+values.map((v,i)=>{
    const light=num(v)?19+33*(v-min)/(max-min||1):0;
    const text=num(v)?number(v):'—',label=name+' · '+slots[i][1]+' · '+(num(v)?text:symbolLabel(key,v)||'No return');
-   return `<button type="button" class="cell" data-act="detail" data-v="${key}" aria-label="${esc(label)}" title="${esc(label)}" style="${light?'background:hsl(205 61% '+light+'%)':''}">${text}</button>`
+   return `<button type="button" class="cell" data-act="detail" data-v="${key}" aria-label="${esc(label)}" title="${esc(label)}" style="${light?'background:hsl(210 31% '+light+'%)':''}">${text}</button>`
   }).join('')
  }).join('');
  return `<section class="card obHeat"><div class="between"><h2>Monthly incidents</h2>${btn('obCalendar',esc(slots[0][1])+' – '+esc(slots.at(-1)[1])+' '+ico('ChevronDown'),'CalendarDays','sm muted row','','Explore monthly safety incidents')}</div>
  <div class="obHeatScroll"><div class="heat"><div></div>${slots.map(s=>'<div class="mo">'+esc(s[1].split(' ')[0])+'</div>').join('')}${band}</div></div>
- <div class="between legendend"><span>Colours compare months within each row. Assault categories overlap.${band.includes('>—<')?' A dash means missing or withheld.':''}</span><span class="scale">Fewer &nbsp; ${[19,28,37,46,52].map(v=>`<i style="background:hsl(205 61% ${v}%)"></i>`).join(' ')} &nbsp; More</span></div></section>`
+ <div class="between legendend"><span>Colours compare months within each row. Assault categories overlap.${band.includes('>—<')?' A dash means missing or withheld.':''}</span><span class="scale">Fewer &nbsp; ${[19,28,37,46,52].map(v=>`<i style="background:hsl(210 31% ${v}%)"></i>`).join(' ')} &nbsp; More</span></div></section>`
 }
 
-function obBench(items,young){
- const names=young?{saf_youth_assault_rate:'Assault rate',saf_youth_staff_rate:'On staff',saf_youth_peer_rate:'On peers',saf_youth_harm_rate:'Self-harm rate'}:
- {saf_crowding:'Crowding',saf_assault_rate:'Assault rate',perf_harm:'Self-harm rate',wf_sickness:'Sickness days'};
- const shortlist=Object.keys(names).map(id=>items.find(x=>x.id===id)).filter(Boolean);
- const lines=[...shortlist,...items.filter(x=>!shortlist.includes(x))].slice(0,4);
- return `<section class="card"><div class="between"><h2>Benchmark check</h2>${iconbtn('obGroup','ArrowUpRight','See all benchmarks','all')}</div><div class="muted sm space">Latest results against the same reporting period</div>
- <div class="bench head"><div>Measure</div><div>Site</div><div>Peers</div><div>National</div></div>
- ${lines.map(x=>{
-  const {id,side,peer,national,value}=x;
-  const tone=({strength:'mint',mixed:'amber',improve:'pink',partial:'muted'})[side];
-  const amount=v=>num(v)?number(v,2)+(M[id].unit==='%'?'%':''):'—';
-  const label=stLabel(id)+' · '+readable(labelPeriod(id,x.row))+' · '+stLabels[side]+' · Site '+fmt(id,value)+' · Peers '+amount(peer.value)+' · National '+amount(national.value);
-  return `<button type="button" class="bench" data-act="dxMetric" data-v="${id}" title="${esc(label)}" aria-label="${esc(label)}"><div>${esc(names[id]||stLabel(id))}</div><b style="color:var(--${tone})">${amount(value)}</b><span>${amount(peer.value)}</span><span>${amount(national.value)}</span></button>`
- }).join('')}
- <div class="tagline"><span><i class="dots mint"></i>Better than both</span><span><i class="dots" style="color:var(--amber)"></i>Mixed</span><span><i class="dots" style="color:var(--pink)"></i>Worse than both</span></div></section>`
+function lvTiles(young){
+ const show=id=>currentReturn(id)&&num(last(id)?.[1]);
+ const staff=show('wf_adjusted')?'wf_adjusted':'wf_gap';
+ return [
+  ['population','Users','Population',''],
+  [young?'saf_youth_assault_rate':'saf_assault_rate','ShieldCheck','Assault rate',young?'/ 100':'/ 1,000'],
+  [staff,'BriefcaseBusiness',staff==='wf_gap'?'Staffing gap':'Officer staffing','FTE'],
+  ...young?[]:[['saf_crowding','BedDouble','Crowding','%']],
+  ['wf_sickness','Activity','Sickness','days'],
+  ['operational_capacity','BedDouble','Capacity','places'],
+  ['occupancy','Users','Occupancy','%']
+ ].filter(([id])=>show(id)).slice(0,5)
 }
-function obTrajectory(items){
- const matches=k=>items.filter(x=>stQuadrant(x)===k);
- const list=['priority','recovery','sustained','risk'].sort((a,b)=>Number(!!matches(b).length)-Number(!!matches(a).length));
- const lastKey=list.pop(),n=matches(lastKey).length;
- const short={saf_crowding:'Crowding',perf_housed:'First-night housing'};
- const cards=list.map(key=>{
-  const rows=matches(key),count=rows.length;
-  const text=rows.slice(0,2).map(({id},i)=>{
-   const word=short[id]||stLabel(id);return i?word[0].toLowerCase()+word.slice(1):word
-  }).join(', ')+(count>2?' and '+(count-2)+' more':'');
-  const label=key==='sustained'&&count===1?'Sustained strength':ctBands[key][0];
-  return `<button type="button" data-act="obGroup" data-v="${key}" class="trendrow ${key}"><span class="box">${count}</span><span><b>${label}</b><span class="sm">${esc(text||'No measures in this group')}</span></span>${ico('ChevronRight')}</button>`
- }).join('');
- return `<section class="card obTraj"><div class="between"><h2>Performance trajectory</h2>
- <label class="obYears">${stYears} year${stYears===1?'':'s'} ${ico('ChevronDown')}<select id="obYears" aria-label="Trajectory period">${options([[1,'1 year'],[3,'3 years']],stYears)}</select></label></div>
- ${cards}<div class="between more">${btn('obGroup',n+' '+ctBands[lastKey][0].toLowerCase(),'','muted',lastKey)}
- <button type="button" class="mint" data-act="obGroup" data-v="all">See all ${items.length} measures ${ico('ArrowRight')}</button></div></section>`
+function lvTile([id,icon,name,unit]){
+ const r=last(id),value=r[1],old=stEarlier(id,r,1).old;
+ const diff=old?+(value-old[1]).toFixed(2):null;
+ const staffed=['wf_adjusted','wf_gap'].includes(id),gap=staffed&&last('wf_gap');
+ const plan=gap&&num(gap[1])&&slot('wf_gap',gap)[0]===slot(id,r)[0];
+ const pct=unit==='%';
+ const msg=plan?(gap[1]===0?'On plan':number(Math.abs(gap[1]),2)+(gap[1]<0?' below plan':' above plan')):
+ !old?'No yearly comparison':diff===0?'No yearly change':number(Math.abs(diff),2)+(id==='wf_sickness'?' days':pct?' pp':'')+' in a year';
+ const arrow=plan?(gap[1]<0?'CircleAlert':'CircleCheck'):!diff?'Minus':diff<0?'ArrowDownRight':'ArrowUpRight';
+ const warn=plan?gap[1]<0:id==='saf_crowding'&&diff>0;
+ const display=(value<0?'−':id==='wf_gap'&&value>0?'+':'')+number(Math.abs(value),2)+(pct?'%':'');
+ const history=obHistory(id,13),values=history.map(q=>q[1]),breaks=new Set();
+ // Leave a visible gap between periods that use different reporting definitions.
+ history.forEach((r,i)=>{if(i&&!comparable(id,history[i-1],r))breaks.add(i)});
+ return `<button type="button" class="tile${warn?' warn':''}" data-act="lvMetric" data-v="${id}" aria-controls="lvDetail" aria-pressed="${id===lvMetric}" title="${esc(M[id].label)} · Show trend and breakdown">
+  <span class="row top">${ico(icon)} ${name}<span class="push">${labelPeriod(id,r)}</span></span>
+  <strong>${display}${unit&&!pct?' <small>'+unit+'</small>':''}</strong><span class="sm">${ico(arrow)} ${diff&&!plan?'<span class="obSr">'+(diff<0?'Down':'Up')+'</span>':''}${msg}</span>
+  <svg class="trend" aria-hidden="true" viewBox="0 0 76 40" width="76" height="40">${obPlot('spark'+id,values,'var(--tone)',65,30,undefined,undefined,5,5,breaks)}</svg></button>`
+}
+function lvDefault(id){
+ return id==='saf_crowding'?'5Y':id==='population'||id==='operational_capacity'||id==='occupancy'?'1Y':'3Y'
 }
 function obPanels(){
- const young=A[selected].cohort==='Children',items=stResults(selected,'both',stYears);
- const left=obChart(young,items)+(young?'':obHeat());
- const right=items.length?obBench(items,young)+obTrajectory(items):'';
- return obTiles(young)+(left||right?`<div class="cols">${left?'<div class="left">'+left+'</div>':''}${right?'<div class="right">'+right+'</div>':''}</div>`:'')
-}
-function obOverview(){
- return `<div class="ob">${obTitle()}${freshnessWarning()}${jointNote()}${A[selected].kind==='Current'?'<div id="obPanels">'+obPanels()+'</div>':''}</div>
- <div class="between obJump"><div class="row">${btn('profile','Site details','Info','btn')}${btn('stJump','Strengths','ArrowDown','btn')}${btn('go','All measures','Table2','btn','all')}</div><strong>Overview</strong></div>`
+ const young=A[selected].cohort==='Children',items=stResults(selected,'both',stYears),tiles=lvTiles(young);
+ if(!tiles.some(([key])=>key===lvMetric)){
+  lvMetric=tiles[0]?.[0]||'';lvWindow=lvDefault(lvMetric)
+ }
+ const panels=tiles.length?`<div class="tiles" style="--tiles:${tiles.length}" role="group" aria-label="Select a headline to update the chart">${tiles.map(lvTile).join('')}</div>
+ <div id="lvDetail" aria-live="polite">${lvFocus(lvMetric,lvWindow,items)}</div>`:'';
+ return panels+lvResults(items)
 }
 function obRefresh(){
  if($('obPanels'))$('obPanels').innerHTML=obPanels()
+}
+function lvChange(act,v){
+ const strip=$('obPanels');
+ if(!strip||!strip.querySelector('[data-act="'+act+'"][data-v="'+CSS.escape(v)+'"]'))return;
+ if(act==='lvMetric'){
+  if(lvMetric===v)return;
+  lvMetric=v;lvWindow=lvDefault(v);lvFocusDate='';
+  for(const b of strip.querySelectorAll('.tile'))b.setAttribute('aria-pressed',String(b.dataset.v===lvMetric))
+ }else lvWindow=v;
+ navSection='';
+ $('lvDetail').innerHTML=lvFocus(lvMetric,lvWindow,stResults(selected,'both',stYears));
+ if(act==='lvRange')strip.querySelector('[data-act=lvRange][aria-pressed=true]')?.focus({preventScroll:true})
+}
+function obOverview(){
+ return `<div class="ob">${obTitle()}${lvTopics()}${freshnessWarning()}${jointNote()}${A[selected].kind==='Current'?'<div id="obPanels">'+obPanels()+'</div>':''}</div>`
 }
 function obGroup(key){
  stScope='both';stFilter=key;stExpanded=false;
  stRefresh('#stScope');stJump();navSection='strengths'
 }
+
+// Keep the existing deep links and reports. Only one supporting section is open at a time.
+function lvMore(groups){
+ const present=groups.filter(([, ,html])=>html);
+ if(!present.length)return '';
+ if(!present.some(([key])=>key===lvSection))lvSection='';
+ if(!lvSection&&(A[selected].kind!=='Current'||!lvMetric))lvSection=present.find(([key])=>key==='figures')?.[0]||present[0][0];
+ const links=present.map(([key,name])=>`<button type="button" data-act="lvSection" data-v="${key}" aria-expanded="${key===lvSection}" aria-controls="lv-${key}">${esc(name)}${ico('ChevronDown')}</button>`).join('');
+ return `<div class="between obJump"><div class="row">${links}</div><strong>Overview</strong></div>`+
+ present.map(([key,name,html])=>`<div class="lvExtra" id="lv-${key}" aria-label="${esc(name)}" role="region"${key===lvSection?'':' hidden'}>${html}</div>`).join('')
+}
+function lvOpen(section,scroll=false){
+ const area=$('lv-'+section);
+ lvSection=area?section:'';
+ for(const el of document.querySelectorAll('.lvExtra'))el.hidden=el!==area;
+ for(const el of document.querySelectorAll('.obJump [data-act=lvSection]'))el.setAttribute('aria-expanded',String(el.dataset.v===lvSection));
+ if(area){
+  redraw();
+  if(scroll)document.querySelector('.obJump').scrollIntoView({block:'start'})
+ }
+}
+function lvReveal(el){
+ const panel=el?.closest('.lvExtra');
+ if(panel?.hidden)lvOpen(panel.id.slice(3))
+}
+
+// The active headline sets the series. The end date changes only this panel.
+// Companion figures must come from the same period and source as the headline.
+const lvFocusSpecs={
+ population:['Population and operational capacity','Population','Capacity breakdown','population',1,'operational_capacity','Operational capacity'],
+ operational_capacity:['Operational capacity','Operational capacity','Capacity breakdown','population',1,'population','Population'],
+ occupancy:['Occupancy','Occupancy','Capacity breakdown','population',1],
+ saf_assault_rate:['Assaults per 1,000 prisoners','Rolling year','Assault rate','safety',1],
+ saf_youth_assault_rate:['Assaults per 100 young people','Rolling year','Youth assault rate','safety',3],
+ wf_adjusted:['Officer staffing and target','Adjusted FTE','Staffing against plan','workforce',3,'wf_target','Target FTE'],
+ wf_gap:['Officers above or below plan','FTE gap','Staffing against plan','workforce',3],
+ saf_crowding:['Prisoners in crowded cells','Share of prisoners','Annual cell sharing','population',12],
+ wf_sickness:['Sickness days per staff member','Rolling year','Working days lost','workforce',3]
+};
+function lvLinkedValue(id,stamp){
+ const r=rows(id).findLast(q=>{
+  const s=slot(id,q);
+  return s[0]===stamp[0]&&s[1]===stamp[1]&&s[2]===stamp[2]
+ });
+ return num(r?.[1])?r[1]:null
+}
+function lvFocusSeries(id,end,rangeKey){
+ const [,,,,step,other]=lvFocusSpecs[id];
+ const to=stMonth(slot(id,end)[0]),data=rows(id).filter(r=>r[0]<=end[0]);
+ const start=stMonth(slot(id,data[0])[0]);
+ const from=rangeKey==='All'?start:Math.max(start,to-parseInt(rangeKey)*12+(step===12?0:step));
+ const byMonth=new Map(data.map(r=>[stMonth(slot(id,r)[0]),r]));
+ const result=[];
+ for(let m=to;m>=from;m-=step){
+  const r=byMonth.get(m),s=r?slot(id,r):null;
+  const label=s?s[1]:new Date(Date.UTC(Math.floor(m/12),m%12-1,1)).toLocaleDateString('en-GB',{month:'short',year:'numeric',timeZone:'UTC'});
+  const old=step===12&&r&&stEarlier(id,r,1);
+  result.unshift({label,v:num(r?.[1])?r[1]:null,other:other&&s?lvLinkedValue(other,s):null,
+   split:!!old&&!old.old&&['Method changed','Reporting unit changed'].includes(old.reason)})
+ }
+ return result
+}
+function lvFocusChart(id,end,rangeKey,refs){
+ const [title,name,,,step,,otherName]=lvFocusSpecs[id];
+ const data=lvFocusSeries(id,end,rangeKey),n=data.length;
+ const second=otherName&&data.some(p=>num(p.other));
+ const vals=[...data.flatMap(p=>[p.v,p.other]),...refs.map(r=>r.value)].filter(num);
+ const low=Math.min(...vals),high=Math.max(...vals);
+ const raw=high===low?Math.max(1,Math.abs(high)/10):(high-low)/4,base=10**Math.floor(Math.log10(raw));
+ const interval=[1,1.5,2,2.5,3,5,10].map(t=>t*base).find(t=>t>=raw)||raw;
+ const floor=Math.floor(low/interval)*interval,ceil=Math.max(floor+interval,Math.ceil(high/interval)*interval);
+ const x=i=>n===1?50:100*i/(n-1),y=v=>100*(ceil-v)/(ceil-floor);
+ const unit=M[id].unit==='%'?'%':'',show=v=>num(v)?number(v,2)+unit:'No return';
+ const ticks=Array.from({length:Math.round((ceil-floor)/interval)+1},(_,i)=>ceil-i*interval);
+ const indexes=n<7?data.map((_,i)=>i):Array.from({length:7},(_,i)=>Math.min(n-1,Math.round(n*i/6)));
+ if(indexes.length>3&&indexes.at(-2)>(n-1)*.86)indexes.splice(-2,1);
+ const dates=indexes.map((idx,i)=>{
+  const short=data[idx].label.replace(/(19|20)(\d{2})$/,'$2');
+  const edge=n===1?'':!i?'lvFirst':i===indexes.length-1?'lvLast':'lvInner';
+  return `<span class="lvX ${edge}" style="left:${x(idx)}%">${esc(short)}</span>`
+ }).join('');
+ // Break paths at missing observations and changes in definitions. Isolated
+ // figures still have a marker, even when no line can be drawn.
+ function paths(key){
+  let run=[],out='';
+  data.forEach((p,i)=>{
+   if(!num(p[key]))return;
+   run.push([x(i),y(p[key])]);
+   if(num(data[i+1]?.[key])&&!data[i+1].split)return;
+   const d='M'+run.join(' L');
+   if(key==='v')out+=`<path d="${d} V100 H${run[0][0]} Z" fill="url(#lvArea)"/>`;
+   out+=`<path class="${key==='v'?'lvCurve':'lvGuide'}" d="${d}"/>`;
+   run=[]
+  });
+  return out
+ }
+ const rolling=name==='Rolling year',frequency=step===12?'Annual':step===3?'Quarterly':'Monthly';
+ const text=data.map(p=>(rolling?'Year to ':'')+p.label+' · '+name+' '+show(p.v)+(second?' · '+otherName+' '+show(p.other):''));
+ const lastY=y(end[1]),below=lastY>65&&lastY<90||lastY<12;
+ const buttons=['1Y','3Y','5Y','All'].map(key=>`<button type="button" data-act="lvRange" data-v="${key}" aria-pressed="${rangeKey===key}">${key}</button>`).join('');
+ const broken=data.some((v,i)=>i&&v.split);
+ const key=broken?'Method or reporting unit changed':frequency+' figures';
+ const datesText=esc((n>1?data[0].label+' – ':'')+data.at(-1).label);
+ return `<div class="lvTrend">
+ <div class="lvHead"><h2>${btn('detail',title,'','',id,'View history and source for '+M[id].label)}</h2><div class="lvRanges" role="group" aria-label="Chart range">${buttons}</div></div>
+ <div class="lvLegend"><span><i></i>${name}</span>${second?'<span><i class="lvRef0"></i>'+otherName+'</span>':''}
+ ${refs.map(({name,value},i)=>`<span><i class="lvRef${i}"></i>${name} ${show(value)}</span>`).join('')}
+ <span class="lvStamp">${refs.length?'Benchmarks at '+period(id,end):key+' &nbsp; · &nbsp; '+datesText}</span></div>
+ <div class="lvHistory" role="slider" tabindex="0" aria-label="${title} · use arrow keys to explore dates" aria-valuemin="0" aria-valuemax="${n-1}" aria-valuenow="${n-1}" aria-valuetext="${esc(text.at(-1))}" data-tips="${esc(JSON.stringify(text))}">
+ <div class="lvPlot" aria-hidden="true">
+ ${ticks.map(v=>`<div class="lvTick" style="top:${y(v)}%"><span>${number(+v.toFixed(4),3)}${unit}</span></div>`).join('')}
+ <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+ <defs><linearGradient id="lvArea" x2="0" y2="1"><stop stop-color="var(--lvTeal)" stop-opacity=".24"/><stop offset="1" stop-color="var(--lvTeal)" stop-opacity=".02"/></linearGradient></defs>
+ ${refs.map(({value},i)=>`<path class="lvGuide lvRef${i}" d="M0 ${y(value)}H100"/>`).join('')}
+ ${second?paths('other'):''}${paths('v')}</svg>
+ ${data.map((p,i)=>num(p.v)&&(n<=16||i===n-1||(!num(data[i-1]?.v)||p.split)&&(!num(data[i+1]?.v)||data[i+1]?.split))?`<i class="lvPin" style="left:${x(i)}%;top:${y(p.v)}%"></i>`:'').join('')}
+ <b class="lvEnd" style="left:${x(n-1)}%;top:${lastY}%;margin-top:${below?13:-24}px">${show(end[1])}</b>${dates}<output hidden></output></div></div></div>`
+}
+function lvBreakdown(id,end,refs){
+ const [,,heading,topic]=lvFocusSpecs[id],stamp=slot(id,end),now=k=>lvLinkedValue(k,stamp);
+ const old=stEarlier(id,end,1).old,then=k=>old?lvLinkedValue(k,slot(id,old)):null;
+ const v=end[1],show=n=>num(n)?number(n,2):'—';
+ const drop=old?+(v-old[1]).toFixed(2):null;
+ const yearly=!old?'No comparable figure a year earlier.':!drop?'Unchanged from a year ago.':
+  `${number(Math.abs(drop),2)}${M[id].unit==='%'?' percentage points':id.startsWith('wf_')?' '+M[id].unit:''} ${drop>0?'higher':'lower'} than a year ago.`;
+ let big=fmt(id,v,true),unit='',suffix='',note=yearly,parts=[],keys=[];
+ if(['population','operational_capacity','occupancy'].includes(id)){
+  const p=now('population'),cap=now('operational_capacity'),free=now('in_use_cna');
+  if(num(p)&&cap>0){
+   big=(100*p/cap).toFixed(1)+'%';unit='occupied';suffix=show(p)+' <small>of</small> '+show(cap)+' places';
+   const headroom=cap-p;
+   if(num(free)&&free>=0&&free<=cap&&free<=p){
+    keys=[['Uncrowded places',free,'in_use_cna'],['Above that level',p-free,'above'],[headroom>=0?'Places left':'Over capacity',Math.abs(headroom),'operational_capacity']];
+    if(headroom>=0)parts=[free,p-free,headroom]
+   }else{
+    keys=[['Population',p,'population'],['Uncrowded places',free,'in_use_cna'],[headroom>=0?'Places left':'Over capacity',Math.abs(headroom),'operational_capacity']];
+    if(headroom>=0)parts=[p,0,headroom]
+   }
+   const prev=then('population'),before=then('in_use_cna');
+   if(num(prev)){
+    const change=p-prev;
+    note=change?`The prison held <b>${number(Math.abs(change))} ${change>0?'more':'fewer'} ${Math.abs(change)===1?'person':'people'}</b> than a year ago.`:'The population was unchanged from a year ago.';
+    if(num(free)&&num(before)&&p>free&&prev>before){
+     const shift=change-(free-before),places=Math.abs(free-before);
+     if(shift)note+=` The gap above uncrowded capacity ${shift>0?'widened':'narrowed'} by <b>${number(Math.abs(shift))}</b>${places?' as '+number(places)+(places===1?' place':' places')+(free>before?' came into use':' went out of use'):''}.`
+    }else if(num(free))note+=' Uncrowded capacity is the number of places available without sharing beyond the designed cell occupancy.'
+   }else note='The population and operational capacity refer to the same monthly snapshot.'
+  }else keys=[['Population',p,'population'],['Capacity',cap,'operational_capacity'],['Uncrowded places',free,'in_use_cna']]
+ }else if(id==='wf_adjusted'||id==='wf_gap'){
+  const staff=now('wf_adjusted'),target=now('wf_target'),gap=now('wf_gap');
+  unit='FTE';
+  if(num(staff)&&target>0){
+   big=(100*staff/target).toFixed(1)+'%';unit='of plan';
+   suffix=show(staff)+' <small>of</small> '+show(target)+' FTE';
+   parts=[staff,Math.max(target-staff,0)]
+  }
+  keys=[['Adjusted FTE',staff,'wf_adjusted'],['Planned FTE',target,'wf_target'],['Published gap',gap,'wf_gap']];
+  note='The published gap uses unrounded figures. The plan describes the target regime and does not set a minimum safe staffing level.'
+ }else if(id==='saf_crowding'){
+  const avg=now('saf_average_population'),crowded=now('saf_crowded');
+  unit='in crowded cells';parts=[v,100-v];
+  keys=[['Average population',avg,'saf_average_population'],['In crowded cells',crowded,'saf_crowded'],['Sharing single cells',now('saf_double_crowded'),'saf_double_crowded']];
+  note=yearly+' The counts are annual averages. People sharing single cells are included in the wider crowding figure.'
+ }else if(id==='wf_sickness'){
+  unit='days per staff member';
+  keys=[['Total days lost',now('wf_lost'),'wf_lost'],['Average staff FTE',now('wf_average_staff'),'wf_average_staff'],['Days a year ago',old?.[1],id]];
+  note=yearly+' Figures cover working days lost over 12 months, divided by average staff in post.'
+ }else{
+  unit=id==='saf_youth_assault_rate'?'per 100 young people':'per 1,000 prisoners';
+  keys=[['A year ago',old?.[1],id],['Peer mean',refs.find(x=>x.name==='Peers')?.value],['National mean',refs.find(x=>x.name==='National')?.value]];
+  note=yearly+' Each rate covers 12 months. Lower rates mean fewer recorded assaults relative to population.'
+ }
+ const bar=parts.length&&parts.every(p=>p>=0)?`<div class="lvBar" aria-hidden="true">${parts.map((p,i)=>p?`<i style="flex:${p};background:var(--lvPart${i})"></i>`:'').join('')}</div>`:'';
+ const metrics=keys.map(([name,value,key],i)=>{
+  const line=`<span>${bar&&parts.length===3?`<i style="background:var(--lvPart${i})"></i>`:''}${name}</span><b>${show(value)}</b>`;
+  return key&&num(value)?btn('detail',line,'','',key,M[key].label+' · View full history'):'<div>'+line+'</div>'
+ }).join('');
+ const periods=rows(id).filter(r=>num(r[1])).reverse().map(r=>[String(r[0]),readable(labelPeriod(id,r))]);
+ const selector=periods.length>1?`<label class="lvDate">${labelPeriod(id,end)} ${ico('ChevronDown')}<select aria-label="End period for ${esc(heading)}" data-lv-period>${options(periods,String(end[0]))}</select></label>`:labelPeriod(id,end);
+ return `<div class="lvBreakdown"><div class="lvHead"><h2>${heading}</h2>${selector}</div>
+ <div class="lvBig"><strong>${big}</strong><span>${unit}</span><b>${suffix}</b></div>${bar}
+ <div class="lvKeys">${metrics}</div><p>${note}</p>
+ ${btn('go','View all '+pages[topic][1].toLowerCase().replace(' & ',' and ')+' measures '+ico('ArrowRight'),'','lvLink',topic)}</div>`
+}
+function lvFocus(id,windowKey,items=[],periodIndex){
+ if(!Object.hasOwn(lvFocusSpecs,id)||!num(last(id)?.[1]))return '';
+ if(periodIndex==null&&lvFocusDate)periodIndex=M[id].slots.findIndex(s=>s[0]===lvFocusDate);
+ const end=rows(id).find(r=>r[0]===periodIndex&&num(r[1]))||last(id);
+ lvFocusDate=end[0]===last(id)[0]?'':slot(id,end)[0];
+ let refs=[];
+ if((id.endsWith('assault_rate')||id==='wf_sickness')&&A[selected].kind==='Current'){
+  const found=items.find(x=>x.id===id&&x.t===end[0]);
+  if(!found)cmSetup();
+  const stats=found||cmPeriod(id,end[0],[selected]);
+  refs=[{name:'Peers',value:(found||stats.records[0]).peer.value},{name:'National',value:stats.national.value}].filter(r=>num(r.value))
+ }
+ return `<section class="lvFocus" data-site="${esc(selected)}" data-metric="${id}" data-window="${windowKey}" data-period="${end[0]}" aria-label="Selected measure">
+ ${lvFocusChart(id,end,windowKey,refs)}${lvBreakdown(id,end,refs)}</section>`
+}
 document.addEventListener('change',e=>{
- if(e.target.id!=='obYears')return;
- stYears=+e.target.value;stFilter='all';stExpanded=false;
- stRefresh('#stYears');obRefresh();$('obYears').focus({preventScroll:true})
+ if(!e.target.matches('[data-lv-period]'))return;
+ const panel=e.target.closest('.lvFocus');
+ panel.outerHTML=lvFocus(panel.dataset.metric,panel.dataset.window,[],+e.target.value);
+ document.querySelector('[data-lv-period]')?.focus({preventScroll:true})
+});
+function lvChartCursor(chart,index){
+ const count=+chart.getAttribute('aria-valuemax'),i=Math.max(0,Math.min(count,Math.round(index)));
+ const label=JSON.parse(chart.dataset.tips)[i],pos=count?100*i/count:50;
+ const out=chart.querySelector('output');
+ chart.setAttribute('aria-valuenow',i);chart.setAttribute('aria-valuetext',label);
+ out.textContent=label;out.hidden=false;out.style.left=pos+'%';out.style.transform='translateX(-'+pos+'%)'
+}
+document.addEventListener('pointermove',e=>{
+ const chart=e.target.closest('.lvHistory');if(!chart)return;
+ const box=chart.querySelector('.lvPlot').getBoundingClientRect();
+ lvChartCursor(chart,(e.clientX-box.left)/box.width*+chart.getAttribute('aria-valuemax'))
+});
+for(const event of ['pointerout','focusout'])document.addEventListener(event,e=>{
+ const chart=e.target.closest('.lvHistory');
+ if(chart&&!chart.contains(e.relatedTarget))chart.querySelector('output').hidden=true
+});
+document.addEventListener('keydown',e=>{
+ const chart=e.target.closest('.lvHistory');if(!chart)return;
+ const n=+chart.getAttribute('aria-valuenow');
+ const next=({ArrowLeft:n-1,ArrowDown:n-1,ArrowRight:n+1,ArrowUp:n+1,Home:0,End:+chart.getAttribute('aria-valuemax')})[e.key];
+ if(num(next)){e.preventDefault();lvChartCursor(chart,next)}
+ if(e.key==='Escape')chart.querySelector('output').hidden=true
+});
+
+// Keep the overview on the same period, direction and peer rules as the full analysis.
+function lvResults(items){
+ return `<div class="lvResults">${lvTrajectory(items)}${lvRelease()}</div>`
+}
+function lvPicker(id,caption,choices,value,label){
+ return choices.length>1?`<label class="lvPicker">${esc(caption)} ${ico('ChevronDown')}<select id="${id}" aria-label="${esc(label)}">${options(choices,value)}</select></label>`:`<span class="lvPicker">${esc(caption)}</span>`
+}
+function lvTrajectory(items){
+ const title='<h2>Performance trajectory</h2>';
+ if(!items.length)return `<section class="lvWatch">${title}<p class="lvNoResults">No recent results are suitable for comparison with other establishments. Explore the published measures for this site.</p>${btn('go','All measures '+ico('ArrowRight'),'','lvEndLink','all')}</section>`;
+ // Show one example of each available trajectory first. Fill spare places with the
+ // next largest priorities, then other classified results, before mixed findings.
+ const order=['priority','risk','recovery','sustained'];
+ const groups=order.map(key=>items.filter(x=>stQuadrant(x)===key));
+ const shown=[...new Set([...groups.map(group=>group[0]),...groups.flat(),...items].filter(Boolean))].slice(0,4);
+ const rank=x=>{const i=order.indexOf(stQuadrant(x));return i<0?order.length:i};
+ shown.sort((a,b)=>rank(a)-rank(b));
+ const names={saf_crowding:'Crowded cells',perf_housed:'First-night housing',wf_sickness:'Sickness days',perf_sickness:'Sickness days',
+  perf_harm:'Self-harm per 1,000',perf_employment_6w:'Work at 6 weeks',perf_employment_6m:'Work at 6 months',saf_assault_rate:'Assaults per 1,000'};
+ const states={priority:['Priority','CircleAlert','worse'],risk:['Emerging risk','TriangleAlert','watch'],
+  recovery:['Recovering','TrendingUp','recovery'],sustained:['Strength','CircleCheck','better'],
+  strength:['Ahead','CircleCheck','better'],improve:['Behind','CircleAlert','worse'],
+  mixed:['Mixed or level','Minus','watch'],partial:['No peer mean','Minus','']};
+ const dates=xs=>[...new Set(xs.map(x=>labelPeriod(x.id,x.row)))];
+ const periods=dates(shown),annual=dates(shown.filter(x=>x.id!=='wf_sickness'));
+ const sickness=shown.find(x=>x.id==='wf_sickness');
+ const note=periods.length===1?periods[0]:sickness&&annual.length===1?
+  annual[0]+' &nbsp; · &nbsp; Sickness per staff member covers the year to '+period(sickness.id,sickness.row)+'.':'';
+ const changeLabel=stYears===1?'Year change':stYears+'Y change';
+ const lines=shown.map(x=>{
+  const {id,row,value,old,peer,national,trend}=x;
+  const [position,icon,tone]=states[stQuadrant(x)||x.side];
+  const change=old?cmGap(id,value,old[1]):'—';
+  const description=[stLabel(id),readable(labelPeriod(id,row)),readable(fmt(id,value)),cmRuleText(id),
+   stTrendText[trend],old?change:x.reason,'Peers '+readable(fmt(id,peer.value)),'National mean '+readable(fmt(id,national.value)),position].join(' · ');
+  const measure=esc(names[id]||stLabel(id))+(!note?'<small>'+labelPeriod(id,row)+'</small>':'');
+  return `<tr data-act="dxMetric" data-v="${id}" title="${esc(description)}">
+   <td>${btn('dxMetric',measure,'','lvMeasure',id,description)}</td><td><b>${fmt(id,value,true)}</b></td>
+   <td data-tone="${trend}" data-label="${changeLabel}">${change}</td><td>${fmt(id,peer.value,true)}</td><td>${fmt(id,national.value,true)}</td>
+   <td><span class="lvPosition" data-tone="${tone}">${ico(icon)} ${position}</span></td></tr>`
+ }).join('');
+ const method=cmPeerMode==='official'?'Peer group':cmPeerMode==='historical'?'Peers at the time':'Same function';
+ const picker=lvPicker('lvPeerMode',method+' and national mean',cmPeerOptions(),cmPeerMode,'Similar prisons for performance trajectory');
+ return `<section class="lvWatch"><div class="lvResultsHead">${title}${picker}</div>
+  <table aria-label="Selected trajectory measures"><thead><tr><th>Measure</th><th>Site</th><th>${changeLabel}</th><th>Peers</th><th>National</th><th>Position</th></tr></thead><tbody>${lines}</tbody></table>
+  <div class="lvResultsFoot"><span>${note||'Results use matching reporting periods.'}</span>${btn('obGroup','All '+items.length+(items.length===1?' measure ':' measures ')+ico('ArrowRight'),'','lvEndLink','all')}</div></section>`
+}
+
+let lvReleaseSite='',lvReleaseDate='';
+function lvRelease(){
+ if(selected!==lvReleaseSite){lvReleaseSite=selected;lvReleaseDate=''}
+ const measures=[['perf_housed','First-night housing'],['perf_employment_6w','Work at 6 weeks'],['perf_employment_6m','Work at 6 months']];
+ const valid=v=>num(v)&&v>=0&&v<=100;
+ const windows=new Map();
+ for(const [id] of measures)for(const r of rows(id)){
+  const [day,label]=slot(id,r);
+  if(valid(r[1]))windows.set(day,label)
+ }
+ const years=[...windows].sort(([a],[b])=>b.localeCompare(a));
+ const day=windows.has(lvReleaseDate)?lvReleaseDate:years[0]?.[0];
+ const link=btn('go','Learning &amp; release '+ico('ArrowRight'),'','lvEndLink','outcomes');
+ if(!day)return `<section class="lvTargets"><h2>Release outcomes</h2><p class="lvNoResults">No annual housing or employment percentages are available for this establishment.</p>${link}</section>`;
+ const period=windows.get(day);
+ const picker=lvPicker('lvReleaseYear',period,years,day,'Release outcomes year');
+ const results=measures.map(([id,name])=>{
+  const r=rows(id).findLast(q=>slot(id,q)[0]===day&&slot(id,q)[1]===period);
+  const value=r?.[1],targetId=id+'_target';
+  // A target must belong to the same publication, year and reporting unit.
+  const target=r&&rows(targetId).findLast(q=>{
+   const [date,label,file]=slot(targetId,q);
+   return date===day&&label===period&&file===slot(id,r)[2]&&norm(q[2])===norm(r[2])&&valid(q[1])
+  })?.[1];
+  return {id,name,value,target}
+ });
+ const hasTarget=results.some(x=>valid(x.target)&&valid(x.value));
+ const bars=results.map(({id,name,value,target})=>{
+  const present=valid(value),paired=present&&valid(target);
+  const gap=paired?cmGap(id,value,target):'—';
+  const tone=paired?(value<target?'watch':'better'):'';
+  const reason=present?'No matching target':symbolLabel(id,value)||'No return';
+  const title=name+' · '+period+' · '+(present?fmt(id,value)+' · ':'')+(paired?'Target '+fmt(id,target)+' · '+gap:reason);
+  const mark=paired?`<em style="left:clamp(0px,${target}%,100% - 2px)"></em>`:'';
+  const track=present?`<i style="width:${value}%"></i>${mark}`:'';
+  const body=`<span>${name}</span><span class="lvMeter" aria-hidden="true">${track}</span><b>${present?fmt(id,value):'—'}</b><span data-tone="${tone}">${gap}</span>`;
+  return rows(id).length?btn('detail',body,'','lvReleaseRow',id,title):`<div class="lvReleaseRow" title="${esc(title)}">${body}</div>`
+ }).join('');
+ const missing=results.some(x=>!valid(x.value)||!valid(x.target));
+ return `<section class="lvTargets"><div class="lvResultsHead"><h2>Release outcomes${hasTarget?' against target':''}</h2>${picker}</div>
+  <div class="lvTargetKey"><span><i></i>${esc(A[selected].name)}</span>${hasTarget?'<span><i></i>Target</span><span>Gap to target</span>':'<span>No matched targets</span>'}</div>
+  ${bars}<div class="lvResultsFoot"><span>${hasTarget?'pp = percentage points':''}${missing?(hasTarget?' · ':'')+'— unavailable':''}</span>${link}</div></section>`
+}
+document.addEventListener('change',e=>{
+ if(view!=='overview')return;
+ const {id,value}=e.target;
+ if(id==='lvReleaseYear'){
+  lvReleaseDate=value;
+  e.target.closest('.lvTargets').outerHTML=lvRelease();
+  $(id)?.focus({preventScroll:true})
+ }
+ if(id==='lvPeerMode'){
+  cmFixedYear='';cmPeerMode=cmUserMode=value;set('cmPeers',value);
+  const facts=document.querySelector('.overviewFacts');
+  if(facts)facts.outerHTML=overviewFacts(A[selected].cohort==='Children');
+  if($('strengths'))$('strengths').outerHTML=strengthPanel();
+  obRefresh();$(id)?.focus({preventScroll:true})
+ }
 });
 
 init().catch(e=>{console.error(e);$('main').innerHTML='<div class="panel">Unable to open the data. Use a current version of Chrome, Edge or Firefox. Reload the file to try again.</div>'});
